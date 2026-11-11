@@ -254,6 +254,27 @@ def archive_phrase(cells):
     return ARCHIVE_PHRASE.get(sources.pop(), DEFAULT_ARCHIVE_PHRASE)
 
 
+def late_wave(r, points, release_date, freeze_date, window):
+    """The round's wave when it entered after an *estimated* release date.
+
+    `release_estimated` means "a wave that enters late resolves the round late"
+    (see series.PUBLICATION). The window rule above only looks back from the
+    release date, so a late wave -- election week 2026 pushed the Economist
+    waves of w45 and w46 to Nov 4-6 and Nov 9-11 -- was refused forever. This
+    is consulted only after that refusal, so no round that resolves today
+    changes: it takes the first wave dated after the estimated release and
+    within one wave week of it, which is also after the freeze, so entrants
+    could not have seen it. Firm release dates never fall back.
+    """
+    if not window or not r.get("release_estimated"):
+        return None
+    _, days = window
+    latest = (date.fromisoformat(release_date) + timedelta(days=days)).isoformat()
+    later = [p for p in points
+             if release_date < p["date"] <= latest and p["date"] >= freeze_date]
+    return later[0] if later else None
+
+
 def resolution(r, series, cells=None):
     """The outcome vector for a profile round, or a raised explanation.
 
@@ -273,12 +294,17 @@ def resolution(r, series, cells=None):
     values, dates, missing = {}, {}, []
     for c in cells:
         try:
-            p = cell_outcome(series.get(c) or [], release_date, freeze_date, c)
-            if earliest and p["date"] < earliest:
-                raise ValueError(
-                    f"{c}: newest wave {p['date']} is not this round's wave; "
-                    f"the round resolves on a wave dated {earliest} to "
-                    f"{release_date}, and the archive carries none yet")
+            try:
+                p = cell_outcome(series.get(c) or [], release_date, freeze_date, c)
+                if earliest and p["date"] < earliest:
+                    raise ValueError(
+                        f"{c}: newest wave {p['date']} is not this round's wave; "
+                        f"the round resolves on a wave dated {earliest} to "
+                        f"{release_date}, and the archive carries none yet")
+            except ValueError:
+                p = late_wave(r, series.get(c) or [], release_date, freeze_date, window)
+                if p is None:
+                    raise
         except ValueError as e:
             missing.append(str(e))
             continue
