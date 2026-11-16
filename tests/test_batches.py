@@ -184,7 +184,10 @@ def test_the_real_season_splits_into_weekly_batches():
             from ssa.adapters import sg_lta_pv
             assert r['lock_at'] == sg_lta_pv.sg_common.iso(sg_lta_pv.lock_instant(r['round_id'][-7:]))
         else:
-            assert batches.horizon_days(r['lock_at'], r['release_at']) < 40, r['round_id']
+            # A monthly card-scheduled source (Texas, CTA) locks before the
+            # month and resolves weeks after it: its horizon is the card's.
+            assert (batches.horizon_days(r['lock_at'], r['release_at']) < 40
+                    or card_scheduled(r)), r['round_id']
     governed = [r for r in rounds if batches.governed_by_batch(r["lock_at"])]
     print(f"ok test_the_real_season_splits_into_weekly_batches "
           f"({two_day}/{len(rounds)} at a 48-hour horizon, "
