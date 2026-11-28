@@ -154,6 +154,50 @@ def test_the_workflow_never_checks_out_or_runs_the_pull_request():
     assert "tools/auto_merge.py --pr" in wf
 
 
+
+def test_a_homepage_that_is_not_https_is_answered_with_the_fix():
+    for bad in ("javascript:alert(1)", 'https://x.org/" onmouseover="alert(1)'):
+        s = Stub(pr(), [{"filename": "entrants/zz-intake-home.json", "status": "added"}])
+        d = dict(doc("zz-intake-home", "newcomer"), homepage=bad)
+        try:
+            rc = run(s, d, "entrants/zz-intake-home.json")
+        except SystemExit as e:
+            rc = e.code
+        assert rc == 1 and s.merged is None, bad
+
+
+def test_a_symlinked_registration_is_refused():
+    path = os.path.join(ROOT, "entrants", "zz-intake-link.json")
+    os.symlink(os.path.join(ROOT, "entrants", os.listdir(os.path.join(ROOT, "entrants"))[0]), path)
+    try:
+        s = Stub(pr(), [{"filename": "entrants/zz-intake-link.json", "status": "added"}])
+        try:
+            rc = run(s, None, "entrants/zz-intake-link.json")
+        except SystemExit as e:
+            rc = e.code
+        assert rc == 1 and s.merged is None
+    finally:
+        os.remove(path)
+
+
+def test_a_file_that_is_not_plain_in_the_head_commit_waits_for_a_maintainer():
+    s = Stub(pr(), [{"filename": "entrants/zz-intake-mode.json", "status": "added"}])
+    saved = (auto_merge.gh, auto_merge.pull_request, auto_merge.changed_files,
+             auto_merge.fetch_head_files)
+    try:
+        def refuse(n, files, sha=None):
+            raise auto_merge.NotPlainFile("entrants/zz-intake-mode.json (mode 120000)")
+        auto_merge.gh, auto_merge.pull_request = s.gh, (lambda n: s.pr)
+        auto_merge.changed_files = lambda n: s.files
+        auto_merge.fetch_head_files = refuse
+        os.environ.setdefault("GITHUB_REPOSITORY", "arena/test")
+        rc = auto_merge.main(["--pr", "9", "--received", "2026-11-20T00:00:00Z"])
+    finally:
+        (auto_merge.gh, auto_merge.pull_request, auto_merge.changed_files,
+         auto_merge.fetch_head_files) = saved
+    assert rc == 0 and s.merged is None
+    assert "needs-maintainer" in labels(s)[0]
+
 if __name__ == "__main__":
     tests = [fn for k, fn in dict(globals()).items() if k.startswith("test_")]
     for t in tests:
