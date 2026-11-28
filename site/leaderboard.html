@@ -248,7 +248,9 @@ footer a{color:var(--ink2);}
 const RAW  = 'https://raw.githubusercontent.com/Social-Atoms/social-sim-arena/main/site/data.json';
 const ENTITY = { crowd:'#1d1d1b', ewma:'#85837d', trend:'#b3b1aa', climatology:'#d1cfc8', persistence:'#d6d4cd' };
 
-const esc = s => { const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; };
+// Escapes quotes too: esc() output lands inside href="..." and data-*="..." attributes,
+// and a textContent round-trip leaves " and ' untouched.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtCountdown = ms => {
   if(ms<=0) return 'locked';
   const d=Math.floor(ms/86400000), h=Math.floor(ms%86400000/3600000), m=Math.floor(ms%3600000/60000);

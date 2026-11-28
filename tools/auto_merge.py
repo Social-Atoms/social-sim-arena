@@ -103,9 +103,21 @@ def fetch_head_files(number, files, sha=None):
     subprocess.run(["git", "fetch", "-q", "origin", f"pull/{number}/head:refs/pr/{number}"],
                    cwd=ROOT, check=True)
     names = [f["filename"] for f in files]
-    subprocess.run(["git", "checkout", "-q", sha or f"refs/pr/{number}", "--", *names],
-                   cwd=ROOT, check=True)
+    ref = sha or f"refs/pr/{number}"
+    # Only plain files (mode 100644). A symlink (120000) checked out here would
+    # make the validator read whatever it points at on the runner.
+    listing = subprocess.run(["git", "ls-tree", ref, "--", *names], cwd=ROOT,
+                             check=True, capture_output=True, text=True).stdout
+    modes = {line.split("\t", 1)[1]: line.split()[0] for line in listing.splitlines()}
+    bad = [n for n in names if modes.get(n) != "100644"]
+    if bad:
+        raise NotPlainFile(", ".join(f"{n} (mode {modes.get(n, 'missing')})" for n in bad))
+    subprocess.run(["git", "checkout", "-q", ref, "--", *names], cwd=ROOT, check=True)
     return names
+
+
+class NotPlainFile(Exception):
+    pass
 
 
 def validate(names, received, author):
@@ -225,7 +237,13 @@ def main(argv=None):
         answer("maintainer", why)
         return 0
 
-    names = fetch_head_files(number, files, sha)
+    try:
+        names = fetch_head_files(number, files, sha)
+    except NotPlainFile as err:
+        why = f"not a plain file: {err}; left for a maintainer"
+        print(why)
+        answer("maintainer", why)
+        return 0
     valid, report = validate(names, args.received, author)
     print(report)
     if not valid:
