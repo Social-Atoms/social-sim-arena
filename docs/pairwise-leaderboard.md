@@ -198,10 +198,12 @@ The first post-close refresh saves `site/seasons/season0/preliminary.json`, once
 It stores the exact public scores, registry/retirement state, both metrics and
 input hash; no forecast/receipt is copied. Final publication requires explicit
 organizer sign-off in `registry/season0.json`, official certification evidence
-URL for the House margin question, and every S0 question scored or explicitly
+URLs for any certified question still in S0 (none: both midterm House
+questions are withdrawn), and every S0 question scored or explicitly
 cancelled/withdrawn with a reason, evidence and approver. Reaching a date or
-having no currently scoreable pending question is not final approval. The House seat-count question is withdrawn from S0 by organizer decision
-(4 December 2026, recorded under `dispositions`); it stays in All. The final
+having no currently scoreable pending question is not final approval. Both midterm House questions (seat count and popular-vote margin) are
+withdrawn from S0 by organizer decision (4 December 2026, recorded under
+`dispositions`); they stay in All. The final
 snapshot is also write-once. `python tools/publish_season0.py` performs this
 publication offline, without source, model or participant calls.
 

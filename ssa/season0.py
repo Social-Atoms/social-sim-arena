@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / 'registry/season0.json'
-CERTIFIED_ROUNDS = ('midterm-2026-house-margin',)  # the seat count is withdrawn from S0 (registry dispositions)
+CERTIFIED_ROUNDS = ()  # both midterm House questions are withdrawn from S0 (registry dispositions)
 
 
 def load():
