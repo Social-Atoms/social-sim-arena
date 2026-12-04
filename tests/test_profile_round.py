@@ -707,6 +707,40 @@ def test_the_filed_null_is_a_vector_in_the_submission_format():
     assert accepts(body), "the filed null must satisfy the submission schema"
 
 
+def test_a_late_wave_resolves_an_estimated_release_and_only_then():
+    # Election week 2026: w45's estimated release was 11-03, the wave is dated
+    # 11-06. The window rule refuses; the late-wave fallback takes 11-06.
+    from ssa import series as series_registry
+    cells = list(series_registry.YOUGOV_XTAB_CELLS)
+    r = {"round_id": "t-late", "lock_at": "2026-11-01T14:00:00Z",
+         "release_at": "2026-11-03T14:00:00Z", "release_estimated": True,
+         "cells": cells}
+    pts = [{"date": "2026-10-26", "value": 1.0}, {"date": "2026-11-06", "value": 2.0},
+           {"date": "2026-11-11", "value": 3.0}]
+    res = profile_round.resolution(r, {c: pts for c in cells}, cells)
+    assert set(res["observed_dates"].values()) == {"2026-11-06"}
+    assert res["vector"][0] == 2.0
+    # A firm release date never falls back.
+    firm = dict(r, release_estimated=False)
+    try:
+        profile_round.resolution(firm, {c: pts for c in cells}, cells)
+        raise AssertionError("a firm release date must not take a late wave")
+    except ValueError:
+        pass
+    # Nothing later than one wave week after the estimate is taken.
+    far = [{"date": "2026-10-26", "value": 1.0}, {"date": "2026-11-11", "value": 3.0}]
+    try:
+        profile_round.resolution(r, {c: far for c in cells}, cells)
+        raise AssertionError("a wave beyond the one-week grace must be refused")
+    except ValueError:
+        pass
+    # An on-time wave is unaffected by the fallback.
+    ontime = [{"date": "2026-10-26", "value": 1.0}, {"date": "2026-11-02", "value": 5.0},
+              {"date": "2026-11-06", "value": 2.0}]
+    res = profile_round.resolution(r, {c: ontime for c in cells}, cells)
+    assert set(res["observed_dates"].values()) == {"2026-11-02"}
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items())
              if k.startswith("test_") and callable(v)]
