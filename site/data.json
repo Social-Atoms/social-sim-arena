@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-03T07:13:09Z",
+ "generated_at": "2026-12-04T07:58:49Z",
  "season": 0,
  "trackers": {
   "trump_approval_avg": {
    "label": "Trump approval, adjusted average",
    "unit": "% approve",
-   "value": 37.7,
+   "value": 37.8,
    "asof": "2026-11-30",
-   "delta_30d": -1.1,
-   "n_polls_window": 29,
+   "delta_30d": -1.0,
+   "n_polls_window": 30,
    "source": "Silver Bulletin poll database, house-effect adjusted here, 21-day window"
   },
   "yougov_approval": {
@@ -56257,7 +56257,7 @@
    "horizon_days": 2.0,
    "batch_id": "batch-2026-10-12",
    "domain": "public-opinion",
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": {
     "persistence": {
@@ -56282,6 +56282,17 @@
     }
    },
    "scoreable": true,
+   "resolution": {
+    "evidence": {
+     "sha256": "4332edac621f2cf3ccab26f6d510b4309ca107802f4d6f9e4a34689b68e77256",
+     "url": "https://harvardharrispoll.com/assets/uploads/2026/09/HHP_October2026_Topline.pdf"
+    },
+    "method": "by hand: the first Harvard CAPS/Harris topline produced after the 2026-10-18 lock (October wave, fielded 2026-10-24..26, production stamp 2026-10-27), M3ALT approve; archived as sources/hhpoll/2026-10-27.pdf. The resolver would have taken the September wave (stamp 2026-09-29), which was public before the lock.",
+    "observed_date": "2026-10-27",
+    "resolved_at": "2026-12-04T03:52:48Z",
+    "series": "hh_trump_approval",
+    "value": 39.0
+   },
    "n_forecasts": 24,
    "forecasts": {
     "apodex-futureflow": {
@@ -56428,7 +56439,102 @@
      "mean": 43.47839,
      "sd": 1.6
     }
-   }
+   },
+   "scores": {
+    "apodex-futureflow": {
+     "crps": 2.5166,
+     "skill": 0.3942
+    },
+    "claude-sonnet-web-superfc": {
+     "crps": 1.9888,
+     "skill": 0.5212
+    },
+    "claude-sonnet-web": {
+     "crps": 2.4363,
+     "skill": 0.4135
+    },
+    "climatology": {
+     "crps": 3.4799,
+     "skill": 0.1623
+    },
+    "crowd": {
+     "crps": 2.4032,
+     "skill": 0.4215
+    },
+    "deepseek-pro-web-superfc": {
+     "crps": 1.7514,
+     "skill": 0.5784
+    },
+    "deepseek-pro-web": {
+     "crps": 2.1792,
+     "skill": 0.4754
+    },
+    "ewma": {
+     "crps": 3.4108,
+     "skill": 0.1789
+    },
+    "gemini-pro-web-superfc": {
+     "crps": 2.9239,
+     "skill": 0.2961
+    },
+    "gemini-pro-web": {
+     "crps": 2.8146,
+     "skill": 0.3224
+    },
+    "glm-web-superfc": {
+     "crps": 1.5061,
+     "skill": 0.6374
+    },
+    "glm-web": {
+     "crps": 1.1906,
+     "skill": 0.7134
+    },
+    "gpt-5.6-luna-web-superfc": {
+     "crps": 1.5061,
+     "skill": 0.6374
+    },
+    "gpt-5.6-luna-web": {
+     "crps": 1.1934,
+     "skill": 0.7127
+    },
+    "grok-web-superfc": {
+     "crps": 1.87,
+     "skill": 0.5498
+    },
+    "grok-web": {
+     "crps": 1.87,
+     "skill": 0.5498
+    },
+    "h2oai-marina": {
+     "crps": 4.1541,
+     "skill": 0.0
+    },
+    "h2oai-superagent": {
+     "crps": 2.4208,
+     "skill": 0.4172
+    },
+    "persistence": {
+     "crps": 4.1541,
+     "skill": 0.0
+    },
+    "trend": {
+     "crps": 2.0457,
+     "skill": 0.5075
+    },
+    "worldvac-base": {
+     "crps": 4.1541,
+     "skill": 0.0
+    },
+    "yulan-onesim": {
+     "crps": 4.1541,
+     "skill": 0.0
+    },
+    "zhengzheng-agent": {
+     "crps": 3.5781,
+     "skill": 0.1386
+    }
+   },
+   "persistence_crps": 4.1541
   },
   {
    "round_id": "civiqs-profile-2026-w43",
@@ -73541,7 +73647,7 @@
     "yougov_xtab_approve_edu_college_grad",
     "yougov_xtab_approve_edu_postgrad"
    ],
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": null,
    "scoreable": true,
@@ -75250,6 +75356,132 @@
       }
      }
     }
+   },
+   "scores": {
+    "grok-web": {
+     "energy": 5.1001,
+     "skill": 0.4485
+    },
+    "gpt-5.6-luna-web-superfc": {
+     "energy": 5.75,
+     "skill": 0.3782
+    },
+    "claude-sonnet-web-superfc": {
+     "energy": 5.7547,
+     "skill": 0.3777
+    },
+    "h2oai-superagent": {
+     "energy": 5.9448,
+     "skill": 0.3571
+    },
+    "gemini-pro-web": {
+     "energy": 6.0489,
+     "skill": 0.3459
+    },
+    "apodex-futureflow": {
+     "energy": 6.1406,
+     "skill": 0.336
+    },
+    "glm-web": {
+     "energy": 6.2477,
+     "skill": 0.3244
+    },
+    "grok-web-superfc": {
+     "energy": 6.3242,
+     "skill": 0.3161
+    },
+    "yulan-onesim": {
+     "energy": 6.5974,
+     "skill": 0.2866
+    },
+    "claude-sonnet-web": {
+     "energy": 6.6307,
+     "skill": 0.283
+    },
+    "h2oai-marina": {
+     "energy": 6.7344,
+     "skill": 0.2718
+    },
+    "gpt-5.6-luna-web": {
+     "energy": 6.7552,
+     "skill": 0.2695
+    },
+    "glm-web-superfc": {
+     "energy": 7.028,
+     "skill": 0.24
+    },
+    "gemini-pro-web-superfc": {
+     "energy": 7.6761,
+     "skill": 0.1699
+    },
+    "deepseek-pro-web": {
+     "energy": 8.5372,
+     "skill": 0.0768
+    },
+    "vac-population-profiles": {
+     "energy": 8.722,
+     "skill": 0.0568
+    },
+    "deepseek-pro-web-superfc": {
+     "energy": 9.1345,
+     "skill": 0.0122
+    },
+    "persistence": {
+     "energy": 9.2474,
+     "skill": 0.0
+    },
+    "worldvac-base": {
+     "energy": 9.2474,
+     "skill": 0.0
+    },
+    "crowd": {
+     "energy": 9.9907,
+     "skill": -0.0804
+    },
+    "zhengzheng-agent": {
+     "energy": 143.2612,
+     "skill": -14.492
+    }
+   },
+   "resolution": {
+    "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+    "release_date": "2026-10-27",
+    "observed_dates": {
+     "yougov_xtab_approve_dem": "2026-10-26",
+     "yougov_xtab_approve_ind": "2026-10-26",
+     "yougov_xtab_approve_rep": "2026-10-26",
+     "yougov_xtab_approve_age_under_30": "2026-10-26",
+     "yougov_xtab_approve_age_30_44": "2026-10-26",
+     "yougov_xtab_approve_age_45_64": "2026-10-26",
+     "yougov_xtab_approve_age_65_up": "2026-10-26",
+     "yougov_xtab_approve_race_white": "2026-10-26",
+     "yougov_xtab_approve_race_black": "2026-10-26",
+     "yougov_xtab_approve_race_hispanic": "2026-10-26",
+     "yougov_xtab_approve_male": "2026-10-26",
+     "yougov_xtab_approve_female": "2026-10-26",
+     "yougov_xtab_approve_edu_hs_or_less": "2026-10-26",
+     "yougov_xtab_approve_edu_some_college": "2026-10-26",
+     "yougov_xtab_approve_edu_college_grad": "2026-10-26",
+     "yougov_xtab_approve_edu_postgrad": "2026-10-26"
+    },
+    "outcome": {
+     "yougov_xtab_approve_dem": 4.0,
+     "yougov_xtab_approve_ind": 27.0,
+     "yougov_xtab_approve_rep": 81.0,
+     "yougov_xtab_approve_age_under_30": 35.0,
+     "yougov_xtab_approve_age_30_44": 33.0,
+     "yougov_xtab_approve_age_45_64": 44.0,
+     "yougov_xtab_approve_age_65_up": 42.0,
+     "yougov_xtab_approve_race_white": 44.0,
+     "yougov_xtab_approve_race_black": 15.0,
+     "yougov_xtab_approve_race_hispanic": 38.0,
+     "yougov_xtab_approve_male": 45.0,
+     "yougov_xtab_approve_female": 34.0,
+     "yougov_xtab_approve_edu_hs_or_less": 44.0,
+     "yougov_xtab_approve_edu_some_college": 41.0,
+     "yougov_xtab_approve_edu_college_grad": 35.0,
+     "yougov_xtab_approve_edu_postgrad": 34.0
+    }
    }
   },
   {
@@ -75908,7 +76140,7 @@
     "yougov_xtab_approve_edu_college_grad",
     "yougov_xtab_approve_edu_postgrad"
    ],
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": null,
    "scoreable": true,
@@ -77687,6 +77919,136 @@
        "sd": 1.5
       }
      }
+    }
+   },
+   "scores": {
+    "grok-web-superfc": {
+     "energy": 9.9093,
+     "skill": 0.5094
+    },
+    "h2oai-marina": {
+     "energy": 10.1237,
+     "skill": 0.4988
+    },
+    "gemini-pro-web-superfc": {
+     "energy": 10.2466,
+     "skill": 0.4927
+    },
+    "crowd": {
+     "energy": 10.3834,
+     "skill": 0.486
+    },
+    "grok-web": {
+     "energy": 10.3982,
+     "skill": 0.4852
+    },
+    "h2oai-superagent": {
+     "energy": 10.498,
+     "skill": 0.4803
+    },
+    "deepseek-pro-web-superfc": {
+     "energy": 11.0511,
+     "skill": 0.4529
+    },
+    "glm-web": {
+     "energy": 11.1438,
+     "skill": 0.4483
+    },
+    "gpt-5.6-luna-web": {
+     "energy": 11.1929,
+     "skill": 0.4459
+    },
+    "claude-sonnet-web-superfc": {
+     "energy": 11.3087,
+     "skill": 0.4402
+    },
+    "apodex-futureflow": {
+     "energy": 11.3235,
+     "skill": 0.4394
+    },
+    "yulan-onesim": {
+     "energy": 11.3457,
+     "skill": 0.4383
+    },
+    "claude-sonnet-web": {
+     "energy": 11.4018,
+     "skill": 0.4356
+    },
+    "gemini-pro-web": {
+     "energy": 11.6042,
+     "skill": 0.4255
+    },
+    "gpt-5.6-luna-web-superfc": {
+     "energy": 11.6202,
+     "skill": 0.4247
+    },
+    "minds-mosaic": {
+     "energy": 12.7105,
+     "skill": 0.3708
+    },
+    "glm-web-superfc": {
+     "energy": 13.4381,
+     "skill": 0.3348
+    },
+    "deepseek-pro-web": {
+     "energy": 14.5614,
+     "skill": 0.2791
+    },
+    "flower-forecast": {
+     "energy": 17.9959,
+     "skill": 0.1091
+    },
+    "persistence": {
+     "energy": 20.2001,
+     "skill": 0.0
+    },
+    "worldvac-base": {
+     "energy": 20.2001,
+     "skill": 0.0
+    },
+    "zhengzheng-agent": {
+     "energy": 127.129,
+     "skill": -5.2935
+    }
+   },
+   "resolution": {
+    "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+    "release_date": "2026-11-03",
+    "observed_dates": {
+     "yougov_xtab_approve_dem": "2026-11-06",
+     "yougov_xtab_approve_ind": "2026-11-06",
+     "yougov_xtab_approve_rep": "2026-11-06",
+     "yougov_xtab_approve_age_under_30": "2026-11-06",
+     "yougov_xtab_approve_age_30_44": "2026-11-06",
+     "yougov_xtab_approve_age_45_64": "2026-11-06",
+     "yougov_xtab_approve_age_65_up": "2026-11-06",
+     "yougov_xtab_approve_race_white": "2026-11-06",
+     "yougov_xtab_approve_race_black": "2026-11-06",
+     "yougov_xtab_approve_race_hispanic": "2026-11-06",
+     "yougov_xtab_approve_male": "2026-11-06",
+     "yougov_xtab_approve_female": "2026-11-06",
+     "yougov_xtab_approve_edu_hs_or_less": "2026-11-06",
+     "yougov_xtab_approve_edu_some_college": "2026-11-06",
+     "yougov_xtab_approve_edu_college_grad": "2026-11-06",
+     "yougov_xtab_approve_edu_postgrad": "2026-11-06"
+    },
+    "outcome": {
+     "yougov_xtab_approve_dem": 3.0,
+     "yougov_xtab_approve_ind": 23.0,
+     "yougov_xtab_approve_rep": 75.0,
+     "yougov_xtab_approve_age_under_30": 30.0,
+     "yougov_xtab_approve_age_30_44": 31.0,
+     "yougov_xtab_approve_age_45_64": 37.0,
+     "yougov_xtab_approve_age_65_up": 43.0,
+     "yougov_xtab_approve_race_white": 41.0,
+     "yougov_xtab_approve_race_black": 17.0,
+     "yougov_xtab_approve_race_hispanic": 32.0,
+     "yougov_xtab_approve_male": 41.0,
+     "yougov_xtab_approve_female": 32.0,
+     "yougov_xtab_approve_edu_hs_or_less": 45.0,
+     "yougov_xtab_approve_edu_some_college": 38.0,
+     "yougov_xtab_approve_edu_college_grad": 29.0,
+     "yougov_xtab_approve_edu_postgrad": 26.0
     }
    }
   },
@@ -82479,7 +82841,7 @@
    "horizon_days": 2.0,
    "batch_id": "batch-2026-11-02",
    "domain": "public-opinion",
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": {
     "persistence": {
@@ -82504,6 +82866,17 @@
     }
    },
    "scoreable": true,
+   "resolution": {
+    "evidence": {
+     "page": 27,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_9PIqjA0.pdf"
+    },
+    "method": "by hand: registered-voter Total Approve of the first Economist/YouGov wave after the 2026-11-08 lock (fielded 2026-11-09..11); Economist/YouGov crosstabs, \"Voter Registration Status: Yes\" column of table \"President Trump Job Approval\". Matches the Silver Bulletin RV point dated 2026-11-10 (36). The resolver refused because it saw the 2026-11-05 point (already w45's answer) first.",
+    "observed_date": "2026-11-10",
+    "resolved_at": "2026-12-04T03:52:48Z",
+    "series": "yougov_rv_approval",
+    "value": 36.0
+   },
    "n_forecasts": 15,
    "forecasts": {
     "apodex-futureflow": {
@@ -82596,7 +82969,66 @@
      "mean": 39.10446091210567,
      "sd": 1.6666666666666667
     }
-   }
+   },
+   "scores": {
+    "apodex-futureflow": {
+     "crps": 0.9037,
+     "skill": 0.5853
+    },
+    "climatology": {
+     "crps": 2.1165,
+     "skill": 0.0288
+    },
+    "crowd": {
+     "crps": 1.2251,
+     "skill": 0.4378
+    },
+    "ewma": {
+     "crps": 1.8503,
+     "skill": 0.1509
+    },
+    "flower-forecast": {
+     "crps": 2.2625,
+     "skill": -0.0382
+    },
+    "h2oai-marina": {
+     "crps": 2.0891,
+     "skill": 0.0414
+    },
+    "h2oai-superagent": {
+     "crps": 0.2693,
+     "skill": 0.8764
+    },
+    "persistence": {
+     "crps": 2.1792,
+     "skill": 0.0
+    },
+    "trend": {
+     "crps": 2.2305,
+     "skill": -0.0236
+    },
+    "vac-public-opinion": {
+     "crps": 0.5367,
+     "skill": 0.7537
+    },
+    "worldvac-base": {
+     "crps": 2.0444,
+     "skill": 0.0619
+    },
+    "xumi": {
+     "crps": 2.366,
+     "skill": -0.0857
+    },
+    "yulan-onesim": {
+     "crps": 0.4309,
+     "skill": 0.8023
+    },
+    "zhengzheng-agent": {
+     "crps": 2.2047,
+     "skill": -0.0117
+    }
+   },
+   "persistence_crps": 2.1792
   },
   {
    "round_id": "yougov-2026-w46-strong-approval",
@@ -82614,7 +83046,7 @@
    "horizon_days": 2.0,
    "batch_id": "batch-2026-11-02",
    "domain": "public-opinion",
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": {
     "persistence": {
@@ -82639,6 +83071,17 @@
     }
    },
    "scoreable": true,
+   "resolution": {
+    "evidence": {
+     "page": 27,
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_9PIqjA0.pdf"
+    },
+    "method": "by hand: registered-voter Strongly approve of the Economist/YouGov wave fielded 2026-11-09..11 (first after the 2026-11-08 lock); Economist/YouGov crosstabs, \"Voter Registration Status: Yes\" column of table \"President Trump Job Approval\". Silver Bulletin stopped carrying this series after 2026-11-05.",
+    "observed_date": "2026-11-10",
+    "resolved_at": "2026-12-04T03:52:48Z",
+    "series": "yougov_rv_strong_approval",
+    "value": 19.0
+   },
    "n_forecasts": 15,
    "forecasts": {
     "apodex-futureflow": {
@@ -82731,7 +83174,66 @@
      "mean": 21.8223841,
      "sd": 1.7142857142857142
     }
-   }
+   },
+   "scores": {
+    "apodex-futureflow": {
+     "crps": 0.9735,
+     "skill": 0.5533
+    },
+    "climatology": {
+     "crps": 0.7066,
+     "skill": 0.6757
+    },
+    "crowd": {
+     "crps": 0.765,
+     "skill": 0.6489
+    },
+    "ewma": {
+     "crps": 1.4035,
+     "skill": 0.356
+    },
+    "flower-forecast": {
+     "crps": 1.9276,
+     "skill": 0.1154
+    },
+    "h2oai-marina": {
+     "crps": 2.5921,
+     "skill": -0.1895
+    },
+    "h2oai-superagent": {
+     "crps": 1.0508,
+     "skill": 0.5178
+    },
+    "persistence": {
+     "crps": 2.1792,
+     "skill": 0.0
+    },
+    "trend": {
+     "crps": 1.8267,
+     "skill": 0.1618
+    },
+    "vac-public-opinion": {
+     "crps": 0.9191,
+     "skill": 0.5782
+    },
+    "worldvac-base": {
+     "crps": 0.4164,
+     "skill": 0.8089
+    },
+    "xumi": {
+     "crps": 1.9019,
+     "skill": 0.1272
+    },
+    "yulan-onesim": {
+     "crps": 1.072,
+     "skill": 0.5081
+    },
+    "zhengzheng-agent": {
+     "crps": 1.9266,
+     "skill": 0.1159
+    }
+   },
+   "persistence_crps": 2.1792
   },
   {
    "round_id": "yougov-xtab-2026-w46",
@@ -82767,7 +83269,7 @@
     "yougov_xtab_approve_edu_college_grad",
     "yougov_xtab_approve_edu_postgrad"
    ],
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": null,
    "scoreable": true,
@@ -83765,6 +84267,92 @@
        "sd": 1.5
       }
      }
+    }
+   },
+   "scores": {
+    "apodex-futureflow": {
+     "energy": 6.7043,
+     "skill": 0.6354
+    },
+    "yulan-onesim": {
+     "energy": 7.3468,
+     "skill": 0.6005
+    },
+    "h2oai-superagent": {
+     "energy": 7.5043,
+     "skill": 0.5919
+    },
+    "vac-population-profiles": {
+     "energy": 7.6717,
+     "skill": 0.5828
+    },
+    "xumi": {
+     "energy": 9.7912,
+     "skill": 0.4675
+    },
+    "h2oai-marina": {
+     "energy": 10.4679,
+     "skill": 0.4307
+    },
+    "crowd": {
+     "energy": 12.9915,
+     "skill": 0.2935
+    },
+    "flower-forecast": {
+     "energy": 14.8222,
+     "skill": 0.194
+    },
+    "persistence": {
+     "energy": 18.3888,
+     "skill": 0.0
+    },
+    "worldvac-base": {
+     "energy": 18.3888,
+     "skill": 0.0
+    },
+    "zhengzheng-agent": {
+     "energy": 129.413,
+     "skill": -6.0376
+    }
+   },
+   "resolution": {
+    "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+    "release_date": "2026-11-10",
+    "observed_dates": {
+     "yougov_xtab_approve_dem": "2026-11-11",
+     "yougov_xtab_approve_ind": "2026-11-11",
+     "yougov_xtab_approve_rep": "2026-11-11",
+     "yougov_xtab_approve_age_under_30": "2026-11-11",
+     "yougov_xtab_approve_age_30_44": "2026-11-11",
+     "yougov_xtab_approve_age_45_64": "2026-11-11",
+     "yougov_xtab_approve_age_65_up": "2026-11-11",
+     "yougov_xtab_approve_race_white": "2026-11-11",
+     "yougov_xtab_approve_race_black": "2026-11-11",
+     "yougov_xtab_approve_race_hispanic": "2026-11-11",
+     "yougov_xtab_approve_male": "2026-11-11",
+     "yougov_xtab_approve_female": "2026-11-11",
+     "yougov_xtab_approve_edu_hs_or_less": "2026-11-11",
+     "yougov_xtab_approve_edu_some_college": "2026-11-11",
+     "yougov_xtab_approve_edu_college_grad": "2026-11-11",
+     "yougov_xtab_approve_edu_postgrad": "2026-11-11"
+    },
+    "outcome": {
+     "yougov_xtab_approve_dem": 4.0,
+     "yougov_xtab_approve_ind": 24.0,
+     "yougov_xtab_approve_rep": 79.0,
+     "yougov_xtab_approve_age_under_30": 28.0,
+     "yougov_xtab_approve_age_30_44": 28.0,
+     "yougov_xtab_approve_age_45_64": 41.0,
+     "yougov_xtab_approve_age_65_up": 43.0,
+     "yougov_xtab_approve_race_white": 42.0,
+     "yougov_xtab_approve_race_black": 16.0,
+     "yougov_xtab_approve_race_hispanic": 27.0,
+     "yougov_xtab_approve_male": 41.0,
+     "yougov_xtab_approve_female": 32.0,
+     "yougov_xtab_approve_edu_hs_or_less": 47.0,
+     "yougov_xtab_approve_edu_some_college": 35.0,
+     "yougov_xtab_approve_edu_college_grad": 30.0,
+     "yougov_xtab_approve_edu_postgrad": 29.0
     }
    }
   },
@@ -87145,7 +87733,7 @@
    "horizon_days": 2.0,
    "batch_id": "batch-2026-11-09",
    "domain": "public-opinion",
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": {
     "persistence": {
@@ -87170,6 +87758,16 @@
     }
    },
    "scoreable": true,
+   "resolution": {
+    "evidence": {
+     "url": "https://d3nkl3psvxxpe9.cloudfront.net/documents/econTabReport_oFHY5oh.pdf"
+    },
+    "method": "by hand: registered-voter Strongly approve of the Economist/YouGov wave fielded 2026-11-13..16 (first after the 2026-11-15 lock); Economist/YouGov crosstabs, \"Voter Registration Status: Yes\" column of table \"President Trump Job Approval\" (RV Total Approve 37, matching the Silver Bulletin RV point dated 2026-11-14). Silver Bulletin stopped carrying this series after 2026-11-05.",
+    "observed_date": "2026-11-16",
+    "resolved_at": "2026-12-04T03:52:48Z",
+    "series": "yougov_rv_strong_approval",
+    "value": 18.0
+   },
    "n_forecasts": 21,
    "forecasts": {
     "apodex-futureflow": {
@@ -87298,7 +87896,90 @@
      "mean": 18.44671523,
      "sd": 2.125
     }
-   }
+   },
+   "scores": {
+    "apodex-futureflow": {
+     "crps": 0.4757,
+     "skill": 0.2164
+    },
+    "claude-sonnet-web-superfc": {
+     "crps": 0.7417,
+     "skill": -0.2218
+    },
+    "claude-sonnet-web": {
+     "crps": 0.5842,
+     "skill": 0.0376
+    },
+    "climatology": {
+     "crps": 1.059,
+     "skill": -0.7444
+    },
+    "crowd": {
+     "crps": 0.4877,
+     "skill": 0.1967
+    },
+    "ewma": {
+     "crps": 0.9125,
+     "skill": -0.5031
+    },
+    "flower-forecast": {
+     "crps": 2.809,
+     "skill": -3.6271
+    },
+    "gemini-pro-web-superfc": {
+     "crps": 0.5949,
+     "skill": 0.02
+    },
+    "gemini-pro-web": {
+     "crps": 0.6887,
+     "skill": -0.1345
+    },
+    "gpt-5.6-luna-web-superfc": {
+     "crps": 0.6855,
+     "skill": -0.1292
+    },
+    "gpt-5.6-luna-web": {
+     "crps": 1.2261,
+     "skill": -1.0197
+    },
+    "h2oai-marina": {
+     "crps": 0.2958,
+     "skill": 0.5128
+    },
+    "h2oai-superagent": {
+     "crps": 0.4809,
+     "skill": 0.2078
+    },
+    "persistence": {
+     "crps": 0.6071,
+     "skill": 0.0
+    },
+    "trend": {
+     "crps": 1.6193,
+     "skill": -1.6673
+    },
+    "vac-public-opinion": {
+     "crps": 0.9171,
+     "skill": -0.5106
+    },
+    "worldvac-base": {
+     "crps": 0.5168,
+     "skill": 0.1486
+    },
+    "xumi": {
+     "crps": 0.2383,
+     "skill": 0.6074
+    },
+    "yulan-onesim": {
+     "crps": 0.4432,
+     "skill": 0.2699
+    },
+    "zhengzheng-agent": {
+     "crps": 0.5339,
+     "skill": 0.1205
+    }
+   },
+   "persistence_crps": 0.6071
   },
   {
    "round_id": "yougov-xtab-2026-w47",
@@ -87334,7 +88015,7 @@
     "yougov_xtab_approve_edu_college_grad",
     "yougov_xtab_approve_edu_postgrad"
    ],
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": null,
    "scoreable": true,
@@ -88971,6 +89652,128 @@
        "sd": 1.5
       }
      }
+    }
+   },
+   "scores": {
+    "glm-web-superfc": {
+     "energy": 4.5788,
+     "skill": 0.6592
+    },
+    "glm-web": {
+     "energy": 5.2088,
+     "skill": 0.6123
+    },
+    "claude-sonnet-web-superfc": {
+     "energy": 5.5144,
+     "skill": 0.5896
+    },
+    "h2oai-marina": {
+     "energy": 5.7828,
+     "skill": 0.5696
+    },
+    "gpt-5.6-luna-web": {
+     "energy": 6.0075,
+     "skill": 0.5529
+    },
+    "yulan-onesim": {
+     "energy": 6.123,
+     "skill": 0.5443
+    },
+    "h2oai-superagent": {
+     "energy": 6.2327,
+     "skill": 0.5361
+    },
+    "xumi": {
+     "energy": 6.2522,
+     "skill": 0.5347
+    },
+    "gpt-5.6-luna-web-superfc": {
+     "energy": 6.3505,
+     "skill": 0.5273
+    },
+    "minds-mosaic": {
+     "energy": 7.3209,
+     "skill": 0.4551
+    },
+    "apodex-futureflow": {
+     "energy": 7.6309,
+     "skill": 0.432
+    },
+    "gemini-pro-web-superfc": {
+     "energy": 7.9907,
+     "skill": 0.4053
+    },
+    "claude-sonnet-web": {
+     "energy": 8.3448,
+     "skill": 0.3789
+    },
+    "crowd": {
+     "energy": 8.9815,
+     "skill": 0.3315
+    },
+    "vac-population-profiles": {
+     "energy": 9.335,
+     "skill": 0.3052
+    },
+    "flower-forecast": {
+     "energy": 10.0939,
+     "skill": 0.2487
+    },
+    "gemini-pro-web": {
+     "energy": 12.3143,
+     "skill": 0.0834
+    },
+    "persistence": {
+     "energy": 13.4355,
+     "skill": 0.0
+    },
+    "worldvac-base": {
+     "energy": 13.4355,
+     "skill": 0.0
+    },
+    "zhengzheng-agent": {
+     "energy": 132.3683,
+     "skill": -8.8521
+    }
+   },
+   "resolution": {
+    "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+    "release_date": "2026-11-17",
+    "observed_dates": {
+     "yougov_xtab_approve_dem": "2026-11-16",
+     "yougov_xtab_approve_ind": "2026-11-16",
+     "yougov_xtab_approve_rep": "2026-11-16",
+     "yougov_xtab_approve_age_under_30": "2026-11-16",
+     "yougov_xtab_approve_age_30_44": "2026-11-16",
+     "yougov_xtab_approve_age_45_64": "2026-11-16",
+     "yougov_xtab_approve_age_65_up": "2026-11-16",
+     "yougov_xtab_approve_race_white": "2026-11-16",
+     "yougov_xtab_approve_race_black": "2026-11-16",
+     "yougov_xtab_approve_race_hispanic": "2026-11-16",
+     "yougov_xtab_approve_male": "2026-11-16",
+     "yougov_xtab_approve_female": "2026-11-16",
+     "yougov_xtab_approve_edu_hs_or_less": "2026-11-16",
+     "yougov_xtab_approve_edu_some_college": "2026-11-16",
+     "yougov_xtab_approve_edu_college_grad": "2026-11-16",
+     "yougov_xtab_approve_edu_postgrad": "2026-11-16"
+    },
+    "outcome": {
+     "yougov_xtab_approve_dem": 4.0,
+     "yougov_xtab_approve_ind": 25.0,
+     "yougov_xtab_approve_rep": 81.0,
+     "yougov_xtab_approve_age_under_30": 31.0,
+     "yougov_xtab_approve_age_30_44": 32.0,
+     "yougov_xtab_approve_age_45_64": 37.0,
+     "yougov_xtab_approve_age_65_up": 44.0,
+     "yougov_xtab_approve_race_white": 43.0,
+     "yougov_xtab_approve_race_black": 11.0,
+     "yougov_xtab_approve_race_hispanic": 32.0,
+     "yougov_xtab_approve_male": 42.0,
+     "yougov_xtab_approve_female": 32.0,
+     "yougov_xtab_approve_edu_hs_or_less": 41.0,
+     "yougov_xtab_approve_edu_some_college": 37.0,
+     "yougov_xtab_approve_edu_college_grad": 36.0,
+     "yougov_xtab_approve_edu_postgrad": 29.0
     }
    }
   },
@@ -93942,7 +94745,7 @@
     "yougov_xtab_approve_edu_college_grad",
     "yougov_xtab_approve_edu_postgrad"
    ],
-   "status": "awaiting_resolution",
+   "status": "resolved",
    "history_source": "window snapshot",
    "baselines": null,
    "scoreable": true,
@@ -95366,6 +96169,116 @@
        "sd": 1.5
       }
      }
+    }
+   },
+   "scores": {
+    "yulan-onesim": {
+     "energy": 6.4932,
+     "skill": 0.657
+    },
+    "h2oai-superagent": {
+     "energy": 7.406,
+     "skill": 0.6088
+    },
+    "apodex-futureflow": {
+     "energy": 7.5036,
+     "skill": 0.6037
+    },
+    "vac-population-profiles": {
+     "energy": 7.5217,
+     "skill": 0.6027
+    },
+    "deepseek-pro-web-superfc": {
+     "energy": 8.5585,
+     "skill": 0.5479
+    },
+    "gemini-pro-web-superfc": {
+     "energy": 8.909,
+     "skill": 0.5294
+    },
+    "claude-sonnet-web": {
+     "energy": 9.4515,
+     "skill": 0.5008
+    },
+    "gpt-5.6-luna-web": {
+     "energy": 9.6595,
+     "skill": 0.4898
+    },
+    "crowd": {
+     "energy": 9.7618,
+     "skill": 0.4844
+    },
+    "flower-forecast": {
+     "energy": 10.3312,
+     "skill": 0.4543
+    },
+    "xumi": {
+     "energy": 10.6762,
+     "skill": 0.4361
+    },
+    "gpt-5.6-luna-web-superfc": {
+     "energy": 10.8191,
+     "skill": 0.4285
+    },
+    "claude-sonnet-web-superfc": {
+     "energy": 11.176,
+     "skill": 0.4097
+    },
+    "deepseek-pro-web": {
+     "energy": 13.4843,
+     "skill": 0.2878
+    },
+    "persistence": {
+     "energy": 18.9321,
+     "skill": 0.0
+    },
+    "worldvac-base": {
+     "energy": 18.9321,
+     "skill": 0.0
+    },
+    "zhengzheng-agent": {
+     "energy": 127.195,
+     "skill": -5.7185
+    }
+   },
+   "resolution": {
+    "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+    "release_date": "2026-11-24",
+    "observed_dates": {
+     "yougov_xtab_approve_dem": "2026-11-23",
+     "yougov_xtab_approve_ind": "2026-11-23",
+     "yougov_xtab_approve_rep": "2026-11-23",
+     "yougov_xtab_approve_age_under_30": "2026-11-23",
+     "yougov_xtab_approve_age_30_44": "2026-11-23",
+     "yougov_xtab_approve_age_45_64": "2026-11-23",
+     "yougov_xtab_approve_age_65_up": "2026-11-23",
+     "yougov_xtab_approve_race_white": "2026-11-23",
+     "yougov_xtab_approve_race_black": "2026-11-23",
+     "yougov_xtab_approve_race_hispanic": "2026-11-23",
+     "yougov_xtab_approve_male": "2026-11-23",
+     "yougov_xtab_approve_female": "2026-11-23",
+     "yougov_xtab_approve_edu_hs_or_less": "2026-11-23",
+     "yougov_xtab_approve_edu_some_college": "2026-11-23",
+     "yougov_xtab_approve_edu_college_grad": "2026-11-23",
+     "yougov_xtab_approve_edu_postgrad": "2026-11-23"
+    },
+    "outcome": {
+     "yougov_xtab_approve_dem": 3.0,
+     "yougov_xtab_approve_ind": 24.0,
+     "yougov_xtab_approve_rep": 77.0,
+     "yougov_xtab_approve_age_under_30": 34.0,
+     "yougov_xtab_approve_age_30_44": 33.0,
+     "yougov_xtab_approve_age_45_64": 35.0,
+     "yougov_xtab_approve_age_65_up": 39.0,
+     "yougov_xtab_approve_race_white": 40.0,
+     "yougov_xtab_approve_race_black": 16.0,
+     "yougov_xtab_approve_race_hispanic": 34.0,
+     "yougov_xtab_approve_male": 40.0,
+     "yougov_xtab_approve_female": 31.0,
+     "yougov_xtab_approve_edu_hs_or_less": 41.0,
+     "yougov_xtab_approve_edu_some_college": 34.0,
+     "yougov_xtab_approve_edu_college_grad": 32.0,
+     "yougov_xtab_approve_edu_postgrad": 32.0
     }
    }
   },
@@ -99801,25 +100714,25 @@
    "n_forecasts": 6,
    "forecasts": {
     "climatology": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.35,
      "sd": 1.0
     },
     "ewma": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.79,
      "sd": 1.0
     },
     "persistence": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.91,
      "sd": 1.5
     },
     "trend": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.91,
      "sd": 1.8
@@ -99877,25 +100790,25 @@
    "n_forecasts": 6,
    "forecasts": {
     "climatology": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.06,
      "sd": 1.0
     },
     "ewma": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.25,
      "sd": 1.0
     },
     "persistence": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.29,
      "sd": 1.5
     },
     "trend": {
-     "filed": "2026-12-03T07:07Z",
+     "filed": "2026-12-04T07:53Z",
      "shape": "number",
      "mean": 3.31,
      "sd": 1.8
@@ -101735,7 +102648,7 @@
   }
  },
  "leaderboard": {
-  "resolved_rounds": 167,
+  "resolved_rounds": 176,
   "entries": [
    {
     "entrant": "51folds-agent",
@@ -101751,33 +102664,33 @@
    },
    {
     "entrant": "apodex-futureflow",
-    "rounds": 81,
-    "mean_crps": 0.729,
-    "mean_skill": 0.193
+    "rounds": 85,
+    "mean_crps": 0.752,
+    "mean_skill": 0.205
    },
    {
     "entrant": "h2oai-marina",
-    "rounds": 70,
-    "mean_crps": 0.77,
-    "mean_skill": 0.178
+    "rounds": 74,
+    "mean_crps": 0.851,
+    "mean_skill": 0.173
    },
    {
     "entrant": "h2oai-superagent",
-    "rounds": 71,
-    "mean_crps": 0.757,
-    "mean_skill": 0.148
-   },
-   {
-    "entrant": "xumi",
-    "rounds": 23,
-    "mean_crps": 0.899,
-    "mean_skill": 0.14
+    "rounds": 75,
+    "mean_crps": 0.773,
+    "mean_skill": 0.167
    },
    {
     "entrant": "vac-public-opinion",
-    "rounds": 23,
-    "mean_crps": 0.731,
-    "mean_skill": 0.138
+    "rounds": 26,
+    "mean_crps": 0.738,
+    "mean_skill": 0.154
+   },
+   {
+    "entrant": "xumi",
+    "rounds": 26,
+    "mean_crps": 0.968,
+    "mean_skill": 0.148
    },
    {
     "entrant": "qwen-3.8-news",
@@ -101787,27 +102700,27 @@
    },
    {
     "entrant": "yulan-onesim",
-    "rounds": 53,
-    "mean_crps": 0.89,
-    "mean_skill": 0.053
+    "rounds": 57,
+    "mean_crps": 0.935,
+    "mean_skill": 0.077
    },
    {
     "entrant": "worldvac-base",
-    "rounds": 82,
-    "mean_crps": 1.007,
-    "mean_skill": 0.047
-   },
-   {
-    "entrant": "flower-forecast",
-    "rounds": 30,
-    "mean_crps": 1.077,
-    "mean_skill": 0.046
+    "rounds": 86,
+    "mean_crps": 1.043,
+    "mean_skill": 0.057
    },
    {
     "entrant": "persistence",
-    "rounds": 123,
-    "mean_crps": 2.122,
+    "rounds": 127,
+    "mean_crps": 2.127,
     "mean_skill": 0.0
+   },
+   {
+    "entrant": "gemini-pro-web",
+    "rounds": 97,
+    "mean_crps": 2.007,
+    "mean_skill": -0.017
    },
    {
     "entrant": "minds-mosaic",
@@ -101816,22 +102729,28 @@
     "mean_skill": -0.019
    },
    {
-    "entrant": "gemini-pro-web",
-    "rounds": 95,
-    "mean_crps": 2.012,
-    "mean_skill": -0.02
-   },
-   {
     "entrant": "claude-sonnet-web",
-    "rounds": 95,
-    "mean_crps": 2.069,
-    "mean_skill": -0.047
+    "rounds": 97,
+    "mean_crps": 2.058,
+    "mean_skill": -0.042
    },
    {
     "entrant": "claude-sonnet-web-superfc",
-    "rounds": 95,
-    "mean_crps": 2.076,
-    "mean_skill": -0.055
+    "rounds": 97,
+    "mean_crps": 2.062,
+    "mean_skill": -0.051
+   },
+   {
+    "entrant": "flower-forecast",
+    "rounds": 33,
+    "mean_crps": 1.191,
+    "mean_skill": -0.066
+   },
+   {
+    "entrant": "grok-web",
+    "rounds": 89,
+    "mean_crps": 1.981,
+    "mean_skill": -0.08
    },
    {
     "entrant": "gpt-5.6-terra-web",
@@ -101840,46 +102759,40 @@
     "mean_skill": -0.084
    },
    {
-    "entrant": "grok-web",
-    "rounds": 88,
-    "mean_crps": 1.983,
-    "mean_skill": -0.087
-   },
-   {
     "entrant": "crowd",
-    "rounds": 122,
-    "mean_crps": 1.735,
-    "mean_skill": -0.119
+    "rounds": 126,
+    "mean_crps": 1.719,
+    "mean_skill": -0.101
    },
    {
     "entrant": "gemini-pro-web-superfc",
-    "rounds": 95,
-    "mean_crps": 1.881,
-    "mean_skill": -0.128
+    "rounds": 97,
+    "mean_crps": 1.879,
+    "mean_skill": -0.122
    },
    {
     "entrant": "deepseek-pro-web-superfc",
-    "rounds": 90,
-    "mean_crps": 1.856,
-    "mean_skill": -0.138
+    "rounds": 91,
+    "mean_crps": 1.855,
+    "mean_skill": -0.131
    },
    {
     "entrant": "deepseek-pro-web",
-    "rounds": 89,
-    "mean_crps": 1.843,
-    "mean_skill": -0.166
+    "rounds": 90,
+    "mean_crps": 1.847,
+    "mean_skill": -0.159
    },
    {
     "entrant": "gpt-5.6-luna-web-superfc",
-    "rounds": 92,
-    "mean_crps": 1.271,
-    "mean_skill": -0.17
+    "rounds": 94,
+    "mean_crps": 1.267,
+    "mean_skill": -0.161
    },
    {
     "entrant": "glm-web",
-    "rounds": 87,
-    "mean_crps": 2.137,
-    "mean_skill": -0.202
+    "rounds": 88,
+    "mean_crps": 2.126,
+    "mean_skill": -0.191
    },
    {
     "entrant": "gemini-flash-web",
@@ -101900,22 +102813,22 @@
     "mean_skill": -0.22
    },
    {
+    "entrant": "glm-web-superfc",
+    "rounds": 93,
+    "mean_crps": 2.237,
+    "mean_skill": -0.244
+   },
+   {
     "entrant": "qwen-3.7",
     "rounds": 9,
     "mean_crps": 1.2,
     "mean_skill": -0.253
    },
    {
-    "entrant": "glm-web-superfc",
-    "rounds": 92,
-    "mean_crps": 2.245,
-    "mean_skill": -0.254
-   },
-   {
     "entrant": "grok-web-superfc",
-    "rounds": 88,
-    "mean_crps": 2.009,
-    "mean_skill": -0.29
+    "rounds": 89,
+    "mean_crps": 2.008,
+    "mean_skill": -0.281
    },
    {
     "entrant": "kimi-web",
@@ -101937,9 +102850,9 @@
    },
    {
     "entrant": "gpt-5.6-luna-web",
-    "rounds": 93,
-    "mean_crps": 1.532,
-    "mean_skill": -0.361
+    "rounds": 95,
+    "mean_crps": 1.526,
+    "mean_skill": -0.356
    },
    {
     "entrant": "kimi-web-superfc",
@@ -101997,9 +102910,9 @@
    },
    {
     "entrant": "ewma",
-    "rounds": 123,
-    "mean_crps": 2.153,
-    "mean_skill": -0.55
+    "rounds": 127,
+    "mean_crps": 2.145,
+    "mean_skill": -0.531
    },
    {
     "entrant": "qwen-3.8-superfc",
@@ -102213,9 +103126,9 @@
    },
    {
     "entrant": "trend",
-    "rounds": 123,
-    "mean_crps": 3.341,
-    "mean_skill": -1.545
+    "rounds": 127,
+    "mean_crps": 3.296,
+    "mean_skill": -1.505
    },
    {
     "entrant": "gemini-flash-superfc",
@@ -102260,16 +103173,16 @@
     "mean_skill": -2.187
    },
    {
+    "entrant": "climatology",
+    "rounds": 127,
+    "mean_crps": 3.01,
+    "mean_skill": -2.245
+   },
+   {
     "entrant": "jev-direct",
     "rounds": 4,
     "mean_crps": 1.715,
     "mean_skill": -2.262
-   },
-   {
-    "entrant": "climatology",
-    "rounds": 123,
-    "mean_crps": 3.048,
-    "mean_skill": -2.319
    },
    {
     "entrant": "claude-opus-5-news",
@@ -102350,16 +103263,16 @@
     "mean_skill": -4.972
    },
    {
+    "entrant": "zhengzheng-agent",
+    "rounds": 85,
+    "mean_crps": 4.575,
+    "mean_skill": -5.071
+   },
+   {
     "entrant": "kimi-zeroshot",
     "rounds": 8,
     "mean_crps": 7.439,
     "mean_skill": -5.31
-   },
-   {
-    "entrant": "zhengzheng-agent",
-    "rounds": 81,
-    "mean_crps": 4.699,
-    "mean_skill": -5.326
    },
    {
     "entrant": "gpt-5.6-terra-zeroshot-superfc",
@@ -102485,7 +103398,42 @@
  },
  "season0_main": {
   "since": "2026-09-30T00:00:00Z",
-  "scored_rounds": 99,
+  "until": "2026-11-15T14:00:00Z",
+  "phase": "preliminary",
+  "total_rounds": 91,
+  "settled_rounds": 89,
+  "pending_rounds": [],
+  "pending_count": 0,
+  "dispositions": [
+   {
+    "round_id": "midterm-2026-house-margin",
+    "status": "withdrawn",
+    "reason": "Not a Season 0 requirement: the House popular-vote margin question is excluded from S0 by organizer decision. It stays in All and is scored there when certified results are in.",
+    "evidence": "Organizer instruction, 2026-12-04: neither midterm House question counts toward S0.",
+    "approved_by": "organizer (assassin808), 2026-12-04"
+   },
+   {
+    "round_id": "midterm-2026-house-seats",
+    "status": "withdrawn",
+    "reason": "Not a Season 0 requirement: the House seat count question is excluded from S0 by organizer decision. It stays in All and is scored there when certified results are in.",
+    "evidence": "Organizer instruction, 2026-12-04: neither midterm House question counts toward S0.",
+    "approved_by": "organizer (assassin808), 2026-12-04"
+   }
+  ],
+  "final_approved": false,
+  "founding_entrant_ids": [
+   "apodex-futureflow",
+   "h2oai-superagent",
+   "h2oai-marina",
+   "worldvac-base",
+   "vac-public-opinion",
+   "vac-sentiment-expectations",
+   "vac-population-profiles",
+   "vac-collective-attention",
+   "yulan-onesim",
+   "zhengzheng-agent"
+  ],
+  "scored_rounds": 89,
   "round_ids": [
    "yougov-xtab-2026-w41",
    "yougov-xtab-2026-w42",
@@ -102507,6 +103455,7 @@
    "civiqs-profile-2026-w42",
    "trends-basket-2026-10-24",
    "wiki-top10-2026-10-25",
+   "hh-2026-10-approval",
    "civiqs-profile-2026-w43",
    "civiqs-2026-w40-approval",
    "civiqs-2026-w40-econ-now",
@@ -102543,8 +103492,10 @@
    "yougov-2026-w43-strong-approval",
    "yougov-2026-w44-rv-approval",
    "yougov-2026-w44-strong-approval",
+   "yougov-xtab-2026-w44",
    "yougov-2026-w45-rv-approval",
    "yougov-2026-w45-strong-approval",
+   "yougov-xtab-2026-w45",
    "trends-basket-2026-11-07",
    "wiki-top10-2026-11-08",
    "civiqs-2026-w45-angry-share",
@@ -102558,6 +103509,9 @@
    "wiki-top10-2026-11-15",
    "sce-2026-10-infl1y",
    "sce-2026-10-infl3y",
+   "yougov-2026-w46-rv-approval",
+   "yougov-2026-w46-strong-approval",
+   "yougov-xtab-2026-w46",
    "civiqs-2026-w46-angry-share",
    "civiqs-2026-w46-approval",
    "civiqs-2026-w46-econ-direction",
@@ -102568,310 +103522,281 @@
    "trends-basket-2026-11-21",
    "wiki-top10-2026-11-22",
    "yougov-2026-w47-rv-approval",
-   "civiqs-2026-w47-angry-share",
-   "civiqs-2026-w47-approval",
-   "civiqs-2026-w47-econ-direction",
-   "civiqs-2026-w47-econ-now",
-   "civiqs-2026-w47-family-finances",
-   "civiqs-2026-w47-inflation-concern",
-   "civiqs-profile-2026-w47",
-   "trends-basket-2026-11-28",
-   "wiki-top10-2026-11-29",
-   "yougov-2026-w48-rv-approval",
-   "civiqs-2026-w48-angry-share",
-   "civiqs-2026-w48-approval",
-   "civiqs-2026-w48-econ-direction",
-   "civiqs-2026-w48-econ-now",
-   "civiqs-2026-w48-family-finances",
-   "civiqs-2026-w48-inflation-concern",
-   "civiqs-profile-2026-w48",
-   "yougov-2026-w49-rv-approval"
+   "yougov-2026-w47-strong-approval",
+   "yougov-xtab-2026-w47"
   ],
   "entries": [
    {
     "entrant": "vac-sentiment-expectations",
-    "rounds": 31,
-    "answered": "31/99",
-    "mean_skill": 0.3412,
-    "mean_crps": 0.4848,
-    "crps_rounds": 31
+    "rounds": 23,
+    "answered": "23/89",
+    "mean_skill": 0.4277,
+    "mean_crps": 0.3863,
+    "crps_rounds": 23
+   },
+   {
+    "entrant": "vac-collective-attention",
+    "rounds": 14,
+    "answered": "14/89",
+    "mean_skill": 0.3029,
+    "mean_crps": null,
+    "crps_rounds": 0
    },
    {
     "entrant": "51folds-agent",
     "rounds": 7,
-    "answered": "7/99",
+    "answered": "7/89",
     "mean_skill": 0.2788,
     "mean_crps": 0.2726,
     "crps_rounds": 6
    },
    {
-    "entrant": "lulu-forecast",
-    "rounds": 1,
-    "answered": "1/99",
-    "mean_skill": 0.2389,
-    "mean_crps": null,
-    "crps_rounds": 0
-   },
-   {
     "entrant": "vac-population-profiles",
-    "rounds": 10,
-    "answered": "10/99",
-    "mean_skill": 0.2244,
+    "rounds": 11,
+    "answered": "11/89",
+    "mean_skill": 0.2247,
     "mean_crps": null,
     "crps_rounds": 0
-   },
-   {
-    "entrant": "vac-public-opinion",
-    "rounds": 21,
-    "answered": "21/99",
-    "mean_skill": 0.2083,
-    "mean_crps": 0.7087,
-    "crps_rounds": 21
    },
    {
     "entrant": "h2oai-superagent",
-    "rounds": 97,
-    "answered": "97/99",
-    "mean_skill": 0.1975,
-    "mean_crps": 0.7556,
-    "crps_rounds": 69
+    "rounds": 87,
+    "answered": "87/89",
+    "mean_skill": 0.2229,
+    "mean_crps": 0.7699,
+    "crps_rounds": 59
    },
    {
     "entrant": "apodex-futureflow",
-    "rounds": 99,
-    "answered": "99/99",
-    "mean_skill": 0.1848,
-    "mean_crps": 0.7496,
-    "crps_rounds": 71
-   },
-   {
-    "entrant": "vac-collective-attention",
-    "rounds": 16,
-    "answered": "16/99",
-    "mean_skill": 0.1816,
-    "mean_crps": null,
-    "crps_rounds": 0
-   },
-   {
-    "entrant": "h2oai-marina",
-    "rounds": 98,
-    "answered": "98/99",
-    "mean_skill": 0.1732,
-    "mean_crps": 0.7695,
-    "crps_rounds": 70
-   },
-   {
-    "entrant": "xumi",
-    "rounds": 30,
-    "answered": "30/99",
-    "mean_skill": 0.1484,
-    "mean_crps": 0.8987,
-    "crps_rounds": 23
+    "rounds": 89,
+    "answered": "89/89",
+    "mean_skill": 0.2211,
+    "mean_crps": 0.7441,
+    "crps_rounds": 61
    },
    {
     "entrant": "yulan-onesim",
-    "rounds": 74,
-    "answered": "74/99",
-    "mean_skill": 0.0882,
-    "mean_crps": 0.8899,
-    "crps_rounds": 53
-   },
-   {
-    "entrant": "worldvac-base",
-    "rounds": 99,
-    "answered": "99/99",
-    "mean_skill": 0.0651,
-    "mean_crps": 0.9083,
-    "crps_rounds": 71
-   },
-   {
-    "entrant": "grok-web",
-    "rounds": 60,
-    "answered": "60/99",
-    "mean_skill": 0.0413,
-    "mean_crps": 0.8378,
-    "crps_rounds": 42
-   },
-   {
-    "entrant": "crowd",
-    "rounds": 99,
-    "answered": "99/99",
-    "mean_skill": 0.0267,
-    "mean_crps": 0.8216,
-    "crps_rounds": 71
-   },
-   {
-    "entrant": "flower-forecast",
-    "rounds": 41,
-    "answered": "41/99",
-    "mean_skill": 0.0164,
-    "mean_crps": 1.0773,
-    "crps_rounds": 30
-   },
-   {
-    "entrant": "persistence",
-    "rounds": 99,
-    "answered": "99/99",
-    "mean_skill": 0.0,
-    "mean_crps": 0.9411,
-    "crps_rounds": 71
-   },
-   {
-    "entrant": "claude-sonnet-web-superfc",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.0152,
-    "mean_crps": 0.8967,
-    "crps_rounds": 50
-   },
-   {
-    "entrant": "gemini-pro-web",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.0169,
-    "mean_crps": 1.0532,
-    "crps_rounds": 50
-   },
-   {
-    "entrant": "gemini-pro-web-superfc",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.0176,
-    "mean_crps": 0.99,
-    "crps_rounds": 50
-   },
-   {
-    "entrant": "glm-web",
-    "rounds": 60,
-    "answered": "60/99",
-    "mean_skill": -0.0188,
-    "mean_crps": 0.9173,
+    "rounds": 64,
+    "answered": "64/89",
+    "mean_skill": 0.1887,
+    "mean_crps": 0.8142,
     "crps_rounds": 43
    },
    {
-    "entrant": "minds-mosaic",
-    "rounds": 19,
-    "answered": "19/99",
-    "mean_skill": -0.0356,
-    "mean_crps": 1.1614,
-    "crps_rounds": 17
+    "entrant": "h2oai-marina",
+    "rounds": 89,
+    "answered": "89/89",
+    "mean_skill": 0.1808,
+    "mean_crps": 0.8088,
+    "crps_rounds": 61
    },
    {
-    "entrant": "deepseek-pro-web-superfc",
-    "rounds": 65,
-    "answered": "65/99",
-    "mean_skill": -0.0362,
-    "mean_crps": 0.8449,
+    "entrant": "vac-public-opinion",
+    "rounds": 18,
+    "answered": "18/89",
+    "mean_skill": 0.1277,
+    "mean_crps": 0.7005,
+    "crps_rounds": 18
+   },
+   {
+    "entrant": "minds-mosaic",
+    "rounds": 14,
+    "answered": "14/89",
+    "mean_skill": 0.1043,
+    "mean_crps": 1.407,
+    "crps_rounds": 10
+   },
+   {
+    "entrant": "worldvac-base",
+    "rounds": 89,
+    "answered": "89/89",
+    "mean_skill": 0.0996,
+    "mean_crps": 0.8905,
+    "crps_rounds": 61
+   },
+   {
+    "entrant": "xumi",
+    "rounds": 17,
+    "answered": "17/89",
+    "mean_skill": 0.0941,
+    "mean_crps": 1.1512,
+    "crps_rounds": 12
+   },
+   {
+    "entrant": "grok-web",
+    "rounds": 63,
+    "answered": "63/89",
+    "mean_skill": 0.0629,
+    "mean_crps": 0.8618,
+    "crps_rounds": 43
+   },
+   {
+    "entrant": "crowd",
+    "rounds": 89,
+    "answered": "89/89",
+    "mean_skill": 0.0456,
+    "mean_crps": 0.8287,
+    "crps_rounds": 61
+   },
+   {
+    "entrant": "gemini-pro-web",
+    "rounds": 66,
+    "answered": "66/89",
+    "mean_skill": 0.0209,
+    "mean_crps": 1.0157,
     "crps_rounds": 45
    },
    {
-    "entrant": "gpt-5.6-luna-web-superfc",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.0625,
-    "mean_crps": 0.9842,
-    "crps_rounds": 50
-   },
-   {
-    "entrant": "deepseek-pro-web",
-    "rounds": 64,
-    "answered": "64/99",
-    "mean_skill": -0.0628,
-    "mean_crps": 0.9424,
-    "crps_rounds": 44
-   },
-   {
-    "entrant": "glm-web-superfc",
+    "entrant": "claude-sonnet-web-superfc",
     "rounds": 66,
-    "answered": "66/99",
-    "mean_skill": -0.1183,
-    "mean_crps": 0.9969,
-    "crps_rounds": 48
+    "answered": "66/89",
+    "mean_skill": 0.019,
+    "mean_crps": 0.849,
+    "crps_rounds": 45
    },
    {
-    "entrant": "gpt-5.6-luna-web",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.1349,
-    "mean_crps": 1.0755,
-    "crps_rounds": 50
-   },
-   {
-    "entrant": "grok-web-superfc",
-    "rounds": 60,
-    "answered": "60/99",
-    "mean_skill": -0.139,
-    "mean_crps": 0.9981,
+    "entrant": "glm-web",
+    "rounds": 62,
+    "answered": "62/89",
+    "mean_skill": 0.0086,
+    "mean_crps": 0.8752,
     "crps_rounds": 42
    },
    {
+    "entrant": "deepseek-pro-web-superfc",
+    "rounds": 63,
+    "answered": "63/89",
+    "mean_skill": 0.0031,
+    "mean_crps": 0.854,
+    "crps_rounds": 43
+   },
+   {
+    "entrant": "gemini-pro-web-superfc",
+    "rounds": 66,
+    "answered": "66/89",
+    "mean_skill": -0.0,
+    "mean_crps": 0.9828,
+    "crps_rounds": 45
+   },
+   {
+    "entrant": "persistence",
+    "rounds": 89,
+    "answered": "89/89",
+    "mean_skill": 0.0,
+    "mean_crps": 0.9763,
+    "crps_rounds": 61
+   },
+   {
+    "entrant": "gpt-5.6-luna-web-superfc",
+    "rounds": 66,
+    "answered": "66/89",
+    "mean_skill": -0.0177,
+    "mean_crps": 0.9119,
+    "crps_rounds": 45
+   },
+   {
+    "entrant": "deepseek-pro-web",
+    "rounds": 63,
+    "answered": "63/89",
+    "mean_skill": -0.0436,
+    "mean_crps": 0.976,
+    "crps_rounds": 43
+   },
+   {
+    "entrant": "glm-web-superfc",
+    "rounds": 65,
+    "answered": "65/89",
+    "mean_skill": -0.0614,
+    "mean_crps": 0.9281,
+    "crps_rounds": 44
+   },
+   {
+    "entrant": "flower-forecast",
+    "rounds": 37,
+    "answered": "37/89",
+    "mean_skill": -0.0773,
+    "mean_crps": 1.2379,
+    "crps_rounds": 26
+   },
+   {
+    "entrant": "gpt-5.6-luna-web",
+    "rounds": 66,
+    "answered": "66/89",
+    "mean_skill": -0.1021,
+    "mean_crps": 0.9831,
+    "crps_rounds": 45
+   },
+   {
+    "entrant": "grok-web-superfc",
+    "rounds": 63,
+    "answered": "63/89",
+    "mean_skill": -0.1105,
+    "mean_crps": 1.0184,
+    "crps_rounds": 43
+   },
+   {
     "entrant": "ewma",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.3394,
-    "mean_crps": 1.0991,
-    "crps_rounds": 71
+    "rounds": 61,
+    "answered": "61/89",
+    "mean_skill": -0.2695,
+    "mean_crps": 1.0398,
+    "crps_rounds": 61
    },
    {
     "entrant": "claude-sonnet-web",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.4603,
-    "mean_crps": 0.9483,
-    "crps_rounds": 50
+    "rounds": 66,
+    "answered": "66/89",
+    "mean_skill": -0.4508,
+    "mean_crps": 0.8961,
+    "crps_rounds": 45
    },
    {
     "entrant": "trend",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -0.6908,
-    "mean_crps": 1.3031,
-    "crps_rounds": 71
+    "rounds": 61,
+    "answered": "61/89",
+    "mean_skill": -0.7787,
+    "mean_crps": 1.3248,
+    "crps_rounds": 61
    },
    {
     "entrant": "climatology",
-    "rounds": 71,
-    "answered": "71/99",
-    "mean_skill": -2.1647,
-    "mean_crps": 1.8661,
-    "crps_rounds": 71
+    "rounds": 61,
+    "answered": "61/89",
+    "mean_skill": -2.3656,
+    "mean_crps": 1.9624,
+    "crps_rounds": 61
    },
    {
     "entrant": "jev-direct",
-    "rounds": 4,
-    "answered": "4/99",
-    "mean_skill": -2.2616,
-    "mean_crps": 1.7148,
-    "crps_rounds": 4
+    "rounds": 3,
+    "answered": "3/89",
+    "mean_skill": -2.8396,
+    "mean_crps": 1.8264,
+    "crps_rounds": 3
    },
    {
     "entrant": "zhengzheng-agent",
-    "rounds": 99,
-    "answered": "99/99",
-    "mean_skill": -4.3419,
-    "mean_crps": 0.9767,
-    "crps_rounds": 71
+    "rounds": 89,
+    "answered": "89/89",
+    "mean_skill": -4.2042,
+    "mean_crps": 0.9665,
+    "crps_rounds": 61
    },
    {
     "entrant": "jev-persona",
-    "rounds": 4,
-    "answered": "4/99",
-    "mean_skill": -28.8586,
-    "mean_crps": 16.7246,
-    "crps_rounds": 4
-   },
-   {
-    "entrant": "zcode-random-probe",
-    "rounds": 1,
-    "answered": "1/99",
-    "mean_skill": -48.0478,
-    "mean_crps": 44.3226,
-    "crps_rounds": 1
+    "rounds": 3,
+    "answered": "3/89",
+    "mean_skill": -32.9349,
+    "mean_crps": 16.989,
+    "crps_rounds": 3
    }
-  ]
+  ],
+  "snapshots": {
+   "preliminary": "seasons/season0/preliminary.json"
+  }
  },
  "profile": {
-  "scored_rounds": 31,
+  "scored_rounds": 36,
   "rounds": [
    {
     "round_id": "trends-basket-2026-09-05",
@@ -108055,6 +108980,482 @@
     ]
    },
    {
+    "round_id": "yougov-xtab-2026-w44",
+    "release_at": "2026-10-27T14:00:00Z",
+    "cells": [
+     "yougov_xtab_approve_dem",
+     "yougov_xtab_approve_ind",
+     "yougov_xtab_approve_rep",
+     "yougov_xtab_approve_age_under_30",
+     "yougov_xtab_approve_age_30_44",
+     "yougov_xtab_approve_age_45_64",
+     "yougov_xtab_approve_age_65_up",
+     "yougov_xtab_approve_race_white",
+     "yougov_xtab_approve_race_black",
+     "yougov_xtab_approve_race_hispanic",
+     "yougov_xtab_approve_male",
+     "yougov_xtab_approve_female",
+     "yougov_xtab_approve_edu_hs_or_less",
+     "yougov_xtab_approve_edu_some_college",
+     "yougov_xtab_approve_edu_college_grad",
+     "yougov_xtab_approve_edu_postgrad"
+    ],
+    "n_cells": 16,
+    "persistence_energy": 9.2474,
+    "outcome": {
+     "yougov_xtab_approve_dem": 4.0,
+     "yougov_xtab_approve_ind": 27.0,
+     "yougov_xtab_approve_rep": 81.0,
+     "yougov_xtab_approve_age_under_30": 35.0,
+     "yougov_xtab_approve_age_30_44": 33.0,
+     "yougov_xtab_approve_age_45_64": 44.0,
+     "yougov_xtab_approve_age_65_up": 42.0,
+     "yougov_xtab_approve_race_white": 44.0,
+     "yougov_xtab_approve_race_black": 15.0,
+     "yougov_xtab_approve_race_hispanic": 38.0,
+     "yougov_xtab_approve_male": 45.0,
+     "yougov_xtab_approve_female": 34.0,
+     "yougov_xtab_approve_edu_hs_or_less": 44.0,
+     "yougov_xtab_approve_edu_some_college": 41.0,
+     "yougov_xtab_approve_edu_college_grad": 35.0,
+     "yougov_xtab_approve_edu_postgrad": 34.0
+    },
+    "resolution": {
+     "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+     "release_date": "2026-10-27",
+     "observed_dates": {
+      "yougov_xtab_approve_dem": "2026-10-26",
+      "yougov_xtab_approve_ind": "2026-10-26",
+      "yougov_xtab_approve_rep": "2026-10-26",
+      "yougov_xtab_approve_age_under_30": "2026-10-26",
+      "yougov_xtab_approve_age_30_44": "2026-10-26",
+      "yougov_xtab_approve_age_45_64": "2026-10-26",
+      "yougov_xtab_approve_age_65_up": "2026-10-26",
+      "yougov_xtab_approve_race_white": "2026-10-26",
+      "yougov_xtab_approve_race_black": "2026-10-26",
+      "yougov_xtab_approve_race_hispanic": "2026-10-26",
+      "yougov_xtab_approve_male": "2026-10-26",
+      "yougov_xtab_approve_female": "2026-10-26",
+      "yougov_xtab_approve_edu_hs_or_less": "2026-10-26",
+      "yougov_xtab_approve_edu_some_college": "2026-10-26",
+      "yougov_xtab_approve_edu_college_grad": "2026-10-26",
+      "yougov_xtab_approve_edu_postgrad": "2026-10-26"
+     }
+    },
+    "entries": [
+     {
+      "entrant": "grok-web",
+      "energy": 5.1001,
+      "skill": 0.4485,
+      "level": 0.4359,
+      "structure": 4.724,
+      "mean_cell_crps": 1.0122
+     },
+     {
+      "entrant": "gpt-5.6-luna-web-superfc",
+      "energy": 5.75,
+      "skill": 0.3782,
+      "level": 0.9273,
+      "structure": 4.6918,
+      "mean_cell_crps": 1.147
+     },
+     {
+      "entrant": "claude-sonnet-web-superfc",
+      "energy": 5.7547,
+      "skill": 0.3777,
+      "level": 1.2748,
+      "structure": 3.9574,
+      "mean_cell_crps": 1.1632
+     },
+     {
+      "entrant": "h2oai-superagent",
+      "energy": 5.9448,
+      "skill": 0.3571,
+      "level": 0.9906,
+      "structure": 4.7995,
+      "mean_cell_crps": 1.1683
+     },
+     {
+      "entrant": "gemini-pro-web",
+      "energy": 6.0489,
+      "skill": 0.3459,
+      "level": 1.1533,
+      "structure": 4.5971,
+      "mean_cell_crps": 1.1937
+     },
+     {
+      "entrant": "apodex-futureflow",
+      "energy": 6.1406,
+      "skill": 0.336,
+      "level": 0.2944,
+      "structure": 5.9547,
+      "mean_cell_crps": 1.2192
+     },
+     {
+      "entrant": "glm-web",
+      "energy": 6.2477,
+      "skill": 0.3244,
+      "level": 0.9524,
+      "structure": 5.2004,
+      "mean_cell_crps": 1.2313
+     },
+     {
+      "entrant": "grok-web-superfc",
+      "energy": 6.3242,
+      "skill": 0.3161,
+      "level": 1.3176,
+      "structure": 4.5846,
+      "mean_cell_crps": 1.2504
+     },
+     {
+      "entrant": "yulan-onesim",
+      "energy": 6.5974,
+      "skill": 0.2866,
+      "level": 1.4368,
+      "structure": 4.5265,
+      "mean_cell_crps": 1.3373
+     },
+     {
+      "entrant": "claude-sonnet-web",
+      "energy": 6.6307,
+      "skill": 0.283,
+      "level": 1.5186,
+      "structure": 4.3655,
+      "mean_cell_crps": 1.3404
+     },
+     {
+      "entrant": "h2oai-marina",
+      "energy": 6.7344,
+      "skill": 0.2718,
+      "level": 1.1546,
+      "structure": 5.397,
+      "mean_cell_crps": 1.3109
+     },
+     {
+      "entrant": "gpt-5.6-luna-web",
+      "energy": 6.7552,
+      "skill": 0.2695,
+      "level": 0.2265,
+      "structure": 6.6636,
+      "mean_cell_crps": 1.3493
+     },
+     {
+      "entrant": "glm-web-superfc",
+      "energy": 7.028,
+      "skill": 0.24,
+      "level": 1.6426,
+      "structure": 4.5985,
+      "mean_cell_crps": 1.4311
+     },
+     {
+      "entrant": "gemini-pro-web-superfc",
+      "energy": 7.6761,
+      "skill": 0.1699,
+      "level": 1.9679,
+      "structure": 4.4964,
+      "mean_cell_crps": 1.5672
+     },
+     {
+      "entrant": "deepseek-pro-web",
+      "energy": 8.5372,
+      "skill": 0.0768,
+      "level": 2.0615,
+      "structure": 5.283,
+      "mean_cell_crps": 1.7377
+     },
+     {
+      "entrant": "vac-population-profiles",
+      "energy": 8.722,
+      "skill": 0.0568,
+      "level": 0.173,
+      "structure": 8.7096,
+      "mean_cell_crps": 1.6778
+     },
+     {
+      "entrant": "deepseek-pro-web-superfc",
+      "energy": 9.1345,
+      "skill": 0.0122,
+      "level": 1.2077,
+      "structure": 7.9109,
+      "mean_cell_crps": 1.8168
+     },
+     {
+      "entrant": "persistence",
+      "energy": 9.2474,
+      "skill": 0.0,
+      "level": 1.1717,
+      "structure": 8.1088,
+      "mean_cell_crps": 1.9808
+     },
+     {
+      "entrant": "worldvac-base",
+      "energy": 9.2474,
+      "skill": 0.0,
+      "level": 1.1717,
+      "structure": 8.1088,
+      "mean_cell_crps": 1.9808
+     },
+     {
+      "entrant": "crowd",
+      "energy": 9.9907,
+      "skill": -0.0804,
+      "level": 1.9743,
+      "structure": 7.9133,
+      "mean_cell_crps": 1.3661
+     },
+     {
+      "entrant": "zhengzheng-agent",
+      "energy": 143.2612,
+      "skill": -14.492,
+      "level": 33.1495,
+      "structure": 58.6886,
+      "mean_cell_crps": 32.5757
+     }
+    ]
+   },
+   {
+    "round_id": "yougov-xtab-2026-w45",
+    "release_at": "2026-11-03T14:00:00Z",
+    "cells": [
+     "yougov_xtab_approve_dem",
+     "yougov_xtab_approve_ind",
+     "yougov_xtab_approve_rep",
+     "yougov_xtab_approve_age_under_30",
+     "yougov_xtab_approve_age_30_44",
+     "yougov_xtab_approve_age_45_64",
+     "yougov_xtab_approve_age_65_up",
+     "yougov_xtab_approve_race_white",
+     "yougov_xtab_approve_race_black",
+     "yougov_xtab_approve_race_hispanic",
+     "yougov_xtab_approve_male",
+     "yougov_xtab_approve_female",
+     "yougov_xtab_approve_edu_hs_or_less",
+     "yougov_xtab_approve_edu_some_college",
+     "yougov_xtab_approve_edu_college_grad",
+     "yougov_xtab_approve_edu_postgrad"
+    ],
+    "n_cells": 16,
+    "persistence_energy": 20.2001,
+    "outcome": {
+     "yougov_xtab_approve_dem": 3.0,
+     "yougov_xtab_approve_ind": 23.0,
+     "yougov_xtab_approve_rep": 75.0,
+     "yougov_xtab_approve_age_under_30": 30.0,
+     "yougov_xtab_approve_age_30_44": 31.0,
+     "yougov_xtab_approve_age_45_64": 37.0,
+     "yougov_xtab_approve_age_65_up": 43.0,
+     "yougov_xtab_approve_race_white": 41.0,
+     "yougov_xtab_approve_race_black": 17.0,
+     "yougov_xtab_approve_race_hispanic": 32.0,
+     "yougov_xtab_approve_male": 41.0,
+     "yougov_xtab_approve_female": 32.0,
+     "yougov_xtab_approve_edu_hs_or_less": 45.0,
+     "yougov_xtab_approve_edu_some_college": 38.0,
+     "yougov_xtab_approve_edu_college_grad": 29.0,
+     "yougov_xtab_approve_edu_postgrad": 26.0
+    },
+    "resolution": {
+     "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+     "release_date": "2026-11-03",
+     "observed_dates": {
+      "yougov_xtab_approve_dem": "2026-11-06",
+      "yougov_xtab_approve_ind": "2026-11-06",
+      "yougov_xtab_approve_rep": "2026-11-06",
+      "yougov_xtab_approve_age_under_30": "2026-11-06",
+      "yougov_xtab_approve_age_30_44": "2026-11-06",
+      "yougov_xtab_approve_age_45_64": "2026-11-06",
+      "yougov_xtab_approve_age_65_up": "2026-11-06",
+      "yougov_xtab_approve_race_white": "2026-11-06",
+      "yougov_xtab_approve_race_black": "2026-11-06",
+      "yougov_xtab_approve_race_hispanic": "2026-11-06",
+      "yougov_xtab_approve_male": "2026-11-06",
+      "yougov_xtab_approve_female": "2026-11-06",
+      "yougov_xtab_approve_edu_hs_or_less": "2026-11-06",
+      "yougov_xtab_approve_edu_some_college": "2026-11-06",
+      "yougov_xtab_approve_edu_college_grad": "2026-11-06",
+      "yougov_xtab_approve_edu_postgrad": "2026-11-06"
+     }
+    },
+    "entries": [
+     {
+      "entrant": "grok-web-superfc",
+      "energy": 9.9093,
+      "skill": 0.5094,
+      "level": 1.7709,
+      "structure": 7.666,
+      "mean_cell_crps": 1.9991
+     },
+     {
+      "entrant": "h2oai-marina",
+      "energy": 10.1237,
+      "skill": 0.4988,
+      "level": 1.4334,
+      "structure": 8.6021,
+      "mean_cell_crps": 1.9694
+     },
+     {
+      "entrant": "gemini-pro-web-superfc",
+      "energy": 10.2466,
+      "skill": 0.4927,
+      "level": 1.671,
+      "structure": 8.2877,
+      "mean_cell_crps": 2.0393
+     },
+     {
+      "entrant": "crowd",
+      "energy": 10.3834,
+      "skill": 0.486,
+      "level": 0.9498,
+      "structure": 9.2053,
+      "mean_cell_crps": 2.1822
+     },
+     {
+      "entrant": "grok-web",
+      "energy": 10.3982,
+      "skill": 0.4852,
+      "level": 1.7386,
+      "structure": 8.3199,
+      "mean_cell_crps": 2.0484
+     },
+     {
+      "entrant": "h2oai-superagent",
+      "energy": 10.498,
+      "skill": 0.4803,
+      "level": 1.9361,
+      "structure": 7.9815,
+      "mean_cell_crps": 2.1364
+     },
+     {
+      "entrant": "deepseek-pro-web-superfc",
+      "energy": 11.0511,
+      "skill": 0.4529,
+      "level": 2.2451,
+      "structure": 7.9274,
+      "mean_cell_crps": 2.2568
+     },
+     {
+      "entrant": "glm-web",
+      "energy": 11.1438,
+      "skill": 0.4483,
+      "level": 1.8488,
+      "structure": 8.9349,
+      "mean_cell_crps": 2.212
+     },
+     {
+      "entrant": "gpt-5.6-luna-web",
+      "energy": 11.1929,
+      "skill": 0.4459,
+      "level": 2.0485,
+      "structure": 8.5858,
+      "mean_cell_crps": 2.2601
+     },
+     {
+      "entrant": "claude-sonnet-web-superfc",
+      "energy": 11.3087,
+      "skill": 0.4402,
+      "level": 2.1278,
+      "structure": 8.4842,
+      "mean_cell_crps": 2.1695
+     },
+     {
+      "entrant": "apodex-futureflow",
+      "energy": 11.3235,
+      "skill": 0.4394,
+      "level": 2.502,
+      "structure": 7.5652,
+      "mean_cell_crps": 2.3171
+     },
+     {
+      "entrant": "yulan-onesim",
+      "energy": 11.3457,
+      "skill": 0.4383,
+      "level": 1.9346,
+      "structure": 8.9644,
+      "mean_cell_crps": 2.2661
+     },
+     {
+      "entrant": "claude-sonnet-web",
+      "energy": 11.4018,
+      "skill": 0.4356,
+      "level": 1.9862,
+      "structure": 8.9005,
+      "mean_cell_crps": 2.2213
+     },
+     {
+      "entrant": "gemini-pro-web",
+      "energy": 11.6042,
+      "skill": 0.4255,
+      "level": 2.2131,
+      "structure": 8.6421,
+      "mean_cell_crps": 2.2664
+     },
+     {
+      "entrant": "gpt-5.6-luna-web-superfc",
+      "energy": 11.6202,
+      "skill": 0.4247,
+      "level": 2.232,
+      "structure": 8.598,
+      "mean_cell_crps": 2.3421
+     },
+     {
+      "entrant": "minds-mosaic",
+      "energy": 12.7105,
+      "skill": 0.3708,
+      "level": 2.4459,
+      "structure": 9.3633,
+      "mean_cell_crps": 2.5147
+     },
+     {
+      "entrant": "glm-web-superfc",
+      "energy": 13.4381,
+      "skill": 0.3348,
+      "level": 2.2263,
+      "structure": 10.6912,
+      "mean_cell_crps": 2.5855
+     },
+     {
+      "entrant": "deepseek-pro-web",
+      "energy": 14.5614,
+      "skill": 0.2791,
+      "level": 2.7459,
+      "structure": 10.7756,
+      "mean_cell_crps": 2.8131
+     },
+     {
+      "entrant": "flower-forecast",
+      "energy": 17.9959,
+      "skill": 0.1091,
+      "level": 3.3435,
+      "structure": 13.3885,
+      "mean_cell_crps": 3.4312
+     },
+     {
+      "entrant": "persistence",
+      "energy": 20.2001,
+      "skill": 0.0,
+      "level": 3.5467,
+      "structure": 15.1085,
+      "mean_cell_crps": 3.7757
+     },
+     {
+      "entrant": "worldvac-base",
+      "energy": 20.2001,
+      "skill": 0.0,
+      "level": 3.5467,
+      "structure": 15.1085,
+      "mean_cell_crps": 3.7757
+     },
+     {
+      "entrant": "zhengzheng-agent",
+      "energy": 127.129,
+      "skill": -5.2935,
+      "level": 29.0651,
+      "structure": 55.3805,
+      "mean_cell_crps": 28.6439
+     }
+    ]
+   },
+   {
     "round_id": "trends-basket-2026-11-07",
     "release_at": "2026-11-07T14:00:00Z",
     "cells": [
@@ -108531,6 +109932,160 @@
     ]
    },
    {
+    "round_id": "yougov-xtab-2026-w46",
+    "release_at": "2026-11-10T14:00:00Z",
+    "cells": [
+     "yougov_xtab_approve_dem",
+     "yougov_xtab_approve_ind",
+     "yougov_xtab_approve_rep",
+     "yougov_xtab_approve_age_under_30",
+     "yougov_xtab_approve_age_30_44",
+     "yougov_xtab_approve_age_45_64",
+     "yougov_xtab_approve_age_65_up",
+     "yougov_xtab_approve_race_white",
+     "yougov_xtab_approve_race_black",
+     "yougov_xtab_approve_race_hispanic",
+     "yougov_xtab_approve_male",
+     "yougov_xtab_approve_female",
+     "yougov_xtab_approve_edu_hs_or_less",
+     "yougov_xtab_approve_edu_some_college",
+     "yougov_xtab_approve_edu_college_grad",
+     "yougov_xtab_approve_edu_postgrad"
+    ],
+    "n_cells": 16,
+    "persistence_energy": 18.3888,
+    "outcome": {
+     "yougov_xtab_approve_dem": 4.0,
+     "yougov_xtab_approve_ind": 24.0,
+     "yougov_xtab_approve_rep": 79.0,
+     "yougov_xtab_approve_age_under_30": 28.0,
+     "yougov_xtab_approve_age_30_44": 28.0,
+     "yougov_xtab_approve_age_45_64": 41.0,
+     "yougov_xtab_approve_age_65_up": 43.0,
+     "yougov_xtab_approve_race_white": 42.0,
+     "yougov_xtab_approve_race_black": 16.0,
+     "yougov_xtab_approve_race_hispanic": 27.0,
+     "yougov_xtab_approve_male": 41.0,
+     "yougov_xtab_approve_female": 32.0,
+     "yougov_xtab_approve_edu_hs_or_less": 47.0,
+     "yougov_xtab_approve_edu_some_college": 35.0,
+     "yougov_xtab_approve_edu_college_grad": 30.0,
+     "yougov_xtab_approve_edu_postgrad": 29.0
+    },
+    "resolution": {
+     "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+     "release_date": "2026-11-10",
+     "observed_dates": {
+      "yougov_xtab_approve_dem": "2026-11-11",
+      "yougov_xtab_approve_ind": "2026-11-11",
+      "yougov_xtab_approve_rep": "2026-11-11",
+      "yougov_xtab_approve_age_under_30": "2026-11-11",
+      "yougov_xtab_approve_age_30_44": "2026-11-11",
+      "yougov_xtab_approve_age_45_64": "2026-11-11",
+      "yougov_xtab_approve_age_65_up": "2026-11-11",
+      "yougov_xtab_approve_race_white": "2026-11-11",
+      "yougov_xtab_approve_race_black": "2026-11-11",
+      "yougov_xtab_approve_race_hispanic": "2026-11-11",
+      "yougov_xtab_approve_male": "2026-11-11",
+      "yougov_xtab_approve_female": "2026-11-11",
+      "yougov_xtab_approve_edu_hs_or_less": "2026-11-11",
+      "yougov_xtab_approve_edu_some_college": "2026-11-11",
+      "yougov_xtab_approve_edu_college_grad": "2026-11-11",
+      "yougov_xtab_approve_edu_postgrad": "2026-11-11"
+     }
+    },
+    "entries": [
+     {
+      "entrant": "apodex-futureflow",
+      "energy": 6.7043,
+      "skill": 0.6354,
+      "level": 0.1662,
+      "structure": 6.6672,
+      "mean_cell_crps": 1.2978
+     },
+     {
+      "entrant": "yulan-onesim",
+      "energy": 7.3468,
+      "skill": 0.6005,
+      "level": 0.315,
+      "structure": 7.2048,
+      "mean_cell_crps": 1.3771
+     },
+     {
+      "entrant": "h2oai-superagent",
+      "energy": 7.5043,
+      "skill": 0.5919,
+      "level": 0.1105,
+      "structure": 7.5243,
+      "mean_cell_crps": 1.457
+     },
+     {
+      "entrant": "vac-population-profiles",
+      "energy": 7.6717,
+      "skill": 0.5828,
+      "level": 0.4103,
+      "structure": 7.4283,
+      "mean_cell_crps": 1.4557
+     },
+     {
+      "entrant": "xumi",
+      "energy": 9.7912,
+      "skill": 0.4675,
+      "level": 1.5421,
+      "structure": 8.0548,
+      "mean_cell_crps": 1.9084
+     },
+     {
+      "entrant": "h2oai-marina",
+      "energy": 10.4679,
+      "skill": 0.4307,
+      "level": 1.1943,
+      "structure": 9.3621,
+      "mean_cell_crps": 1.9912
+     },
+     {
+      "entrant": "crowd",
+      "energy": 12.9915,
+      "skill": 0.2935,
+      "level": 1.0161,
+      "structure": 12.2657,
+      "mean_cell_crps": 1.7632
+     },
+     {
+      "entrant": "flower-forecast",
+      "energy": 14.8222,
+      "skill": 0.194,
+      "level": 2.8041,
+      "structure": 10.9979,
+      "mean_cell_crps": 2.8463
+     },
+     {
+      "entrant": "persistence",
+      "energy": 18.3888,
+      "skill": 0.0,
+      "level": 3.3592,
+      "structure": 13.3848,
+      "mean_cell_crps": 3.3721
+     },
+     {
+      "entrant": "worldvac-base",
+      "energy": 18.3888,
+      "skill": 0.0,
+      "level": 3.3592,
+      "structure": 13.3848,
+      "mean_cell_crps": 3.3721
+     },
+     {
+      "entrant": "zhengzheng-agent",
+      "energy": 129.413,
+      "skill": -6.0376,
+      "level": 29.2526,
+      "structure": 58.8854,
+      "mean_cell_crps": 28.7342
+     }
+    ]
+   },
+   {
     "round_id": "civiqs-profile-2026-w46",
     "release_at": "2026-11-13T22:00:00Z",
     "cells": [
@@ -108802,6 +110357,232 @@
       "level": 21.0251,
       "structure": 21.5061,
       "mean_cell_crps": 20.3801
+     }
+    ]
+   },
+   {
+    "round_id": "yougov-xtab-2026-w47",
+    "release_at": "2026-11-17T14:00:00Z",
+    "cells": [
+     "yougov_xtab_approve_dem",
+     "yougov_xtab_approve_ind",
+     "yougov_xtab_approve_rep",
+     "yougov_xtab_approve_age_under_30",
+     "yougov_xtab_approve_age_30_44",
+     "yougov_xtab_approve_age_45_64",
+     "yougov_xtab_approve_age_65_up",
+     "yougov_xtab_approve_race_white",
+     "yougov_xtab_approve_race_black",
+     "yougov_xtab_approve_race_hispanic",
+     "yougov_xtab_approve_male",
+     "yougov_xtab_approve_female",
+     "yougov_xtab_approve_edu_hs_or_less",
+     "yougov_xtab_approve_edu_some_college",
+     "yougov_xtab_approve_edu_college_grad",
+     "yougov_xtab_approve_edu_postgrad"
+    ],
+    "n_cells": 16,
+    "persistence_energy": 13.4355,
+    "outcome": {
+     "yougov_xtab_approve_dem": 4.0,
+     "yougov_xtab_approve_ind": 25.0,
+     "yougov_xtab_approve_rep": 81.0,
+     "yougov_xtab_approve_age_under_30": 31.0,
+     "yougov_xtab_approve_age_30_44": 32.0,
+     "yougov_xtab_approve_age_45_64": 37.0,
+     "yougov_xtab_approve_age_65_up": 44.0,
+     "yougov_xtab_approve_race_white": 43.0,
+     "yougov_xtab_approve_race_black": 11.0,
+     "yougov_xtab_approve_race_hispanic": 32.0,
+     "yougov_xtab_approve_male": 42.0,
+     "yougov_xtab_approve_female": 32.0,
+     "yougov_xtab_approve_edu_hs_or_less": 41.0,
+     "yougov_xtab_approve_edu_some_college": 37.0,
+     "yougov_xtab_approve_edu_college_grad": 36.0,
+     "yougov_xtab_approve_edu_postgrad": 29.0
+    },
+    "resolution": {
+     "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+     "release_date": "2026-11-17",
+     "observed_dates": {
+      "yougov_xtab_approve_dem": "2026-11-16",
+      "yougov_xtab_approve_ind": "2026-11-16",
+      "yougov_xtab_approve_rep": "2026-11-16",
+      "yougov_xtab_approve_age_under_30": "2026-11-16",
+      "yougov_xtab_approve_age_30_44": "2026-11-16",
+      "yougov_xtab_approve_age_45_64": "2026-11-16",
+      "yougov_xtab_approve_age_65_up": "2026-11-16",
+      "yougov_xtab_approve_race_white": "2026-11-16",
+      "yougov_xtab_approve_race_black": "2026-11-16",
+      "yougov_xtab_approve_race_hispanic": "2026-11-16",
+      "yougov_xtab_approve_male": "2026-11-16",
+      "yougov_xtab_approve_female": "2026-11-16",
+      "yougov_xtab_approve_edu_hs_or_less": "2026-11-16",
+      "yougov_xtab_approve_edu_some_college": "2026-11-16",
+      "yougov_xtab_approve_edu_college_grad": "2026-11-16",
+      "yougov_xtab_approve_edu_postgrad": "2026-11-16"
+     }
+    },
+    "entries": [
+     {
+      "entrant": "glm-web-superfc",
+      "energy": 4.5788,
+      "skill": 0.6592,
+      "level": 0.3723,
+      "structure": 4.2544,
+      "mean_cell_crps": 0.9421
+     },
+     {
+      "entrant": "glm-web",
+      "energy": 5.2088,
+      "skill": 0.6123,
+      "level": 0.1334,
+      "structure": 5.1752,
+      "mean_cell_crps": 1.0623
+     },
+     {
+      "entrant": "claude-sonnet-web-superfc",
+      "energy": 5.5144,
+      "skill": 0.5896,
+      "level": 0.3236,
+      "structure": 5.3006,
+      "mean_cell_crps": 1.098
+     },
+     {
+      "entrant": "h2oai-marina",
+      "energy": 5.7828,
+      "skill": 0.5696,
+      "level": 0.6602,
+      "structure": 5.1513,
+      "mean_cell_crps": 1.1394
+     },
+     {
+      "entrant": "gpt-5.6-luna-web",
+      "energy": 6.0075,
+      "skill": 0.5529,
+      "level": 0.9685,
+      "structure": 4.9094,
+      "mean_cell_crps": 1.221
+     },
+     {
+      "entrant": "yulan-onesim",
+      "energy": 6.123,
+      "skill": 0.5443,
+      "level": 0.1481,
+      "structure": 6.0918,
+      "mean_cell_crps": 1.2005
+     },
+     {
+      "entrant": "h2oai-superagent",
+      "energy": 6.2327,
+      "skill": 0.5361,
+      "level": 0.1844,
+      "structure": 6.1578,
+      "mean_cell_crps": 1.2113
+     },
+     {
+      "entrant": "xumi",
+      "energy": 6.2522,
+      "skill": 0.5347,
+      "level": 0.8687,
+      "structure": 5.3425,
+      "mean_cell_crps": 1.2099
+     },
+     {
+      "entrant": "gpt-5.6-luna-web-superfc",
+      "energy": 6.3505,
+      "skill": 0.5273,
+      "level": 0.1972,
+      "structure": 6.2731,
+      "mean_cell_crps": 1.2437
+     },
+     {
+      "entrant": "minds-mosaic",
+      "energy": 7.3209,
+      "skill": 0.4551,
+      "level": 1.4688,
+      "structure": 5.3936,
+      "mean_cell_crps": 1.4759
+     },
+     {
+      "entrant": "apodex-futureflow",
+      "energy": 7.6309,
+      "skill": 0.432,
+      "level": 0.3289,
+      "structure": 7.4533,
+      "mean_cell_crps": 1.509
+     },
+     {
+      "entrant": "gemini-pro-web-superfc",
+      "energy": 7.9907,
+      "skill": 0.4053,
+      "level": 1.9059,
+      "structure": 5.1093,
+      "mean_cell_crps": 1.6516
+     },
+     {
+      "entrant": "claude-sonnet-web",
+      "energy": 8.3448,
+      "skill": 0.3789,
+      "level": 2.0577,
+      "structure": 5.0726,
+      "mean_cell_crps": 1.7553
+     },
+     {
+      "entrant": "crowd",
+      "energy": 8.9815,
+      "skill": 0.3315,
+      "level": 0.9727,
+      "structure": 8.2256,
+      "mean_cell_crps": 1.235
+     },
+     {
+      "entrant": "vac-population-profiles",
+      "energy": 9.335,
+      "skill": 0.3052,
+      "level": 0.4006,
+      "structure": 9.1238,
+      "mean_cell_crps": 1.8075
+     },
+     {
+      "entrant": "flower-forecast",
+      "energy": 10.0939,
+      "skill": 0.2487,
+      "level": 2.1166,
+      "structure": 7.0973,
+      "mean_cell_crps": 2.1082
+     },
+     {
+      "entrant": "gemini-pro-web",
+      "energy": 12.3143,
+      "skill": 0.0834,
+      "level": 3.4295,
+      "structure": 5.7365,
+      "mean_cell_crps": 2.6246
+     },
+     {
+      "entrant": "persistence",
+      "energy": 13.4355,
+      "skill": 0.0,
+      "level": 2.6717,
+      "structure": 9.213,
+      "mean_cell_crps": 2.7767
+     },
+     {
+      "entrant": "worldvac-base",
+      "energy": 13.4355,
+      "skill": 0.0,
+      "level": 2.6717,
+      "structure": 9.213,
+      "mean_cell_crps": 2.7767
+     },
+     {
+      "entrant": "zhengzheng-agent",
+      "energy": 132.3683,
+      "skill": -8.8521,
+      "level": 29.9401,
+      "structure": 60.0092,
+      "mean_cell_crps": 29.4217
      }
     ]
    },
@@ -109193,6 +110974,208 @@
     ]
    },
    {
+    "round_id": "yougov-xtab-2026-w48",
+    "release_at": "2026-11-24T14:00:00Z",
+    "cells": [
+     "yougov_xtab_approve_dem",
+     "yougov_xtab_approve_ind",
+     "yougov_xtab_approve_rep",
+     "yougov_xtab_approve_age_under_30",
+     "yougov_xtab_approve_age_30_44",
+     "yougov_xtab_approve_age_45_64",
+     "yougov_xtab_approve_age_65_up",
+     "yougov_xtab_approve_race_white",
+     "yougov_xtab_approve_race_black",
+     "yougov_xtab_approve_race_hispanic",
+     "yougov_xtab_approve_male",
+     "yougov_xtab_approve_female",
+     "yougov_xtab_approve_edu_hs_or_less",
+     "yougov_xtab_approve_edu_some_college",
+     "yougov_xtab_approve_edu_college_grad",
+     "yougov_xtab_approve_edu_postgrad"
+    ],
+    "n_cells": 16,
+    "persistence_energy": 18.9321,
+    "outcome": {
+     "yougov_xtab_approve_dem": 3.0,
+     "yougov_xtab_approve_ind": 24.0,
+     "yougov_xtab_approve_rep": 77.0,
+     "yougov_xtab_approve_age_under_30": 34.0,
+     "yougov_xtab_approve_age_30_44": 33.0,
+     "yougov_xtab_approve_age_45_64": 35.0,
+     "yougov_xtab_approve_age_65_up": 39.0,
+     "yougov_xtab_approve_race_white": 40.0,
+     "yougov_xtab_approve_race_black": 16.0,
+     "yougov_xtab_approve_race_hispanic": 34.0,
+     "yougov_xtab_approve_male": 40.0,
+     "yougov_xtab_approve_female": 31.0,
+     "yougov_xtab_approve_edu_hs_or_less": 41.0,
+     "yougov_xtab_approve_edu_some_college": 34.0,
+     "yougov_xtab_approve_edu_college_grad": 32.0,
+     "yougov_xtab_approve_edu_postgrad": 32.0
+    },
+    "resolution": {
+     "method": "each cell's own series value as of the release date, from the Economist/YouGov tracker workbook, the wave dated inside the seven days ending on the release date; the same freeze the round's per-cell persistence null used",
+     "release_date": "2026-11-24",
+     "observed_dates": {
+      "yougov_xtab_approve_dem": "2026-11-23",
+      "yougov_xtab_approve_ind": "2026-11-23",
+      "yougov_xtab_approve_rep": "2026-11-23",
+      "yougov_xtab_approve_age_under_30": "2026-11-23",
+      "yougov_xtab_approve_age_30_44": "2026-11-23",
+      "yougov_xtab_approve_age_45_64": "2026-11-23",
+      "yougov_xtab_approve_age_65_up": "2026-11-23",
+      "yougov_xtab_approve_race_white": "2026-11-23",
+      "yougov_xtab_approve_race_black": "2026-11-23",
+      "yougov_xtab_approve_race_hispanic": "2026-11-23",
+      "yougov_xtab_approve_male": "2026-11-23",
+      "yougov_xtab_approve_female": "2026-11-23",
+      "yougov_xtab_approve_edu_hs_or_less": "2026-11-23",
+      "yougov_xtab_approve_edu_some_college": "2026-11-23",
+      "yougov_xtab_approve_edu_college_grad": "2026-11-23",
+      "yougov_xtab_approve_edu_postgrad": "2026-11-23"
+     }
+    },
+    "entries": [
+     {
+      "entrant": "yulan-onesim",
+      "energy": 6.4932,
+      "skill": 0.657,
+      "level": 0.9473,
+      "structure": 5.4391,
+      "mean_cell_crps": 1.371
+     },
+     {
+      "entrant": "h2oai-superagent",
+      "energy": 7.406,
+      "skill": 0.6088,
+      "level": 0.4497,
+      "structure": 7.1144,
+      "mean_cell_crps": 1.5462
+     },
+     {
+      "entrant": "apodex-futureflow",
+      "energy": 7.5036,
+      "skill": 0.6037,
+      "level": 0.3539,
+      "structure": 7.3141,
+      "mean_cell_crps": 1.5488
+     },
+     {
+      "entrant": "vac-population-profiles",
+      "energy": 7.5217,
+      "skill": 0.6027,
+      "level": 0.3376,
+      "structure": 7.3453,
+      "mean_cell_crps": 1.5462
+     },
+     {
+      "entrant": "deepseek-pro-web-superfc",
+      "energy": 8.5585,
+      "skill": 0.5479,
+      "level": 0.662,
+      "structure": 8.0379,
+      "mean_cell_crps": 1.7583
+     },
+     {
+      "entrant": "gemini-pro-web-superfc",
+      "energy": 8.909,
+      "skill": 0.5294,
+      "level": 0.9768,
+      "structure": 8.0154,
+      "mean_cell_crps": 1.8659
+     },
+     {
+      "entrant": "claude-sonnet-web",
+      "energy": 9.4515,
+      "skill": 0.5008,
+      "level": 1.6076,
+      "structure": 7.499,
+      "mean_cell_crps": 2.0229
+     },
+     {
+      "entrant": "gpt-5.6-luna-web",
+      "energy": 9.6595,
+      "skill": 0.4898,
+      "level": 1.4151,
+      "structure": 8.1199,
+      "mean_cell_crps": 1.9667
+     },
+     {
+      "entrant": "crowd",
+      "energy": 9.7618,
+      "skill": 0.4844,
+      "level": 0.4557,
+      "structure": 9.4096,
+      "mean_cell_crps": 1.8517
+     },
+     {
+      "entrant": "flower-forecast",
+      "energy": 10.3312,
+      "skill": 0.4543,
+      "level": 1.9484,
+      "structure": 7.7669,
+      "mean_cell_crps": 2.1916
+     },
+     {
+      "entrant": "xumi",
+      "energy": 10.6762,
+      "skill": 0.4361,
+      "level": 1.5947,
+      "structure": 8.9176,
+      "mean_cell_crps": 2.2963
+     },
+     {
+      "entrant": "gpt-5.6-luna-web-superfc",
+      "energy": 10.8191,
+      "skill": 0.4285,
+      "level": 1.0207,
+      "structure": 10.0016,
+      "mean_cell_crps": 2.221
+     },
+     {
+      "entrant": "claude-sonnet-web-superfc",
+      "energy": 11.176,
+      "skill": 0.4097,
+      "level": 2.1156,
+      "structure": 8.3482,
+      "mean_cell_crps": 2.3616
+     },
+     {
+      "entrant": "deepseek-pro-web",
+      "energy": 13.4843,
+      "skill": 0.2878,
+      "level": 2.0514,
+      "structure": 11.1755,
+      "mean_cell_crps": 2.7504
+     },
+     {
+      "entrant": "persistence",
+      "energy": 18.9321,
+      "skill": 0.0,
+      "level": 3.4217,
+      "structure": 13.8848,
+      "mean_cell_crps": 3.8507
+     },
+     {
+      "entrant": "worldvac-base",
+      "energy": 18.9321,
+      "skill": 0.0,
+      "level": 3.4217,
+      "structure": 13.8848,
+      "mean_cell_crps": 3.8507
+     },
+     {
+      "entrant": "zhengzheng-agent",
+      "energy": 127.195,
+      "skill": -5.7185,
+      "level": 29.1901,
+      "structure": 54.533,
+      "mean_cell_crps": 28.7689
+     }
+    ]
+   },
+   {
     "round_id": "civiqs-profile-2026-w48",
     "release_at": "2026-11-27T22:00:00Z",
     "cells": [
@@ -109381,20 +111364,36 @@
     "mean_structure": 3.2352
    },
    {
+    "entrant": "h2oai-superagent",
+    "rounds": 26,
+    "mean_energy": 4.7479,
+    "mean_skill": 0.3257,
+    "mean_level": 0.501,
+    "mean_structure": 4.1942
+   },
+   {
+    "entrant": "apodex-futureflow",
+    "rounds": 28,
+    "mean_energy": 4.8196,
+    "mean_skill": 0.3061,
+    "mean_level": 0.4767,
+    "mean_structure": 4.364
+   },
+   {
+    "entrant": "yulan-onesim",
+    "rounds": 20,
+    "mean_energy": 4.6289,
+    "mean_skill": 0.2903,
+    "mean_level": 0.6016,
+    "mean_structure": 3.9401
+   },
+   {
     "entrant": "qwen-3.8-web",
     "rounds": 7,
     "mean_energy": 4.3632,
     "mean_skill": 0.2901,
     "mean_level": 0.8778,
     "mean_structure": 2.8837
-   },
-   {
-    "entrant": "h2oai-superagent",
-    "rounds": 21,
-    "mean_energy": 4.0885,
-    "mean_skill": 0.2807,
-    "mean_level": 0.4455,
-    "mean_structure": 3.5939
    },
    {
     "entrant": "deepseek-flash-web-superfc",
@@ -109405,12 +111404,28 @@
     "mean_structure": 3.4941
    },
    {
-    "entrant": "apodex-futureflow",
-    "rounds": 23,
-    "mean_energy": 4.1586,
-    "mean_skill": 0.2663,
-    "mean_level": 0.4218,
-    "mean_structure": 3.793
+    "entrant": "vac-population-profiles",
+    "rounds": 15,
+    "mean_energy": 5.2621,
+    "mean_skill": 0.2579,
+    "mean_level": 0.4456,
+    "mean_structure": 4.7531
+   },
+   {
+    "entrant": "h2oai-marina",
+    "rounds": 24,
+    "mean_energy": 5.0611,
+    "mean_skill": 0.2572,
+    "mean_level": 0.5262,
+    "mean_structure": 4.576
+   },
+   {
+    "entrant": "xumi",
+    "rounds": 8,
+    "mean_energy": 4.9461,
+    "mean_skill": 0.2505,
+    "mean_level": 0.6909,
+    "mean_structure": 4.199
    },
    {
     "entrant": "qwen-3.8-web-superfc",
@@ -109429,52 +111444,36 @@
     "mean_structure": 2.1599
    },
    {
-    "entrant": "h2oai-marina",
-    "rounds": 20,
-    "mean_energy": 4.4178,
-    "mean_skill": 0.2201,
-    "mean_level": 0.4093,
-    "mean_structure": 4.0655
-   },
-   {
-    "entrant": "yulan-onesim",
-    "rounds": 15,
-    "mean_energy": 3.6448,
-    "mean_skill": 0.2187,
-    "mean_level": 0.4833,
-    "mean_structure": 3.105
-   },
-   {
-    "entrant": "vac-population-profiles",
-    "rounds": 11,
-    "mean_energy": 4.1528,
-    "mean_skill": 0.2111,
-    "mean_level": 0.4875,
-    "mean_structure": 3.5172
-   },
-   {
     "entrant": "grok-web",
-    "rounds": 24,
-    "mean_energy": 5.5714,
-    "mean_skill": 0.1941,
-    "mean_level": 0.7016,
-    "mean_structure": 4.6722
+    "rounds": 26,
+    "mean_energy": 5.7389,
+    "mean_skill": 0.2151,
+    "mean_level": 0.7313,
+    "mean_structure": 4.8145
    },
    {
     "entrant": "grok-web-superfc",
-    "rounds": 24,
-    "mean_energy": 5.7391,
-    "mean_skill": 0.1769,
-    "mean_level": 0.7582,
-    "mean_structure": 4.733
+    "rounds": 26,
+    "mean_energy": 5.922,
+    "mean_skill": 0.1951,
+    "mean_level": 0.8187,
+    "mean_structure": 4.8401
+   },
+   {
+    "entrant": "gemini-pro-web-superfc",
+    "rounds": 30,
+    "mean_energy": 5.8518,
+    "mean_skill": 0.1902,
+    "mean_level": 0.8252,
+    "mean_structure": 4.8125
    },
    {
     "entrant": "gemini-pro-web",
-    "rounds": 26,
-    "mean_energy": 5.3767,
-    "mean_skill": 0.1758,
-    "mean_level": 0.6845,
-    "mean_structure": 4.4627
+    "rounds": 29,
+    "mean_energy": 5.8538,
+    "mean_skill": 0.1871,
+    "mean_level": 0.8481,
+    "mean_structure": 4.6554
    },
    {
     "entrant": "deepseek-flash-web",
@@ -109485,12 +111484,28 @@
     "mean_structure": 4.6322
    },
    {
-    "entrant": "gemini-pro-web-superfc",
+    "entrant": "claude-sonnet-web-superfc",
+    "rounds": 29,
+    "mean_energy": 5.7331,
+    "mean_skill": 0.1557,
+    "mean_level": 0.7577,
+    "mean_structure": 4.8296
+   },
+   {
+    "entrant": "glm-web-superfc",
     "rounds": 26,
-    "mean_energy": 5.4127,
-    "mean_skill": 0.158,
-    "mean_level": 0.7013,
-    "mean_structure": 4.5564
+    "mean_energy": 6.4326,
+    "mean_skill": 0.15,
+    "mean_level": 0.8866,
+    "mean_structure": 5.2246
+   },
+   {
+    "entrant": "glm-web",
+    "rounds": 27,
+    "mean_energy": 5.9593,
+    "mean_skill": 0.1356,
+    "mean_level": 0.7128,
+    "mean_structure": 5.0751
    },
    {
     "entrant": "vac-collective-attention",
@@ -109501,36 +111516,20 @@
     "mean_structure": 3.3281
    },
    {
-    "entrant": "glm-web-superfc",
-    "rounds": 23,
-    "mean_energy": 6.1828,
-    "mean_skill": 0.1159,
-    "mean_level": 0.8178,
-    "mean_structure": 5.0563
+    "entrant": "gpt-5.6-luna-web-superfc",
+    "rounds": 30,
+    "mean_energy": 6.0842,
+    "mean_skill": 0.1225,
+    "mean_level": 0.7971,
+    "mean_structure": 5.0545
    },
    {
-    "entrant": "xumi",
-    "rounds": 5,
-    "mean_energy": 2.5698,
-    "mean_skill": 0.1131,
-    "mean_level": 0.3043,
-    "mean_structure": 2.2554
-   },
-   {
-    "entrant": "claude-sonnet-web-superfc",
-    "rounds": 25,
-    "mean_energy": 5.3003,
-    "mean_skill": 0.1079,
-    "mean_level": 0.6453,
-    "mean_structure": 4.5587
-   },
-   {
-    "entrant": "glm-web",
-    "rounds": 24,
-    "mean_energy": 5.7625,
-    "mean_skill": 0.0949,
-    "mean_level": 0.6796,
-    "mean_structure": 4.9049
+    "entrant": "minds-mosaic",
+    "rounds": 4,
+    "mean_energy": 7.442,
+    "mean_skill": 0.1167,
+    "mean_level": 1.1869,
+    "mean_structure": 5.9361
    },
    {
     "entrant": "gpt-5.6-terra-web-superfc",
@@ -109541,12 +111540,12 @@
     "mean_structure": 3.688
    },
    {
-    "entrant": "gpt-5.6-luna-web-superfc",
-    "rounds": 26,
-    "mean_energy": 5.6918,
-    "mean_skill": 0.0737,
-    "mean_level": 0.7514,
-    "mean_structure": 4.695
+    "entrant": "deepseek-pro-web-superfc",
+    "rounds": 28,
+    "mean_energy": 6.5505,
+    "mean_skill": 0.0798,
+    "mean_level": 0.9307,
+    "mean_structure": 5.3332
    },
    {
     "entrant": "kimi-web-superfc",
@@ -109557,52 +111556,52 @@
     "mean_structure": 4.5059
    },
    {
-    "entrant": "deepseek-pro-web-superfc",
-    "rounds": 25,
-    "mean_energy": 6.1868,
-    "mean_skill": 0.0489,
-    "mean_level": 0.8778,
-    "mean_structure": 5.0182
-   },
-   {
     "entrant": "deepseek-pro-web",
-    "rounds": 25,
-    "mean_energy": 6.052,
-    "mean_skill": 0.0354,
-    "mean_level": 0.8605,
-    "mean_structure": 4.9088
-   },
-   {
-    "entrant": "worldvac-base",
-    "rounds": 24,
-    "mean_energy": 6.0584,
-    "mean_skill": 0.0063,
-    "mean_level": 0.6993,
-    "mean_structure": 5.1735
-   },
-   {
-    "entrant": "persistence",
-    "rounds": 31,
-    "mean_energy": 6.3705,
-    "mean_skill": 0.0059,
-    "mean_level": 0.7716,
-    "mean_structure": 5.2578
-   },
-   {
-    "entrant": "gpt-5.6-luna-web",
-    "rounds": 26,
-    "mean_energy": 6.2936,
-    "mean_skill": -0.0598,
-    "mean_level": 0.8448,
-    "mean_structure": 5.1475
+    "rounds": 28,
+    "mean_energy": 6.7101,
+    "mean_skill": 0.0546,
+    "mean_level": 1.0133,
+    "mean_structure": 5.3555
    },
    {
     "entrant": "flower-forecast",
-    "rounds": 8,
-    "mean_energy": 3.4848,
-    "mean_skill": -0.0701,
-    "mean_level": 0.3615,
-    "mean_structure": 3.2188
+    "rounds": 12,
+    "mean_energy": 6.7601,
+    "mean_skill": 0.0371,
+    "mean_level": 1.092,
+    "mean_structure": 5.4167
+   },
+   {
+    "entrant": "gpt-5.6-luna-web",
+    "rounds": 30,
+    "mean_energy": 6.5749,
+    "mean_skill": 0.0068,
+    "mean_level": 0.8874,
+    "mean_structure": 5.4038
+   },
+   {
+    "entrant": "worldvac-base",
+    "rounds": 29,
+    "mean_energy": 7.7795,
+    "mean_skill": 0.0052,
+    "mean_level": 1.0674,
+    "mean_structure": 6.3401
+   },
+   {
+    "entrant": "persistence",
+    "rounds": 36,
+    "mean_energy": 7.7136,
+    "mean_skill": 0.0051,
+    "mean_level": 1.058,
+    "mean_structure": 6.1859
+   },
+   {
+    "entrant": "crowd",
+    "rounds": 35,
+    "mean_energy": 7.0042,
+    "mean_skill": -0.0862,
+    "mean_level": 0.8683,
+    "mean_structure": 6.1333
    },
    {
     "entrant": "51folds-agent",
@@ -109621,14 +111620,6 @@
     "mean_structure": 4.5784
    },
    {
-    "entrant": "crowd",
-    "rounds": 30,
-    "mean_energy": 6.4346,
-    "mean_skill": -0.151,
-    "mean_level": 0.8341,
-    "mean_structure": 5.5882
-   },
-   {
     "entrant": "kimi-web",
     "rounds": 7,
     "mean_energy": 5.7755,
@@ -109637,65 +111628,37 @@
     "mean_structure": 4.7742
    },
    {
-    "entrant": "minds-mosaic",
-    "rounds": 2,
-    "mean_energy": 4.8684,
-    "mean_skill": -0.1795,
-    "mean_level": 0.4165,
-    "mean_structure": 4.4938
-   },
-   {
     "entrant": "claude-sonnet-web",
-    "rounds": 25,
-    "mean_energy": 14.5566,
-    "mean_skill": -1.5298,
-    "mean_level": 1.3662,
-    "mean_structure": 13.3383
+    "rounds": 29,
+    "mean_energy": 13.7842,
+    "mean_skill": -1.2637,
+    "mean_level": 1.425,
+    "mean_structure": 12.3895
    },
    {
     "entrant": "zhengzheng-agent",
-    "rounds": 23,
-    "mean_energy": 106.6944,
-    "mean_skill": -20.5131,
-    "mean_level": 17.4432,
-    "mean_structure": 77.7739
+    "rounds": 28,
+    "mean_energy": 111.1906,
+    "mean_skill": -18.2927,
+    "mean_level": 19.7068,
+    "mean_structure": 74.1534
    }
   ],
   "matched": [
    {
     "entrant": "persistence",
-    "rounds": 31,
-    "mean_energy": 6.3705,
-    "mean_skill": 0.0059,
-    "mean_level": 0.7716,
-    "mean_structure": 5.2578
+    "rounds": 36,
+    "mean_energy": 7.7136,
+    "mean_skill": 0.0051,
+    "mean_level": 1.058,
+    "mean_structure": 6.1859
    }
   ],
-  "matched_rounds": 31,
+  "matched_rounds": 36,
   "skipped": [
    [
-    "yougov-xtab-2026-w44",
-    "yougov-xtab-2026-w44: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-10-20 predates the freeze 2026-10-25; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-10-20 predates the freeze 2026-10-25; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-10-20 predates the freeze 2026-10-25; nothing has published since the round froze ..."
-   ],
-   [
-    "yougov-xtab-2026-w45",
-    "yougov-xtab-2026-w45: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-10-20 predates the freeze 2026-11-01; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-10-20 predates the freeze 2026-11-01; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-10-20 predates the freeze 2026-11-01; nothing has published since the round froze ..."
-   ],
-   [
-    "yougov-xtab-2026-w46",
-    "yougov-xtab-2026-w46: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-10-20 predates the freeze 2026-11-08; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-10-20 predates the freeze 2026-11-08; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-10-20 predates the freeze 2026-11-08; nothing has published since the round froze ..."
-   ],
-   [
-    "yougov-xtab-2026-w47",
-    "yougov-xtab-2026-w47: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-10-20 predates the freeze 2026-11-15; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-10-20 predates the freeze 2026-11-15; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-10-20 predates the freeze 2026-11-15; nothing has published since the round froze ..."
-   ],
-   [
-    "yougov-xtab-2026-w48",
-    "yougov-xtab-2026-w48: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-10-20 predates the freeze 2026-11-22; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-10-20 predates the freeze 2026-11-22; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-10-20 predates the freeze 2026-11-22; nothing has published since the round froze ..."
-   ],
-   [
     "yougov-xtab-2026-w49",
-    "yougov-xtab-2026-w49: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-10-20 predates the freeze 2026-11-29; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-10-20 predates the freeze 2026-11-29; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-10-20 predates the freeze 2026-11-29; nothing has published since the round froze ..."
+    "yougov-xtab-2026-w49: cannot resolve 16 of 16 cells: yougov_xtab_approve_dem: newest observation 2026-11-23 predates the freeze 2026-11-29; nothing has published since the round froze; yougov_xtab_approve_ind: newest observation 2026-11-23 predates the freeze 2026-11-29; nothing has published since the round froze; yougov_xtab_approve_rep: newest observation 2026-11-23 predates the freeze 2026-11-29; nothing has published since the round froze ..."
    ]
   ],
   "note": "energy score (multivariate CRPS) over the round's cell vector; skill = 1 - ES(entrant) / ES(per-cell persistence). `matched` holds only entrants who answered every scored profile round."
@@ -136897,7 +138860,7 @@
    },
    {
     "date": "2025-06-16",
-    "value": 46.77
+    "value": 46.76
    },
    {
     "date": "2025-06-23",
@@ -136937,7 +138900,7 @@
    },
    {
     "date": "2025-08-25",
-    "value": 45.15
+    "value": 45.14
    },
    {
     "date": "2025-09-01",
@@ -136981,7 +138944,7 @@
    },
    {
     "date": "2025-11-10",
-    "value": 42.53
+    "value": 42.52
    },
    {
     "date": "2025-11-17",
@@ -136997,7 +138960,7 @@
    },
    {
     "date": "2025-12-08",
-    "value": 43.12
+    "value": 43.11
    },
    {
     "date": "2025-12-15",
@@ -137045,7 +139008,7 @@
    },
    {
     "date": "2026-03-02",
-    "value": 43.03
+    "value": 43.02
    },
    {
     "date": "2026-03-09",
@@ -137061,7 +139024,7 @@
    },
    {
     "date": "2026-03-30",
-    "value": 40.78
+    "value": 40.77
    },
    {
     "date": "2026-04-06",
@@ -137081,7 +139044,7 @@
    },
    {
     "date": "2026-05-04",
-    "value": 39.96
+    "value": 39.95
    },
    {
     "date": "2026-05-11",
@@ -137089,7 +139052,7 @@
    },
    {
     "date": "2026-05-18",
-    "value": 39.33
+    "value": 39.34
    },
    {
     "date": "2026-05-25",
@@ -137101,11 +139064,11 @@
    },
    {
     "date": "2026-06-08",
-    "value": 39.49
+    "value": 39.5
    },
    {
     "date": "2026-06-15",
-    "value": 39.79
+    "value": 39.8
    },
    {
     "date": "2026-06-22",
@@ -137117,7 +139080,7 @@
    },
    {
     "date": "2026-07-06",
-    "value": 40.38
+    "value": 40.37
    },
    {
     "date": "2026-07-13",
@@ -137125,7 +139088,7 @@
    },
    {
     "date": "2026-07-20",
-    "value": 40.36
+    "value": 40.35
    },
    {
     "date": "2026-07-27",
@@ -137145,7 +139108,7 @@
    },
    {
     "date": "2026-08-24",
-    "value": 39.57
+    "value": 39.56
    },
    {
     "date": "2026-08-31",
@@ -137157,7 +139120,7 @@
    },
    {
     "date": "2026-09-14",
-    "value": 39.56
+    "value": 39.55
    },
    {
     "date": "2026-09-21",
@@ -137165,11 +139128,11 @@
    },
    {
     "date": "2026-09-28",
-    "value": 38.63
+    "value": 38.62
    },
    {
     "date": "2026-10-05",
-    "value": 38.4
+    "value": 38.39
    },
    {
     "date": "2026-10-12",
@@ -137177,11 +139140,11 @@
    },
    {
     "date": "2026-10-19",
-    "value": 38.77
+    "value": 38.76
    },
    {
     "date": "2026-10-26",
-    "value": 38.56
+    "value": 38.55
    },
    {
     "date": "2026-11-02",
@@ -137189,11 +139152,11 @@
    },
    {
     "date": "2026-11-09",
-    "value": 38.41
+    "value": 38.38
    },
    {
     "date": "2026-11-16",
-    "value": 37.67
+    "value": 37.66
    },
    {
     "date": "2026-11-23",
@@ -137201,7 +139164,7 @@
    },
    {
     "date": "2026-11-30",
-    "value": 37.7
+    "value": 37.79
    }
   ],
   "umich_sentiment": [
@@ -139764,6 +141727,14 @@
    {
     "date": "2026-09-03",
     "value": 44.0
+   },
+   {
+    "date": "2026-09-29",
+    "value": 42.0
+   },
+   {
+    "date": "2026-10-27",
+    "value": 39.0
    }
   ],
   "trends_tesla": [
@@ -140516,26 +142487,6 @@
   ],
   "yougov_xtab_approve_dem": [
    {
-    "date": "2026-08-31",
-    "value": 4.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 3.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 4.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 2.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 3.0
-   },
-   {
     "date": "2026-10-05",
     "value": 4.0
    },
@@ -140546,29 +142497,29 @@
    {
     "date": "2026-10-20",
     "value": 5.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 4.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 3.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 4.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 4.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 3.0
    }
   ],
   "yougov_xtab_approve_ind": [
-   {
-    "date": "2026-08-31",
-    "value": 23.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 25.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 28.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 23.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 26.0
-   },
    {
     "date": "2026-10-05",
     "value": 24.0
@@ -140580,29 +142531,29 @@
    {
     "date": "2026-10-20",
     "value": 23.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 27.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 23.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 24.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 25.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 24.0
    }
   ],
   "yougov_xtab_approve_rep": [
-   {
-    "date": "2026-08-31",
-    "value": 79.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 80.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 82.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 80.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 77.0
-   },
    {
     "date": "2026-10-05",
     "value": 79.0
@@ -140614,29 +142565,29 @@
    {
     "date": "2026-10-20",
     "value": 87.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 81.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 75.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 79.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 81.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 77.0
    }
   ],
   "yougov_xtab_approve_age_under_30": [
-   {
-    "date": "2026-08-31",
-    "value": 29.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 29.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 31.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 28.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 29.0
-   },
    {
     "date": "2026-10-05",
     "value": 34.0
@@ -140648,29 +142599,29 @@
    {
     "date": "2026-10-20",
     "value": 36.0
-   }
-  ],
-  "yougov_xtab_approve_age_30_44": [
-   {
-    "date": "2026-08-31",
-    "value": 31.0
    },
    {
-    "date": "2026-09-07",
-    "value": 30.0
-   },
-   {
-    "date": "2026-09-14",
+    "date": "2026-10-26",
     "value": 35.0
    },
    {
-    "date": "2026-09-21",
-    "value": 32.0
+    "date": "2026-11-06",
+    "value": 30.0
    },
    {
-    "date": "2026-09-28",
-    "value": 33.0
+    "date": "2026-11-11",
+    "value": 28.0
    },
+   {
+    "date": "2026-11-16",
+    "value": 31.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 34.0
+   }
+  ],
+  "yougov_xtab_approve_age_30_44": [
    {
     "date": "2026-10-05",
     "value": 29.0
@@ -140682,30 +142633,30 @@
    {
     "date": "2026-10-20",
     "value": 36.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 33.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 31.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 28.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 32.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 33.0
    }
   ],
   "yougov_xtab_approve_age_45_64": [
    {
-    "date": "2026-08-31",
-    "value": 41.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 43.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 44.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 39.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 41.0
-   },
-   {
     "date": "2026-10-05",
     "value": 41.0
    },
@@ -140716,30 +142667,30 @@
    {
     "date": "2026-10-20",
     "value": 43.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 44.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 37.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 41.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 37.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 35.0
    }
   ],
   "yougov_xtab_approve_age_65_up": [
    {
-    "date": "2026-08-31",
-    "value": 43.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 42.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 43.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 43.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 41.0
-   },
-   {
     "date": "2026-10-05",
     "value": 43.0
    },
@@ -140750,29 +142701,29 @@
    {
     "date": "2026-10-20",
     "value": 43.0
-   }
-  ],
-  "yougov_xtab_approve_race_white": [
-   {
-    "date": "2026-08-31",
-    "value": 43.0
    },
    {
-    "date": "2026-09-07",
+    "date": "2026-10-26",
     "value": 42.0
    },
    {
-    "date": "2026-09-14",
-    "value": 45.0
-   },
-   {
-    "date": "2026-09-21",
+    "date": "2026-11-06",
     "value": 43.0
    },
    {
-    "date": "2026-09-28",
+    "date": "2026-11-11",
     "value": 43.0
    },
+   {
+    "date": "2026-11-16",
+    "value": 44.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 39.0
+   }
+  ],
+  "yougov_xtab_approve_race_white": [
    {
     "date": "2026-10-05",
     "value": 42.0
@@ -140784,29 +142735,29 @@
    {
     "date": "2026-10-20",
     "value": 46.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 44.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 41.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 42.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 43.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 40.0
    }
   ],
   "yougov_xtab_approve_race_black": [
-   {
-    "date": "2026-08-31",
-    "value": 12.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 10.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 12.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 6.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 10.0
-   },
    {
     "date": "2026-10-05",
     "value": 14.0
@@ -140818,29 +142769,29 @@
    {
     "date": "2026-10-20",
     "value": 14.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 15.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 17.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 16.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 11.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 16.0
    }
   ],
   "yougov_xtab_approve_race_hispanic": [
-   {
-    "date": "2026-08-31",
-    "value": 32.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 36.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 35.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 31.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 35.0
-   },
    {
     "date": "2026-10-05",
     "value": 41.0
@@ -140852,29 +142803,29 @@
    {
     "date": "2026-10-20",
     "value": 32.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 38.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 32.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 27.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 32.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 34.0
    }
   ],
   "yougov_xtab_approve_male": [
-   {
-    "date": "2026-08-31",
-    "value": 42.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 44.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 44.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 45.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 42.0
-   },
    {
     "date": "2026-10-05",
     "value": 43.0
@@ -140886,29 +142837,29 @@
    {
     "date": "2026-10-20",
     "value": 46.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 45.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 41.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 41.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 42.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 40.0
    }
   ],
   "yougov_xtab_approve_female": [
-   {
-    "date": "2026-08-31",
-    "value": 33.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 32.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 36.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 29.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 33.0
-   },
    {
     "date": "2026-10-05",
     "value": 33.0
@@ -140920,29 +142871,29 @@
    {
     "date": "2026-10-20",
     "value": 35.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 34.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 32.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 32.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 32.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 31.0
    }
   ],
   "yougov_xtab_approve_edu_hs_or_less": [
-   {
-    "date": "2026-08-31",
-    "value": 44.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 48.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 46.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 40.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 44.0
-   },
    {
     "date": "2026-10-05",
     "value": 45.0
@@ -140954,29 +142905,29 @@
    {
     "date": "2026-10-20",
     "value": 48.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 44.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 45.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 47.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 41.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 41.0
    }
   ],
   "yougov_xtab_approve_edu_some_college": [
-   {
-    "date": "2026-08-31",
-    "value": 38.0
-   },
-   {
-    "date": "2026-09-07",
-    "value": 36.0
-   },
-   {
-    "date": "2026-09-14",
-    "value": 40.0
-   },
-   {
-    "date": "2026-09-21",
-    "value": 38.0
-   },
-   {
-    "date": "2026-09-28",
-    "value": 35.0
-   },
    {
     "date": "2026-10-05",
     "value": 41.0
@@ -140988,29 +142939,29 @@
    {
     "date": "2026-10-20",
     "value": 36.0
-   }
-  ],
-  "yougov_xtab_approve_edu_college_grad": [
-   {
-    "date": "2026-08-31",
-    "value": 32.0
    },
    {
-    "date": "2026-09-07",
-    "value": 33.0
+    "date": "2026-10-26",
+    "value": 41.0
    },
    {
-    "date": "2026-09-14",
-    "value": 36.0
+    "date": "2026-11-06",
+    "value": 38.0
    },
    {
-    "date": "2026-09-21",
+    "date": "2026-11-11",
     "value": 35.0
    },
    {
-    "date": "2026-09-28",
-    "value": 34.0
+    "date": "2026-11-16",
+    "value": 37.0
    },
+   {
+    "date": "2026-11-23",
+    "value": 34.0
+   }
+  ],
+  "yougov_xtab_approve_edu_college_grad": [
    {
     "date": "2026-10-05",
     "value": 31.0
@@ -141022,29 +142973,29 @@
    {
     "date": "2026-10-20",
     "value": 44.0
-   }
-  ],
-  "yougov_xtab_approve_edu_postgrad": [
-   {
-    "date": "2026-08-31",
-    "value": 33.0
    },
    {
-    "date": "2026-09-07",
-    "value": 28.0
+    "date": "2026-10-26",
+    "value": 35.0
    },
    {
-    "date": "2026-09-14",
-    "value": 34.0
+    "date": "2026-11-06",
+    "value": 29.0
    },
    {
-    "date": "2026-09-21",
+    "date": "2026-11-11",
     "value": 30.0
    },
    {
-    "date": "2026-09-28",
-    "value": 34.0
+    "date": "2026-11-16",
+    "value": 36.0
    },
+   {
+    "date": "2026-11-23",
+    "value": 32.0
+   }
+  ],
+  "yougov_xtab_approve_edu_postgrad": [
    {
     "date": "2026-10-05",
     "value": 27.0
@@ -141056,6 +143007,26 @@
    {
     "date": "2026-10-20",
     "value": 29.0
+   },
+   {
+    "date": "2026-10-26",
+    "value": 34.0
+   },
+   {
+    "date": "2026-11-06",
+    "value": 26.0
+   },
+   {
+    "date": "2026-11-11",
+    "value": 29.0
+   },
+   {
+    "date": "2026-11-16",
+    "value": 29.0
+   },
+   {
+    "date": "2026-11-23",
+    "value": 32.0
    }
   ]
  },
@@ -144852,29 +146823,29 @@
   "sb_approval": {
    "source": "sb_approval",
    "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-FKWVTTFtJT6u56e0bqdfoMcXvDO1DUChsJ3jQAMB2lZk2SMqVfmg7dGjclTYkYWz-Pm5lfcLPjp4/pub?output=csv",
-   "fetched_at": "2026-12-03T07:13:09Z",
-   "sha256": "445516f15b5a27ea9f5e5295f81673676851ba4aa3e9e811011194a61541d385",
-   "bytes": 1827166,
-   "file": "sources/sb_approval/2026-12-03.csv",
+   "fetched_at": "2026-12-04T07:58:59Z",
+   "sha256": "2d25a8b4ea6824ce0ced5daee95b0cd1c101d8005df9b356260b28cd820cfe4f",
+   "bytes": 1828244,
+   "file": "sources/sb_approval/2026-12-04.csv",
    "note": "Silver Bulletin poll database, published as a Google Sheet"
   },
   "umich": {
    "source": "umich",
    "url": "http://www.sca.isr.umich.edu/files/tbmics.csv",
-   "fetched_at": "2026-12-03T07:13:11Z",
+   "fetched_at": "2026-12-04T07:59:00Z",
    "sha256": "57847136a2cda4acf4bcbdc67418d1a83c8281da1bc6efeb1c37975c8c7868bc",
    "bytes": 14438,
-   "file": "sources/umich/2026-12-03.json",
+   "file": "sources/umich/2026-12-04.json",
    "note": "Surveys of Consumers, University of Michigan (sca.isr.umich.edu): tbmics.csv for finals and tbcics.csv for the current preliminary, newest reading 2026-11-01; hash-covered canonical raw composite of http://www.sca.isr.umich.edu/files/tbmics.csv and http://www.sca.isr.umich.edu/files/tbcics.csv"
   },
   "aaii": {
    "source": "aaii",
    "url": "https://www.aaii.com/sentimentsurvey/sent_results",
-   "fetched_at": "2026-12-03T07:13:11Z",
-   "sha256": "23d7df5b3eb20ce9d6650f840dbe650d29f3d91c6c6dec21ab171b1bb7cd9f43",
+   "fetched_at": "2026-12-04T07:59:00Z",
+   "sha256": "b898daa537045fc5ac4c1391f61bae7e28bef7b388561540529e0709ea7069fa",
    "bytes": 46280,
-   "file": "sources/aaii/2026-12-03.html",
-   "note": "AAII sentiment survey results page, a ~22-week rolling window parsed against the response's own date 2026-12-03; the full 1987-present .xls is OLE2 and unreadable without a dependency"
+   "file": "sources/aaii/2026-12-04.html",
+   "note": "AAII sentiment survey results page, a ~22-week rolling window parsed against the response's own date 2026-12-04; the full 1987-present .xls is OLE2 and unreadable without a dependency"
   },
   "repo": "https://github.com/Social-Atoms/social-sim-arena"
  },
@@ -152443,13 +154414,13 @@
    "budget_fetch_days": 3,
    "budget_change_days": 12,
    "url": "https://www.aaii.com/sentimentsurvey/sent_results",
-   "file": "sources/aaii/2026-12-03.html"
+   "file": "sources/aaii/2026-12-04.html"
   },
   {
    "source": "civiqs",
-   "state": "stale",
-   "fetched_days": 1.3,
-   "changed_days": 8.3,
+   "state": "failing",
+   "fetched_days": 2.3,
+   "changed_days": 9.3,
    "budget_fetch_days": 2,
    "budget_change_days": 4,
    "url": null,
@@ -152458,176 +154429,176 @@
    "tracker_health": [
     {
      "key": "approve_president_trump_2025",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.age-18-34",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.age-35-49",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.age-50-64",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.age-65_",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.education-College_Graduate",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.education-Non-College_Graduate",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.education-Postgraduate",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.gender-Female",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.gender-Male",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.party-Democrat",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.party-Independent",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.party-Republican",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.race-Black_or_African-American",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.race-Hispanic_Latino",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.race-Other",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "approve_president_trump_2025.race-White",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "describe_feeling_us",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 10,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "economy_family_retro",
-     "fetched_days": 1.3,
-     "changed_days": 8.3,
+     "fetched_days": 2.3,
+     "changed_days": 9.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-11-25"
     },
     {
      "key": "economy_us_direction",
-     "fetched_days": 1.3,
-     "changed_days": 2.3,
+     "fetched_days": 2.3,
+     "changed_days": 3.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-12-01"
     },
     {
      "key": "economy_us_now",
-     "fetched_days": 1.3,
-     "changed_days": 3.3,
+     "fetched_days": 2.3,
+     "changed_days": 4.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-11-30"
     },
     {
      "key": "inflation_impact",
-     "fetched_days": 1.3,
-     "changed_days": 3.3,
+     "fetched_days": 2.3,
+     "changed_days": 4.3,
      "change_budget_days": 4,
      "newest_snapshot": "2026-12-02",
      "newest_reading": "2026-11-30"
@@ -152636,26 +154607,51 @@
    "newest_snapshot": "2026-12-02",
    "newest_reading": "2026-12-01",
    "stale_keys": [
-    "economy_family_retro"
+    "economy_family_retro",
+    "economy_us_now",
+    "inflation_impact"
    ],
-   "failing_keys": [],
+   "failing_keys": [
+    "approve_president_trump_2025",
+    "approve_president_trump_2025.age-18-34",
+    "approve_president_trump_2025.age-35-49",
+    "approve_president_trump_2025.age-50-64",
+    "approve_president_trump_2025.age-65_",
+    "approve_president_trump_2025.education-College_Graduate",
+    "approve_president_trump_2025.education-Non-College_Graduate",
+    "approve_president_trump_2025.education-Postgraduate",
+    "approve_president_trump_2025.gender-Female",
+    "approve_president_trump_2025.gender-Male",
+    "approve_president_trump_2025.party-Democrat",
+    "approve_president_trump_2025.party-Independent",
+    "approve_president_trump_2025.party-Republican",
+    "approve_president_trump_2025.race-Black_or_African-American",
+    "approve_president_trump_2025.race-Hispanic_Latino",
+    "approve_president_trump_2025.race-Other",
+    "approve_president_trump_2025.race-White",
+    "describe_feeling_us",
+    "economy_family_retro",
+    "economy_us_direction",
+    "economy_us_now",
+    "inflation_impact"
+   ],
    "missing_keys": []
   },
   {
    "source": "sb_approval",
    "state": "ok",
-   "fetched_days": 0.0,
-   "changed_days": 0.0,
+   "fetched_days": -0.0,
+   "changed_days": 0.2,
    "budget_fetch_days": 2,
    "budget_change_days": 7,
    "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-FKWVTTFtJT6u56e0bqdfoMcXvDO1DUChsJ3jQAMB2lZk2SMqVfmg7dGjclTYkYWz-Pm5lfcLPjp4/pub?output=csv",
-   "file": "sources/sb_approval/2026-12-03.csv"
+   "file": "sources/sb_approval/2026-12-04.csv"
   },
   {
    "source": "sb_generic",
    "state": "failing",
-   "fetched_days": 9.3,
-   "changed_days": 29.3,
+   "fetched_days": 10.3,
+   "changed_days": 30.4,
    "budget_fetch_days": 2,
    "budget_change_days": 10,
    "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
@@ -152665,15 +154661,15 @@
    "source": "umich",
    "state": "ok",
    "fetched_days": -0.0,
-   "changed_days": 12.5,
+   "changed_days": 13.5,
    "budget_fetch_days": 3,
    "budget_change_days": 40,
    "url": "http://www.sca.isr.umich.edu/files/tbmics.csv",
-   "file": "sources/umich/2026-12-03.json"
+   "file": "sources/umich/2026-12-04.json"
   }
  ],
  "operator_status": {
-  "generated_at": "2026-12-03T07:13:09Z",
+  "generated_at": "2026-12-04T07:58:49Z",
   "source_states": [
    {
     "attempts": 1,
@@ -152686,7 +154682,7 @@
     "required_action": "none",
     "evidence": [
      "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-     "sources/aaii/2026-12-03.html sha256=23d7df5b3eb20ce9d6650f840dbe650d29f3d91c6c6dec21ab171b1bb7cd9f43"
+     "sources/aaii/2026-12-04.html sha256=b898daa537045fc5ac4c1391f61bae7e28bef7b388561540529e0709ea7069fa"
     ],
     "alert": false,
     "source": "aaii",
@@ -152695,7 +154691,7 @@
    {
     "attempts": 1,
     "last_error": "approve_president_trump_2025: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025; approve_president_trump_2025.party-Republican: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025?party=Republican; economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us; approve_president_trump_2025.party-Democrat: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/app",
-    "next_retry": "2026-12-03T13:13:09Z",
+    "next_retry": "2026-12-04T13:58:49Z",
     "next_lock": "2026-12-05T15:00:00Z",
     "next_deadline": "2026-12-05T15:00:00Z",
     "route": "ssa.series:civiqs",
@@ -152703,7 +154699,7 @@
     "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
     "evidence": [
      "civiqs/approve_president_trump_2025 (86 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.age-18-34 (84 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.age-35-49 (85 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.age-50-64 (86 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.age-65_ (85 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.education-College_Graduate (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.education-Non-College_Graduate (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.education-Postgraduate (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.gender-Female (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.gender-Male (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.party-Democrat (86 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.party-Independent (86 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.party-Republican (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.race-Black_or_African-American (87 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.race-Hispanic_Latino (88 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.race-Other (88 snapshots; newest 2026-12-02); civiqs/approve_president_trump_2025.race-White (86 snapshots; newest 2026-12-02); civiqs/describe_feeling_us (86 snapshots; newest 2026-12-02); civiqs/economy_family_retro (87 snapshots; newest 2026-12-02); civiqs/economy_us_direction (87 snapshots; newest 2026-12-02); civiqs/economy_us_now (87 snapshots; newest 2026-12-02); civiqs/inflation_impact (86 snapshots; newest 2026-12-02)",
-     "fetched_days=1.3; changed_days=8.3; fetch_budget=2; change_budget=4; stale_keys=economy_family_retro",
+     "fetched_days=2.3; changed_days=9.3; fetch_budget=2; change_budget=4; stale_keys=economy_family_retro,economy_us_now,inflation_impact; failing_keys=approve_president_trump_2025,approve_president_trump_2025.age-18-34,approve_president_trump_2025.age-35-49,approve_president_trump_2025.age-50-64,approve_president_trump_2025.age-65_,approve_president_trump_2025.education-College_Graduate,approve_president_trump_2025.education-Non-College_Graduate,approve_president_trump_2025.education-Postgraduate,approve_president_trump_2025.gender-Female,approve_president_trump_2025.gender-Male,approve_president_trump_2025.party-Democrat,approve_president_trump_2025.party-Independent,approve_president_trump_2025.party-Republican,approve_president_trump_2025.race-Black_or_African-American,approve_president_trump_2025.race-Hispanic_Latino,approve_president_trump_2025.race-Other,approve_president_trump_2025.race-White,describe_feeling_us,economy_family_retro,economy_us_direction,economy_us_now,inflation_impact",
      "live attempt failed; same-source archive used"
     ],
     "alert": true,
@@ -152752,8 +154748,8 @@
     "estimated_spend": 0.0,
     "required_action": "none",
     "evidence": [
-     "fetched_days=0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-     "sources/sb_approval/2026-12-03.csv sha256=445516f15b5a27ea9f5e5295f81673676851ba4aa3e9e811011194a61541d385"
+     "fetched_days=-0.0; changed_days=0.2; fetch_budget=2; change_budget=7",
+     "sources/sb_approval/2026-12-04.csv sha256=2d25a8b4ea6824ce0ced5daee95b0cd1c101d8005df9b356260b28cd820cfe4f"
     ],
     "alert": false,
     "source": "sb_approval",
@@ -152761,15 +154757,15 @@
    },
    {
     "attempts": 1,
-    "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 31 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 31 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
-    "next_retry": "2026-12-03T13:13:09Z",
+    "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 32 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 32 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+    "next_retry": "2026-12-04T13:58:49Z",
     "next_lock": "2026-12-05T15:00:00Z",
     "next_deadline": "2026-12-05T15:00:00Z",
     "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
     "estimated_spend": 0.0,
     "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
     "evidence": [
-     "fetched_days=9.3; changed_days=29.3; fetch_budget=2; change_budget=10"
+     "fetched_days=10.3; changed_days=30.4; fetch_budget=2; change_budget=10"
     ],
     "alert": true,
     "source": "sb_generic",
@@ -152793,20 +154789,19 @@
    },
    {
     "attempts": 1,
-    "last_error": "Tesla.geo-US: RuntimeError: Google Trends rate-limited this address (HTTP 429). Not retried in-process: the next scheduled refresh retries, and registered series serve their archive until then.",
-    "next_retry": "2026-12-03T13:13:09Z",
+    "last_error": null,
+    "next_retry": null,
     "next_lock": "2026-12-05T15:00:00Z",
     "next_deadline": "2026-12-05T15:00:00Z",
     "route": "ssa.series:trends",
     "estimated_spend": 0.0,
-    "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+    "required_action": "none",
     "evidence": [
-     "live attempt failed; same-source archive used",
-     "trends/Tesla.geo-US (107 snapshots; newest 2026-12-02)"
+     "2 validated non-empty series"
     ],
-    "alert": true,
+    "alert": false,
     "source": "trends",
-    "state": "stale"
+    "state": "healthy"
    },
    {
     "attempts": 1,
@@ -152834,8 +154829,8 @@
     "estimated_spend": 0.0,
     "required_action": "none",
     "evidence": [
-     "fetched_days=-0.0; changed_days=12.5; fetch_budget=3; change_budget=40",
-     "sources/umich/2026-12-03.json sha256=57847136a2cda4acf4bcbdc67418d1a83c8281da1bc6efeb1c37975c8c7868bc"
+     "fetched_days=-0.0; changed_days=13.5; fetch_budget=3; change_budget=40",
+     "sources/umich/2026-12-04.json sha256=57847136a2cda4acf4bcbdc67418d1a83c8281da1bc6efeb1c37975c8c7868bc"
     ],
     "alert": false,
     "source": "umich",
@@ -152894,9 +154889,9 @@
   "counts": {
    "sources": {
     "deadline_risk": 0,
-    "healthy": 10,
+    "healthy": 11,
     "retryable_failure": 0,
-    "stale": 3,
+    "stale": 2,
     "unresolvable": 0
    },
    "entrant_rounds": {
@@ -152920,15 +154915,8 @@
     "kind": "source",
     "id": "sb_generic",
     "state": "stale",
-    "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 31 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 31 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+    "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 32 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 32 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
     "required_action": "inspect upstream freshness; do not resolve a new round until the source moves"
-   },
-   {
-    "kind": "source",
-    "id": "trends",
-    "state": "stale",
-    "last_error": "Tesla.geo-US: RuntimeError: Google Trends rate-limited this address (HTTP 429). Not retried in-process: the next scheduled refresh retries, and registered series serve their archive until then.",
-    "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release"
    }
   ]
  },
