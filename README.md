@@ -109,6 +109,7 @@ Social Simulation Arena is a project initiated by [Social Atoms](https://github.
 <a href="https://github.com/testing-shang" title="testing-shang"><img src="brand/contributors/testing-shang.svg" width="64" height="64" alt="testing-shang"></a>
 <a href="https://github.com/Y4ngzhang" title="Y4ngzhang"><img src="brand/contributors/Y4ngzhang.svg" width="64" height="64" alt="Y4ngzhang"></a>
 <a href="https://github.com/SiyaoZheng" title="SiyaoZheng"><img src="brand/contributors/SiyaoZheng.svg" width="64" height="64" alt="SiyaoZheng"></a>
+<a href="https://github.com/shubham-forum" title="shubham-forum"><img src="brand/contributors/shubham-forum.svg" width="64" height="64" alt="shubham-forum"></a>
 <a href="https://github.com/Scarlett51951" title="Scarlett51951"><img src="brand/contributors/Scarlett51951.svg" width="64" height="64" alt="Scarlett51951"></a>
 <a href="https://github.com/jingnianze" title="jingnianze"><img src="brand/contributors/jingnianze.svg" width="64" height="64" alt="jingnianze"></a>
 <a href="https://github.com/Paitesanshi" title="Paitesanshi"><img src="brand/contributors/Paitesanshi.svg" width="64" height="64" alt="Paitesanshi"></a>
