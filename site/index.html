@@ -929,7 +929,9 @@ const INITIALS = { crowd:'CR', ewma:'EW', trend:'TR', climatology:'CL', persiste
 const typeWord = (t,id) => t==='llm' ? 'LLM' : t==='baseline' ? 'Baseline' : t==='participant' ? (window.SSAPairwise.isFoundingEntrant(id) ? 'Season 0 founding entrant' : 'Participant') : t ? t.charAt(0).toUpperCase()+t.slice(1) : 'Entrant';
 const initOf = id => INITIALS[id] || String(id).slice(0,2).toUpperCase();
 
-const esc = s => { const d=document.createElement('div'); d.textContent=String(s); return d.innerHTML; };
+// Escapes quotes too: esc() output lands inside href="..." and data-*="..." attributes,
+// and a textContent round-trip leaves " and ' untouched.
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const attr = s => esc(s).replace(/"/g,'&quot;');   // for attribute values
 const fmtCountdown = ms => {
   if(ms<=0) return 'locked';
@@ -1094,7 +1096,7 @@ function renderEntrant(id){
   let h='<div class="ent-head"><span class="ent-avatar">'+avatar(id)+'</span><div class="ent-id"><div class="eyebrow page-eyebrow">Entrant</div><h2 class="page-title">'+esc(name)+'</h2>'
     +'<div class="ent-meta"><span><b>'+esc(typeWord(e.type,id))+'</b></span>'
     +(e.inherited?'<span>setup '+esc(variantWords(id))+'</span>':(e.arms||[]).length?'<span>setup '+esc((e.arms||[]).join(', '))+'</span>':'')
-    +(()=>{ const own = e.homepage && !/social-sim-arena/.test(e.homepage) ? ['homepage', e.homepage] : null;
+    +(()=>{ const own = e.homepage && /^https:\/\//i.test(e.homepage) && !/social-sim-arena/.test(e.homepage) ? ['homepage', e.homepage] : null;
             const v = vendorOf(id), home = own || (v && VENDOR_HOME[v]) || null;
             return home ? '<span><a href="'+esc(home[1])+'" target="_blank" rel="noopener">'+esc(home[0])+'</a></span>' : ''; })()
     +(e.unregistered?'<span class="dim">run by the arena</span>':'<span><a href="https://github.com/Social-Atoms/social-sim-arena/blob/main/entrants/'+esc(e.base||id)+'.json" target="_blank" rel="noopener">registration file'+(e.inherited?' (base model)':'')+'</a></span>')

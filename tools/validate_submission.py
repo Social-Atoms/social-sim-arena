@@ -145,6 +145,8 @@ def canonical_sha256(obj):
 
 def validate_entrant(path, author=None, base_ref=None):
     rel = os.path.relpath(os.path.abspath(path), ROOT)
+    if os.path.islink(path):
+        fail(f"{rel}: is a symbolic link; a registration must be a plain JSON file")
     with open(path) as f:
         try:
             e = json.load(f)
