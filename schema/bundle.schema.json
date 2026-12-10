@@ -92,6 +92,10 @@
           "const": false,
           "description": "Present only on an unscored pilot round (ssa/season.is_pilot): answered, sealed and resolved like any other question, and counted on no board. Absent means the question is scored."
         },
+        "scoring": {
+          "const": "grid21",
+          "description": "Number and profile rounds with this rule accept 21 ordered quantiles at (i - 0.5) / 21 in each distribution. Mean and sd remain accepted."
+        },
         "pilot": {
           "type": "string",
           "minLength": 1,
@@ -165,6 +169,7 @@
             }
           },
           "then": {
+            "not": {"required": ["scoring"]},
             "anyOf": [
               {
                 "required": [

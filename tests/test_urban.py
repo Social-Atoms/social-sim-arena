@@ -9,6 +9,7 @@ import glob
 import json
 import os
 import sys
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -59,24 +60,21 @@ def test_every_urban_entry_names_its_card_and_the_series_agree():
     ok(test_every_urban_entry_names_its_card_and_the_series_agree)
 
 
-def test_the_committed_archives_build_and_missing_ones_build_empty():
+def test_the_committed_archives_build():
     built = {}
     for sid in series.URBAN_SERIES:
         spec = series.SERIES[sid]
         built[sid] = urban.get(spec["source"]).history(dict(spec, sid=sid))
-    # Seattle, NYC 311 and TSA have a real capture committed under sources/.
     for sid in ("seattle_calls_weekly", "nyc311_requests_weekly",
-                "tsa_checkpoint_weekly"):
+                "tsa_checkpoint_weekly", "mta_subway_weekly"):
         h = built[sid]
         assert len(h) >= 30, (sid, len(h))
         assert all(h[i]["date"] < h[i + 1]["date"] for i in range(len(h) - 1))
         assert all(isinstance(p["value"], float) and p["value"] > 0 for p in h)
-    # MTA has no capture committed yet (route A starts on main); LTA has verified
-    # August–October 2026 files.
-    assert built["mta_subway_weekly"] == []
+    # LTA has verified August–October 2026 files.
     assert [p["value"] for p in built["sg_pv_train_ew24ns1_weekday_tapin"]] == [71875.0, 71040.0, 71262.0]
     assert [p["value"] for p in built["sg_pv_bus_22009_weekday_tapin"]] == [66079.0, 64578.0, 63827.0]
-    ok(test_the_committed_archives_build_and_missing_ones_build_empty)
+    ok(test_the_committed_archives_build)
 
 
 def test_build_all_takes_injected_rows_and_never_fails_on_an_empty_archive():
@@ -84,8 +82,8 @@ def test_build_all_takes_injected_rows_and_never_fails_on_an_empty_archive():
     series.SERIES = {k: v for k, v in saved.items() if v.get("archive_pending")}
     try:
         given = [{"date": "2026-11-01", "value": 5.0}]
-        out = series.build_all({"seattle_cad": {"seattle_calls_weekly": given},
-                                "mta_daily": {}})
+        with patch("ssa.adapters.mta_daily.load_fetches", return_value={}):
+            out = series.build_all({"seattle_cad": {"seattle_calls_weekly": given}})
         assert out["seattle_calls_weekly"] == given
         assert out["mta_subway_weekly"] == []
         assert set(out) == set(series.SERIES)
