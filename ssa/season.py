@@ -12,7 +12,7 @@ season.  Validation proves that review produced a coherent manifest; it never
 turns a candidate into an approved round.
 """
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from . import baselines, consumer_round, inventory, profile_round, ranking_round
 from . import urban
@@ -219,6 +219,15 @@ def _shape_problems(round_data):
                 problems.append(f"{rid}: ranking round also carries `cells`")
         else:
             problems.append(f"{rid}: unknown target_type {target!r}")
+        if "observation_date" in round_data:
+            observation = round_data["observation_date"]
+            try:
+                label = date.fromisoformat(observation).isoformat()
+            except (TypeError, ValueError):
+                label = None
+            if (target != "continuous_normal" or label is None or label != observation
+                    or label > round_data["release_at"][:10]):
+                problems.append(f"{rid}: observation_date must be the ISO date of a scalar result")
         # The ranked zero point is a closed spec (ssa/baselines.normalize_spec):
         # an unknown key, family or spread rule is a publication problem here,
         # not a crash at the first refresh after the round goes live.
@@ -269,6 +278,15 @@ def _schedule_problem(round_data, source):
         return f"{rid}: invalid schedule: {err}"
     if lock >= release:
         return f"{rid}: invalid schedule: lock_at must be before release_at"
+    if "first_public_at" in round_data:
+        try:
+            first_public = _timestamp(round_data["first_public_at"])
+        except ValueError as err:
+            return f"{rid}: invalid first-public schedule: {err}"
+        if (source != "ecbcs" or first_public >= release
+                or first_public - lock != timedelta(hours=48)):
+            return f"{rid}: EC rounds must lock 48h before the flash, before the full release"
+        return None
     if "consumer" in round_data:
         try:
             consumer_round.spec_for(round_data)

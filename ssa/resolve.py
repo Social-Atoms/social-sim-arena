@@ -273,15 +273,23 @@ def resolve_round(r, series, now):
             return rule.resolve(r, now)
         except (OSError, KeyError, RuntimeError, ValueError) as error:
             return None, f"{rule.card}: {type(error).__name__}: {error}"
-    point, why = candidate(r, series)
+    observation_date = r.get("observation_date")
+    if observation_date:
+        point = next((p for p in series.get(r["series"], ())
+                      if p["date"] == observation_date), None)
+        why = f"no archived {r['series']} result for {observation_date}"
+        method = "archived series value for the round's specified observation date"
+    else:
+        point, why = candidate(r, series)
+        method = ("first point in the series after the pre-lock history, "
+                  "the same freeze the round's baselines used")
     if point is None:
         return None, why
     return {
         "value": point["value"],
         "observed_date": point["date"],
         "series": r["series"],
-        "method": ("first point in the series after the pre-lock history, "
-                   "the same freeze the round's baselines used"),
+        "method": method,
         "resolved_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
     }, None
 

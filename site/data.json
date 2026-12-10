@@ -101367,126 +101367,6 @@
    "persistence_crps": 0.3533
   },
   {
-   "round_id": "ec-2026-11-cci-eu",
-   "tracker": "ec_consumer_survey",
-   "series": "ec_cci_eu",
-   "question": "European Commission consumer survey (DG ECFIN): the consumer confidence indicator for the European Union, seasonally adjusted, for the November 2026 survey month, in percentage points. The flash estimate is published on 20 November 2026 at 16:00 Brussels time; the round scores the November value as first printed in the full release of 27 November.",
-   "unit": "balance, percentage points",
-   "release_at": "2026-11-20T15:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-11-18T15:00:00Z",
-   "resolve": "First print of the November 2026 EU.CONS value in the European Commission's full Business and Consumer Survey release of 27 November 2026, archived write-once as sources/ecbcs/2611.zip. The lock is set 48 hours before the 20 November flash press release, which publishes the same number a week earlier; later releases never replace the first print. Dates from the Commission's Publication dates 2026 calendar.",
-   "target_type": "continuous_normal",
-   "deadline": "2026-11-18T15:00:00Z",
-   "published_at": "2026-11-11T15:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-11-16",
-   "domain": "consumer",
-   "status": "open",
-   "baselines": {
-    "persistence": {
-     "mean": -17.3,
-     "sd": 1.5,
-     "method": "persistence"
-    },
-    "trend": {
-     "mean": -15.87,
-     "sd": 4.0,
-     "method": "trend_ols"
-    },
-    "ewma": {
-     "mean": -16.48,
-     "sd": 1.32,
-     "method": "ewma"
-    },
-    "climatology": {
-     "mean": -14.37,
-     "sd": 2.11,
-     "method": "climatology"
-    }
-   },
-   "scoreable": true
-  },
-  {
-   "round_id": "ec-2026-11-cci-ea",
-   "tracker": "ec_consumer_survey",
-   "series": "ec_cci_ea",
-   "question": "European Commission consumer survey (DG ECFIN): the consumer confidence indicator for the euro area, seasonally adjusted, for the November 2026 survey month, in percentage points. The flash estimate is published on 20 November 2026 at 16:00 Brussels time; the round scores the November value as first printed in the full release of 27 November.",
-   "unit": "balance, percentage points",
-   "release_at": "2026-11-20T15:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-11-18T15:00:00Z",
-   "resolve": "First print of the November 2026 EA.CONS value in the European Commission's full Business and Consumer Survey release of 27 November 2026, archived write-once as sources/ecbcs/2611.zip. The lock is set 48 hours before the 20 November flash press release, which publishes the same number a week earlier; later releases never replace the first print. Dates from the Commission's Publication dates 2026 calendar.",
-   "target_type": "continuous_normal",
-   "deadline": "2026-11-18T15:00:00Z",
-   "published_at": "2026-11-11T15:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-11-16",
-   "domain": "consumer",
-   "status": "open",
-   "baselines": {
-    "persistence": {
-     "mean": -17.9,
-     "sd": 1.5,
-     "method": "persistence"
-    },
-    "trend": {
-     "mean": -16.51,
-     "sd": 4.14,
-     "method": "trend_ols"
-    },
-    "ewma": {
-     "mean": -17.1,
-     "sd": 1.41,
-     "method": "ewma"
-    },
-    "climatology": {
-     "mean": -14.56,
-     "sd": 2.36,
-     "method": "climatology"
-    }
-   },
-   "scoreable": true
-  },
-  {
-   "round_id": "cpi-rent-2026-11",
-   "tracker": "bls_cpi",
-   "series": "cpi_rent_sa_mom",
-   "question": "US Bureau of Labor Statistics, Consumer Price Index: by how much will the seasonally adjusted CPI-U index for rent of primary residence, US city average (series CUSR0000SEHA), change from the month before to November 2026, in percent, computed from the two published index levels (not the one-decimal figure in the BLS press table)? The series is smooth: the ranked reference, the mean of the six latest one-month changes, has missed by about 0.06 points on average since mid-2023. The release is scheduled for 2026-12-10 at 08:30 ET (date from third-party calendars and the owner doc; bls.gov was not readable).",
-   "unit": "percent, one-month change, seasonally adjusted",
-   "release_at": "2026-12-10T13:30:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-08T13:30:00Z",
-   "resolve": "100 x (L_M / L_M-1 - 1) for M = November 2026, both CUSR0000SEHA index levels taken from the first BLS Public Data API response archived under sources/bls_cpi/ at or after the 08:30 ET release whose newest period is M; never rounded, and later revisions (including the February seasonal re-estimation) never change it. A release cancelled, delayed past release + 45 days, or a missing M-1 level cancels the round; it is never built from a two-month change.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean6",
-   "zero_point_spec": {
-    "lag": 0,
-    "digits": 3,
-    "name": "mean6",
-    "family": "mean_k",
-    "period": "month",
-    "k": 6,
-    "search": 8,
-    "spread": {
-     "rule": "rms",
-     "n": 12,
-     "search": 14,
-     "end": "resolved"
-    },
-    "target": "2026-11"
-   },
-   "deadline": "2026-12-08T13:30:00Z",
-   "published_at": "2026-12-01T13:30:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-12-07",
-   "domain": "urban",
-   "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "zero point mean6 cannot be computed from the history frozen at lock: only 11 of 12 past targets qualify for the spread; the round is not posted"
-  },
-  {
    "round_id": "cpi-rent-2026-12",
    "tracker": "bls_cpi",
    "series": "cpi_rent_sa_mom",
@@ -101514,6 +101394,7 @@
     },
     "target": "2026-12"
    },
+   "scoring": "grid21",
    "deadline": "2027-01-11T13:30:00Z",
    "published_at": "2027-01-04T13:30:00Z",
    "horizon_days": 2.0,
@@ -101552,6 +101433,7 @@
     },
     "target": "2027-01"
    },
+   "scoring": "grid21",
    "deadline": "2027-02-09T13:30:00Z",
    "published_at": "2027-02-02T13:30:00Z",
    "horizon_days": 2.0,
@@ -101561,69 +101443,6 @@
    "baselines": null,
    "scoreable": false,
    "baseline_note": "zero point mean6 cannot be computed from the history frozen at lock: only 5 of 6 eligible values within 8 periods before 2027-01"
-  },
-  {
-   "round_id": "nyc311-2026-12-20",
-   "tracker": "nyc_311",
-   "series": "nyc311_requests_weekly",
-   "question": "How many NYC 311 service requests will have a created_date in the week Monday 2026-12-14 to Sunday 2026-12-20, New York local time? Count every row of NYC Open Data dataset erm2-nwe9 (311 Service Requests from 2020 to Present): all complaint types, agencies, statuses and channels, citywide. There is no publisher release calendar: SSA sets and resolves this metric from its own archive of the dataset (docs/sources.md section 1.1), under card nyc-311-requests@v2. Ranked reference: mean4, the mean of the four settled weeks starting 2026-11-09 to 2026-11-30, with sd the root-mean-square of its own errors over 13 settled weeks; its mean, sd and four weekly counts are published and hashed at lock. Mode: automated daily capture.",
-   "unit": "service requests (rows) per Monday-to-Sunday week",
-   "release_at": "2026-12-29T17:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-14T04:59:00Z",
-   "resolve": "sum over the seven target days of the first fresh snapshot archived under sources/nyc311/ (X-SODA2-Data-Out-Of-Date false) at or after Tuesday 12:00 America/New_York eight days after the week ends, whose X-SODA2-Truth-Last-Modified is after Monday 18:00 ET; a target day under 40% of the 28-day median or with no rows for NYPD, HPD, DSNY, DOT or DEP moves to the next fresh snapshot until Friday 12:00 ET, after which the round is cancelled (ssa/adapters/nyc311.py resolve, mode auto)",
-   "target_type": "continuous_normal",
-   "zero_point": "mean4",
-   "zero_point_spec": {
-    "lag": 1,
-    "digits": 2,
-    "name": "mean4",
-    "family": "mean_k",
-    "period": "week",
-    "k": 4,
-    "step_back": 1,
-    "spread": {
-     "rule": "rms",
-     "n": 13,
-     "search": 26,
-     "end": "resolved"
-    },
-    "search": 4
-   },
-   "deadline": "2026-12-14T04:59:00Z",
-   "published_at": "2026-12-07T04:59:00Z",
-   "horizon_days": 15.501,
-   "batch_id": "batch-2026-12-07",
-   "domain": "urban",
-   "status": "open",
-   "baselines": {
-    "persistence": {
-     "mean": 80677.0,
-     "sd": 1.5,
-     "method": "persistence"
-    },
-    "trend": {
-     "mean": 82165.25,
-     "sd": 6707.32,
-     "method": "trend_ols"
-    },
-    "ewma": {
-     "mean": 79428.15,
-     "sd": 2875.58,
-     "method": "ewma"
-    },
-    "climatology": {
-     "mean": 76775.04,
-     "sd": 3471.56,
-     "method": "climatology"
-    }
-   },
-   "scoreable": true,
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "nyc-311-requests@v2",
-    "note": "computed from the capture archived at lock (2026-12-14T04:59:00Z)"
-   }
   },
   {
    "round_id": "nyc311-2026-12-27",
@@ -101653,6 +101472,7 @@
     },
     "search": 4
    },
+   "scoring": "grid21",
    "deadline": "2026-12-21T04:59:00Z",
    "published_at": "2026-12-14T04:59:00Z",
    "horizon_days": 15.501,
@@ -101689,172 +101509,6 @@
    }
   },
   {
-   "round_id": "sce-2026-11-moving",
-   "tracker": "ny_fed_sce",
-   "series": "sce_moving_age_under_40",
-   "question": "NY Fed Survey of Consumer Expectations, produced by the Federal Reserve Bank of New York from its rotating panel of about 1,300 US household heads: for the November 2026 survey month, the mean reported percent chance that a household head will move to a different primary residence over the next 12 months, in each of ten cells (age under 40, 40-60, over 60; income under $50k, $50-100k, over $100k; region West, Midwest, South, Northeast). Forecast all ten; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-10 to 2026-09): under 40 1.44/0.00, 40-60 0.40/0.97, over 60 0.42/0.87, under $50k 0.52/1.32, $50-100k 1.01/0.54, over $100k 0.00/1.18, West 0.00/1.54, Midwest 0.99/1.25, South 0.40/1.13, Northeast 1.12/0.88. The national mean is shown, not scored. The release date 2026-12-07 is announced on the bank's calendar.",
-   "unit": "percent chance, mean across respondents",
-   "release_at": "2026-12-07T16:00:00Z",
-   "release_estimated": true,
-   "lock_at": "2026-12-05T16:00:00Z",
-   "resolve": "for each of the ten cells, the November 2026 row of the 'Moving expectations Demo' sheet, at full stored precision, in the first frbny-sce-data.xlsx vintage archived under sources/sce/ on or after the release day that carries November 2026 (a release day's <day>.post.xlsx sorts after its morning file). A cell missing, non-numeric or outside 0-100 holds the whole round for a maintainer; no vintage carrying November 2026 by 2026-12-14 cancels it, and it never resolves from a later month. The release date is preannounced on the NY Fed economic-indicators calendar, the hour (11:00 ET, 16:00Z in standard time) is convention, hence release_estimated",
-   "target_type": "profile_energy",
-   "deadline": "2026-12-05T16:00:00Z",
-   "published_at": "2026-11-28T16:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-11-30",
-   "domain": "urban",
-   "cells": [
-    "sce_moving_age_under_40",
-    "sce_moving_age_40_60",
-    "sce_moving_age_over_60",
-    "sce_moving_income_under_50k",
-    "sce_moving_income_50_100k",
-    "sce_moving_income_over_100k",
-    "sce_moving_region_west",
-    "sce_moving_region_midwest",
-    "sce_moving_region_south",
-    "sce_moving_region_northeast"
-   ],
-   "status": "open",
-   "baselines": null,
-   "scoreable": true,
-   "profile": {
-    "cells": [
-     "sce_moving_age_under_40",
-     "sce_moving_age_40_60",
-     "sce_moving_age_over_60",
-     "sce_moving_income_under_50k",
-     "sce_moving_income_50_100k",
-     "sce_moving_income_over_100k",
-     "sce_moving_region_west",
-     "sce_moving_region_midwest",
-     "sce_moving_region_south",
-     "sce_moving_region_northeast"
-    ],
-    "labels": {
-     "sce_moving_age_under_40": "NY Fed SCE chance of moving, Age Under 40",
-     "sce_moving_age_40_60": "NY Fed SCE chance of moving, Age 40-60",
-     "sce_moving_age_over_60": "NY Fed SCE chance of moving, Age Over 60",
-     "sce_moving_income_under_50k": "NY Fed SCE chance of moving, Income under 50k",
-     "sce_moving_income_50_100k": "NY Fed SCE chance of moving, Income 50-100k",
-     "sce_moving_income_over_100k": "NY Fed SCE chance of moving, Income Over 100k",
-     "sce_moving_region_west": "NY Fed SCE chance of moving, Region West",
-     "sce_moving_region_midwest": "NY Fed SCE chance of moving, Region Midwest",
-     "sce_moving_region_south": "NY Fed SCE chance of moving, Region South",
-     "sce_moving_region_northeast": "NY Fed SCE chance of moving, Region Northeast"
-    },
-    "history_points": {
-     "sce_moving_age_under_40": 161,
-     "sce_moving_age_40_60": 161,
-     "sce_moving_age_over_60": 161,
-     "sce_moving_income_under_50k": 161,
-     "sce_moving_income_50_100k": 161,
-     "sce_moving_income_over_100k": 161,
-     "sce_moving_region_west": 161,
-     "sce_moving_region_midwest": 161,
-     "sce_moving_region_south": 161,
-     "sce_moving_region_northeast": 161
-    },
-    "baselines": {
-     "persistence": {
-      "sce_moving_age_under_40": {
-       "mean": 25.16,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_age_40_60": {
-       "mean": 12.59,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_age_over_60": {
-       "mean": 7.47,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_income_under_50k": {
-       "mean": 15.38,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_income_50_100k": {
-       "mean": 13.78,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_income_over_100k": {
-       "mean": 13.39,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_region_west": {
-       "mean": 15.0,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_region_midwest": {
-       "mean": 12.59,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_region_south": {
-       "mean": 15.55,
-       "sd": 1.5,
-       "method": "persistence"
-      },
-      "sce_moving_region_northeast": {
-       "mean": 11.62,
-       "sd": 1.5,
-       "method": "persistence"
-      }
-     }
-    }
-   }
-  },
-  {
-   "round_id": "sg-coe-a-2026-12-1",
-   "tracker": "sg_coe",
-   "series": "sg_coe_premium_cat_a",
-   "question": "What will the Category A Certificate of Entitlement quota premium (S$, the clearing price paid by every successful bidder) be at LTA's 2026-12 (1) COE open bidding exercise (Mon 07 Dec 12:00 to Wed 09 Dec 2026 16:00 Singapore time, LTA's published 2026 schedule), as first published in data.gov.sg dataset d_69b3380ad7e51aff3a7dcc84eba52b8a? Category A quota for this exercise: <QUOTA, from LTA's announcement before bidding opens; filled in at posting>.",
-   "unit": "Singapore dollars (S$)",
-   "release_at": "2026-12-09T08:00:00Z",
-   "release_estimated": true,
-   "lock_at": "2026-12-07T03:00:00Z",
-   "resolve": "the first SSA capture of the data.gov.sg datastore API (dataset d_69b3380ad7e51aff3a7dcc84eba52b8a) at or after the exercise close + 2 h whose archived rows hold month 2026-12, bidding_no 1, Category A with a premium above 0, under sources/coe/; none by close + 48 h: cancelled. release_at is the exercise close; data.gov.sg posts about 1.5 h later. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean1_rms26",
-   "zero_point_spec": {
-    "lag": 0,
-    "digits": 0,
-    "name": "mean1_rms26",
-    "family": "mean_k",
-    "period": "index",
-    "k": 1,
-    "search": 1,
-    "spread": {
-     "rule": "rms",
-     "n": 26,
-     "search": 26,
-     "end": "resolved"
-    }
-   },
-   "deadline": "2026-12-07T03:00:00Z",
-   "published_at": "2026-11-30T03:00:00Z",
-   "horizon_days": 2.208,
-   "batch_id": "batch-2026-11-30",
-   "domain": "urban",
-   "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-coe-cat-a-premium@v3",
-    "note": "computed from the capture archived at lock (2026-12-07T03:00:00Z)"
-   }
-  },
-  {
    "round_id": "sg-coe-a-2026-12-2",
    "tracker": "sg_coe",
    "series": "sg_coe_premium_cat_a",
@@ -101881,6 +101535,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-21T03:00:00Z",
    "published_at": "2026-12-14T03:00:00Z",
    "horizon_days": 2.208,
@@ -101894,90 +101549,6 @@
     "status": "pending",
     "card": "sg-coe-cat-a-premium@v3",
     "note": "computed from the capture archived at lock (2026-12-21T03:00:00Z)"
-   }
-  },
-  {
-   "round_id": "sg-hdb-clementi-2026-12-12",
-   "tracker": "sg_hdb_carpark",
-   "series": "sg_hdb_occ_clementi_sat2000",
-   "question": "What share of car lots (lot type C) will be occupied, in percent, across the HDB carparks located in the Clementi planning area (URA Master Plan 2019 boundary) in the Carpark Availability snapshot for Saturday 2026-12-12 20:00 Singapore time? Occupied = total lots minus available lots, summed over carparks, divided by total lots. SSA sets and resolves this metric; no publisher releases it.",
-   "unit": "percent of car lots occupied",
-   "release_at": "2026-12-12T12:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-10T12:00:00Z",
-   "resolve": "SSA's archived snapshot of the keyless data.gov.sg Carpark Availability endpoint (api.data.gov.sg/v1/transport/carpark-availability?date_time=2026-12-12T20:00:00), captured Saturday 20:30 SGT under sources/lta-rt/carpark-hdb/, metric definition v1 of card sg-hdb-carpark-clementi-sat2000@v2: valid if items is non-empty, the timestamp is at most 120 s before the minute and at least 1,900 car rows; otherwise the minutes 20:01, 20:02, 20:05, 20:10 in turn; car rows updated within 60 minutes, over the 48 HDB carparks the pinned HDB Carpark Information table places in CLEMENTI. Fewer than 36 of them passing, or no valid snapshot: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean1_rms13",
-   "zero_point_spec": {
-    "lag": 0,
-    "digits": 3,
-    "name": "mean1_rms13",
-    "family": "mean_k",
-    "period": "week",
-    "k": 1,
-    "search": 1,
-    "spread": {
-     "rule": "rms",
-     "n": 13,
-     "search": 26,
-     "end": "resolved"
-    }
-   },
-   "deadline": "2026-12-10T12:00:00Z",
-   "published_at": "2026-12-03T12:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-12-07",
-   "domain": "urban",
-   "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-hdb-carpark-clementi-sat2000@v3",
-    "note": "computed from the capture archived at lock (2026-12-10T12:00:00Z)"
-   }
-  },
-  {
-   "round_id": "sg-hdb-clementi-2026-12-19",
-   "tracker": "sg_hdb_carpark",
-   "series": "sg_hdb_occ_clementi_sat2000",
-   "question": "What share of car lots (lot type C) will be occupied, in percent, across the HDB carparks located in the Clementi planning area (URA Master Plan 2019 boundary) in the Carpark Availability snapshot for Saturday 2026-12-19 20:00 Singapore time? Occupied = total lots minus available lots, summed over carparks, divided by total lots. SSA sets and resolves this metric; no publisher releases it.",
-   "unit": "percent of car lots occupied",
-   "release_at": "2026-12-19T12:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-17T12:00:00Z",
-   "resolve": "SSA's archived snapshot of the keyless data.gov.sg Carpark Availability endpoint (api.data.gov.sg/v1/transport/carpark-availability?date_time=2026-12-19T20:00:00), captured Saturday 20:30 SGT under sources/lta-rt/carpark-hdb/, metric definition v1 of card sg-hdb-carpark-clementi-sat2000@v2: valid if items is non-empty, the timestamp is at most 120 s before the minute and at least 1,900 car rows; otherwise the minutes 20:01, 20:02, 20:05, 20:10 in turn; car rows updated within 60 minutes, over the 48 HDB carparks the pinned HDB Carpark Information table places in CLEMENTI. Fewer than 36 of them passing, or no valid snapshot: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean1_rms13",
-   "zero_point_spec": {
-    "lag": 0,
-    "digits": 3,
-    "name": "mean1_rms13",
-    "family": "mean_k",
-    "period": "week",
-    "k": 1,
-    "search": 1,
-    "spread": {
-     "rule": "rms",
-     "n": 13,
-     "search": 26,
-     "end": "resolved"
-    }
-   },
-   "deadline": "2026-12-17T12:00:00Z",
-   "published_at": "2026-12-10T12:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-12-14",
-   "domain": "urban",
-   "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-hdb-carpark-clementi-sat2000@v3",
-    "note": "computed from the capture archived at lock (2026-12-17T12:00:00Z)"
    }
   },
   {
@@ -102007,6 +101578,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-24T12:00:00Z",
    "published_at": "2026-12-17T12:00:00Z",
    "horizon_days": 2.0,
@@ -102049,6 +101621,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-31T12:00:00Z",
    "published_at": "2026-12-24T12:00:00Z",
    "horizon_days": 2.0,
@@ -102091,6 +101664,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2027-01-07T12:00:00Z",
    "published_at": "2026-12-31T12:00:00Z",
    "horizon_days": 2.0,
@@ -102104,66 +101678,6 @@
     "status": "pending",
     "card": "sg-hdb-carpark-clementi-sat2000@v3",
     "note": "computed from the capture archived at lock (2027-01-07T12:00:00Z)"
-   }
-  },
-  {
-   "round_id": "sg-pv-bus-bl-2026-12",
-   "tracker": "sg_lta_pv",
-   "series": "sg_pv_bus_22009_weekday_tapin",
-   "question": "What will the average daily number of bus boardings (tap-ins) at Boon Lay Interchange (bus stop code 22009) be on weekdays that are not public holidays in 2026-12, as given by LTA DataMall's Passenger Volume by Bus Stops file for that month? Weekdays counted: 22 (Monday to Friday, excluding the public holidays listed in this round).",
-   "unit": "boardings per weekday (average)",
-   "release_at": "2027-01-09T16:00:00Z",
-   "release_estimated": true,
-   "lock_at": "2026-11-30T15:59:00Z",
-   "resolve": "the first DataMall PV/Bus zip for YEAR_MONTH 2026-12 archived under sources/lta-pv/bus/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE 22009 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean1_lag1_interim",
-   "zero_point_spec": {
-    "lag": 1,
-    "digits": 0,
-    "name": "mean1_lag1_interim",
-    "family": "mean_k",
-    "period": "month",
-    "k": 1,
-    "search": 1,
-    "spread": {
-     "rule": "relative_fixed",
-     "cv": 0.0666
-    }
-   },
-   "deadline": "2026-11-30T15:59:00Z",
-   "published_at": "2026-11-23T15:59:00Z",
-   "horizon_days": 40.001,
-   "batch_id": "batch-2026-11-30",
-   "domain": "urban",
-   "status": "open",
-   "baselines": {
-    "persistence": {
-     "mean": 63827.0,
-     "sd": 1.5,
-     "method": "persistence"
-    },
-    "trend": {
-     "mean": 62929.6,
-     "sd": 908.96,
-     "method": "trend_ols"
-    },
-    "ewma": {
-     "mean": 64817.96,
-     "sd": 1126.0,
-     "method": "ewma"
-    },
-    "climatology": {
-     "mean": 64828.0,
-     "sd": 1146.63,
-     "method": "climatology"
-    }
-   },
-   "scoreable": true,
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-lta-pv-train-jurong-east@v3 / sg-lta-pv-bus-boon-lay-int@v3",
-    "note": "computed from the capture archived at lock (2026-11-30T15:59:00Z)"
    }
   },
   {
@@ -102191,6 +101705,7 @@
      "cv": 0.0666
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-31T15:59:00Z",
    "published_at": "2026-12-24T15:59:00Z",
    "horizon_days": 40.001,
@@ -102251,6 +101766,7 @@
      "cv": 0.0666
     }
    },
+   "scoring": "grid21",
    "deadline": "2027-01-31T15:59:00Z",
    "published_at": "2027-01-24T15:59:00Z",
    "horizon_days": 37.001,
@@ -102311,6 +101827,7 @@
      "cv": 0.0666
     }
    },
+   "scoring": "grid21",
    "deadline": "2027-02-28T15:59:00Z",
    "published_at": "2027-02-21T15:59:00Z",
    "horizon_days": 40.001,
@@ -102347,66 +101864,6 @@
    }
   },
   {
-   "round_id": "sg-pv-train-je-2026-12",
-   "tracker": "sg_lta_pv",
-   "series": "sg_pv_train_ew24ns1_weekday_tapin",
-   "question": "What will the average daily number of tap-ins at Jurong East MRT station (PT_CODE EW24/NS1) be on weekdays that are not public holidays in 2026-12, as given by LTA DataMall's Passenger Volume by Train Stations file for that month? Weekdays counted: 22 (Monday to Friday, excluding the public holidays listed in this round).",
-   "unit": "tap-ins per weekday (average)",
-   "release_at": "2027-01-09T16:00:00Z",
-   "release_estimated": true,
-   "lock_at": "2026-11-30T15:59:00Z",
-   "resolve": "the first DataMall PV/Train zip for YEAR_MONTH 2026-12 archived under sources/lta-pv/train/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE EW24/NS1 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean1_lag1_interim",
-   "zero_point_spec": {
-    "lag": 1,
-    "digits": 0,
-    "name": "mean1_lag1_interim",
-    "family": "mean_k",
-    "period": "month",
-    "k": 1,
-    "search": 1,
-    "spread": {
-     "rule": "relative_fixed",
-     "cv": 0.0543
-    }
-   },
-   "deadline": "2026-11-30T15:59:00Z",
-   "published_at": "2026-11-23T15:59:00Z",
-   "horizon_days": 40.001,
-   "batch_id": "batch-2026-11-30",
-   "domain": "urban",
-   "status": "open",
-   "baselines": {
-    "persistence": {
-     "mean": 71262.0,
-     "sd": 1.5,
-     "method": "persistence"
-    },
-    "trend": {
-     "mean": 70871.66,
-     "sd": 1334.55,
-     "method": "trend_ols"
-    },
-    "ewma": {
-     "mean": 71429.4,
-     "sd": 528.5,
-     "method": "ewma"
-    },
-    "climatology": {
-     "mean": 71392.33,
-     "sd": 432.49,
-     "method": "climatology"
-    }
-   },
-   "scoreable": true,
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-lta-pv-train-jurong-east@v3 / sg-lta-pv-bus-boon-lay-int@v3",
-    "note": "computed from the capture archived at lock (2026-11-30T15:59:00Z)"
-   }
-  },
-  {
    "round_id": "sg-pv-train-je-2027-01",
    "tracker": "sg_lta_pv",
    "series": "sg_pv_train_ew24ns1_weekday_tapin",
@@ -102431,6 +101888,7 @@
      "cv": 0.0543
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-31T15:59:00Z",
    "published_at": "2026-12-24T15:59:00Z",
    "horizon_days": 40.001,
@@ -102491,6 +101949,7 @@
      "cv": 0.0543
     }
    },
+   "scoring": "grid21",
    "deadline": "2027-01-31T15:59:00Z",
    "published_at": "2027-01-24T15:59:00Z",
    "horizon_days": 37.001,
@@ -102551,6 +102010,7 @@
      "cv": 0.0543
     }
    },
+   "scoring": "grid21",
    "deadline": "2027-02-28T15:59:00Z",
    "published_at": "2027-02-21T15:59:00Z",
    "horizon_days": 40.001,
@@ -102587,90 +102047,6 @@
    }
   },
   {
-   "round_id": "sg-taxi-dtc-2026-12-11",
-   "tracker": "sg_lta_rt",
-   "series": "sg_taxi_free_downtown_fri2300",
-   "question": "How many taxis available for hire will SSA count inside the Downtown Core planning area (URA Master Plan 2019 boundary) in LTA's Taxi Availability snapshot for Friday 2026-12-11 23:00 Singapore time? Free taxis are those not hired and not busy, so a lower number means higher demand. SSA sets and resolves this metric; no publisher releases it.",
-   "unit": "free taxis (count of points)",
-   "release_at": "2026-12-11T15:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-09T15:00:00Z",
-   "resolve": "SSA's archived snapshot of the keyless data.gov.sg Taxi Availability endpoint (api.data.gov.sg/v1/transport/taxi-availability?date_time=2026-12-11T23:00:00), captured Friday 23:30 SGT under sources/lta-rt/taxi/, metric definition v1 of card sg-taxi-downtown-fri2300@v2: valid if the timestamp is at most 120 s before the minute and the island count is at least 30% of the median of the last 4 valid Fridays, otherwise the minutes 23:01, 23:02, 23:05, 23:10 in turn; points counted in DOWNTOWN CORE of the pinned URA boundary (sha256 f23856251b46...). No valid snapshot among the five minutes: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean4_rms13",
-   "zero_point_spec": {
-    "lag": 0,
-    "digits": 2,
-    "name": "mean4_rms13",
-    "family": "mean_k",
-    "period": "week",
-    "k": 4,
-    "search": 6,
-    "spread": {
-     "rule": "rms",
-     "n": 13,
-     "search": 26,
-     "end": "resolved"
-    }
-   },
-   "deadline": "2026-12-09T15:00:00Z",
-   "published_at": "2026-12-02T15:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-12-07",
-   "domain": "urban",
-   "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-taxi-downtown-fri2300@v3",
-    "note": "computed from the capture archived at lock (2026-12-09T15:00:00Z)"
-   }
-  },
-  {
-   "round_id": "sg-taxi-dtc-2026-12-18",
-   "tracker": "sg_lta_rt",
-   "series": "sg_taxi_free_downtown_fri2300",
-   "question": "How many taxis available for hire will SSA count inside the Downtown Core planning area (URA Master Plan 2019 boundary) in LTA's Taxi Availability snapshot for Friday 2026-12-18 23:00 Singapore time? Free taxis are those not hired and not busy, so a lower number means higher demand. SSA sets and resolves this metric; no publisher releases it.",
-   "unit": "free taxis (count of points)",
-   "release_at": "2026-12-18T15:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-16T15:00:00Z",
-   "resolve": "SSA's archived snapshot of the keyless data.gov.sg Taxi Availability endpoint (api.data.gov.sg/v1/transport/taxi-availability?date_time=2026-12-18T23:00:00), captured Friday 23:30 SGT under sources/lta-rt/taxi/, metric definition v1 of card sg-taxi-downtown-fri2300@v2: valid if the timestamp is at most 120 s before the minute and the island count is at least 30% of the median of the last 4 valid Fridays, otherwise the minutes 23:01, 23:02, 23:05, 23:10 in turn; points counted in DOWNTOWN CORE of the pinned URA boundary (sha256 f23856251b46...). No valid snapshot among the five minutes: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
-   "target_type": "continuous_normal",
-   "zero_point": "mean4_rms13",
-   "zero_point_spec": {
-    "lag": 0,
-    "digits": 2,
-    "name": "mean4_rms13",
-    "family": "mean_k",
-    "period": "week",
-    "k": 4,
-    "search": 6,
-    "spread": {
-     "rule": "rms",
-     "n": 13,
-     "search": 26,
-     "end": "resolved"
-    }
-   },
-   "deadline": "2026-12-16T15:00:00Z",
-   "published_at": "2026-12-09T15:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-12-14",
-   "domain": "urban",
-   "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "sg-taxi-downtown-fri2300@v3",
-    "note": "computed from the capture archived at lock (2026-12-16T15:00:00Z)"
-   }
-  },
-  {
    "round_id": "sg-taxi-dtc-2026-12-25",
    "tracker": "sg_lta_rt",
    "series": "sg_taxi_free_downtown_fri2300",
@@ -102697,6 +102073,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-23T15:00:00Z",
    "published_at": "2026-12-16T15:00:00Z",
    "horizon_days": 2.0,
@@ -102739,6 +102116,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2026-12-30T15:00:00Z",
    "published_at": "2026-12-23T15:00:00Z",
    "horizon_days": 2.0,
@@ -102781,6 +102159,7 @@
      "end": "resolved"
     }
    },
+   "scoring": "grid21",
    "deadline": "2027-01-06T15:00:00Z",
    "published_at": "2026-12-30T15:00:00Z",
    "horizon_days": 2.0,
@@ -102797,53 +102176,6 @@
    }
   },
   {
-   "round_id": "seattle-calls-2026-12-20",
-   "tracker": "seattle_cad",
-   "series": "seattle_calls_weekly",
-   "question": "Seattle Police Department: number of distinct community-initiated calls for service with original queue time from 2026-12-14 through 2026-12-20, inclusive, Seattle local time. Count only the community-initiated call types in card seattle-community-calls@v4; exclude officer-initiated and administrative activity.",
-   "unit": "calls per Monday-to-Sunday week",
-   "release_at": "2026-12-29T20:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-14T07:59:00Z",
-   "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
-   "target_type": "continuous_normal",
-   "zero_point": "yoy4",
-   "deadline": "2026-12-14T07:59:00Z",
-   "published_at": "2026-12-07T07:59:00Z",
-   "horizon_days": 15.501,
-   "batch_id": "batch-2026-12-07",
-   "domain": "urban",
-   "status": "open",
-   "baselines": {
-    "persistence": {
-     "mean": 4978.0,
-     "sd": 1.5,
-     "method": "persistence"
-    },
-    "trend": {
-     "mean": 4798.94,
-     "sd": 292.56,
-     "method": "trend_ols"
-    },
-    "ewma": {
-     "mean": 4936.36,
-     "sd": 98.17,
-     "method": "ewma"
-    },
-    "climatology": {
-     "mean": 5074.88,
-     "sd": 118.17,
-     "method": "climatology"
-    }
-   },
-   "scoreable": true,
-   "zero_point_reference": {
-    "status": "pending",
-    "card": "seattle-community-calls@v4",
-    "note": "computed from the capture archived at lock (2026-12-14T07:59:00Z)"
-   }
-  },
-  {
    "round_id": "seattle-calls-2026-12-27",
    "tracker": "seattle_cad",
    "series": "seattle_calls_weekly",
@@ -102855,6 +102187,7 @@
    "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
    "target_type": "continuous_normal",
    "zero_point": "yoy4",
+   "scoring": "grid21",
    "deadline": "2026-12-21T07:59:00Z",
    "published_at": "2026-12-14T07:59:00Z",
    "horizon_days": 15.501,
@@ -102902,6 +102235,7 @@
    "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
    "target_type": "continuous_normal",
    "zero_point": "yoy4",
+   "scoring": "grid21",
    "deadline": "2026-12-28T07:59:00Z",
    "published_at": "2026-12-21T07:59:00Z",
    "horizon_days": 15.501,
@@ -102949,6 +102283,7 @@
    "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
    "target_type": "continuous_normal",
    "zero_point": "yoy4",
+   "scoring": "grid21",
    "deadline": "2027-01-04T07:59:00Z",
    "published_at": "2026-12-28T07:59:00Z",
    "horizon_days": 15.501,
@@ -102996,6 +102331,7 @@
    "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
    "target_type": "continuous_normal",
    "zero_point": "yoy4",
+   "scoring": "grid21",
    "deadline": "2027-01-11T07:59:00Z",
    "published_at": "2027-01-04T07:59:00Z",
    "horizon_days": 15.501,
@@ -103043,6 +102379,7 @@
    "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
    "target_type": "continuous_normal",
    "zero_point": "yoy4",
+   "scoring": "grid21",
    "deadline": "2027-01-18T07:59:00Z",
    "published_at": "2027-01-11T07:59:00Z",
    "horizon_days": 15.501,
@@ -103079,100 +102416,418 @@
    }
   },
   {
-   "round_id": "consumer-sce-2026-11-spending",
-   "tracker": "ny_fed_sce",
-   "series": "sce_spending_growth",
-   "question": "What median expected one-year household spending growth will the New York Fed Survey of Consumer Expectations publish for November 2026 on December 7? Forecast the published household expectation, not realized spending growth.",
-   "unit": "percent expected spending growth",
-   "release_at": "2026-12-07T16:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-05T16:00:00Z",
-   "resolve": "First archived official SCE workbook captured from December 7 at 16:00 UTC through December 8 at 16:00 UTC containing the November 2026 median household spending growth. Match the exact worksheet, header and reference month; preserve that captured artifact and ignore subsequent revisions.",
+   "round_id": "mta-subway-2026-12-27",
+   "tracker": "mta_daily",
+   "series": "mta_subway_weekly",
+   "question": "How many subway riders (MTA's 'Subway' mode in data.ny.gov dataset sayj-mze2, which includes the Staten Island Railway) will the MTA report in total for Monday 2026-12-21 to Sunday 2026-12-27, New York time? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the target week.",
+   "unit": "riders per Monday-to-Sunday week (MTA estimated subway ridership)",
+   "release_at": "2027-01-02T05:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2026-12-21T04:59:00Z",
+   "resolve": "the sum of the seven Subway counts 2026-12-21 to 2026-12-27 in the sayj-mze2 CSV download archived under sources/mta_daily/ in the window Sat 2027-01-02 00:00 to Sun 20:00 ET (the first archived capture with all seven days posted; a resolution-only download up to 2027-01-05T17:00:00Z may stand in; none by then and the round is cancelled); card mta-subway-weekly@v3",
    "target_type": "continuous_normal",
-   "deadline": "2026-12-05T16:00:00Z",
-   "published_at": "2026-11-28T16:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-11-30",
-   "domain": "consumer",
-   "consumer": {
-    "source": "sce",
-    "reference_date": "2026-11-01",
-    "capture_until": "2026-12-08T16:00:00Z",
-    "population": "US household heads",
-    "calendar_url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"
-   },
-   "attribution": "Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at http://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.",
-   "publisher": "Federal Reserve Bank of New York, Survey of Consumer Expectations",
-   "methodology": "National rotating panel of approximately 1,300 US household heads. HH Spending Change worksheet, Median point prediction column. The reference month labels responses, not the publication date.",
-   "cadence": "monthly, official New York Fed economic-indicators calendar",
+   "zero_point": "yoy4",
+   "scoring": "grid21",
+   "deadline": "2026-12-21T04:59:00Z",
+   "published_at": "2026-12-14T04:59:00Z",
+   "horizon_days": 12.001,
+   "batch_id": "batch-2026-12-14",
+   "domain": "urban",
    "status": "open",
    "baselines": null,
    "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of"
+   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "zero_point_reference": {
+    "status": "pending",
+    "card": "mta-subway-weekly@v3",
+    "note": "computed from the capture archived at lock (2026-12-21T04:59:00Z)"
+   }
   },
   {
-   "round_id": "consumer-sce-2026-11-stocks",
-   "tracker": "ny_fed_sce",
-   "series": "sce_stock_prices_rise",
-   "question": "What mean probability that US stock prices will be higher one year ahead will the New York Fed Survey of Consumer Expectations publish for November 2026 on December 7? Forecast the survey's mean probability on a 0-100 scale, not the actual stock-market outcome.",
-   "unit": "percent probability",
-   "release_at": "2026-12-07T16:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-05T16:00:00Z",
-   "resolve": "First archived official SCE workbook captured from December 7 at 16:00 UTC through December 8 at 16:00 UTC containing November 2026 stock-price expectations. Read the exact mean probability of higher prices one year ahead; subsequent revisions do not replace the captured result.",
+   "round_id": "mta-subway-2027-01-03",
+   "tracker": "mta_daily",
+   "series": "mta_subway_weekly",
+   "question": "How many subway riders (MTA's 'Subway' mode in data.ny.gov dataset sayj-mze2, which includes the Staten Island Railway) will the MTA report in total for Monday 2026-12-28 to Sunday 2027-01-03, New York time? Holiday flag (364-day comparison misaligned): New Year's Day 2027-01-01 is compared with 2026-01-02 (the holiday fell on 2026-01-01) in the target week.",
+   "unit": "riders per Monday-to-Sunday week (MTA estimated subway ridership)",
+   "release_at": "2027-01-09T05:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2026-12-28T04:59:00Z",
+   "resolve": "the sum of the seven Subway counts 2026-12-28 to 2027-01-03 in the sayj-mze2 CSV download archived under sources/mta_daily/ in the window Sat 2027-01-09 00:00 to Sun 20:00 ET (the first archived capture with all seven days posted; a resolution-only download up to 2027-01-12T17:00:00Z may stand in; none by then and the round is cancelled); card mta-subway-weekly@v3",
    "target_type": "continuous_normal",
-   "deadline": "2026-12-05T16:00:00Z",
-   "published_at": "2026-11-28T16:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-11-30",
-   "domain": "consumer",
-   "consumer": {
-    "source": "sce",
-    "reference_date": "2026-11-01",
-    "capture_until": "2026-12-08T16:00:00Z",
-    "population": "US household heads",
-    "calendar_url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"
-   },
-   "attribution": "Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at http://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.",
-   "publisher": "Federal Reserve Bank of New York, Survey of Consumer Expectations",
-   "methodology": "National rotating panel of US household heads. Stock Prices worksheet; exact mean-probability column for higher US stock prices one year ahead. The mean subjective probability is a continuous survey aggregate.",
-   "cadence": "monthly, official New York Fed economic-indicators calendar",
+   "zero_point": "yoy4",
+   "scoring": "grid21",
+   "deadline": "2026-12-28T04:59:00Z",
+   "published_at": "2026-12-21T04:59:00Z",
+   "horizon_days": 12.001,
+   "batch_id": "batch-2026-12-21",
+   "domain": "urban",
    "status": "open",
    "baselines": null,
    "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of"
+   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "zero_point_reference": {
+    "status": "pending",
+    "card": "mta-subway-weekly@v3",
+    "note": "computed from the capture archived at lock (2026-12-28T04:59:00Z)"
+   }
   },
   {
-   "round_id": "consumer-sce-2026-11-unemployment",
-   "tracker": "ny_fed_sce",
-   "series": "sce_unemployment_rise",
-   "question": "What mean probability that the US unemployment rate will be higher one year ahead will the New York Fed Survey of Consumer Expectations publish for November 2026 on December 7? Forecast the survey's mean probability on a 0-100 scale, not the actual unemployment outcome.",
-   "unit": "percent probability",
-   "release_at": "2026-12-07T16:00:00Z",
-   "release_estimated": false,
-   "lock_at": "2026-12-05T16:00:00Z",
-   "resolve": "First archived official SCE workbook captured from December 7 at 16:00 UTC through December 8 at 16:00 UTC containing November 2026 unemployment expectations. Match the exact mean probability and reference month; preserve the captured artifact against later revisions.",
+   "round_id": "mta-subway-2027-01-10",
+   "tracker": "mta_daily",
+   "series": "mta_subway_weekly",
+   "question": "How many subway riders (MTA's 'Subway' mode in data.ny.gov dataset sayj-mze2, which includes the Staten Island Railway) will the MTA report in total for Monday 2027-01-04 to Sunday 2027-01-10, New York time? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the reference weeks.",
+   "unit": "riders per Monday-to-Sunday week (MTA estimated subway ridership)",
+   "release_at": "2027-01-16T05:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2027-01-04T04:59:00Z",
+   "resolve": "the sum of the seven Subway counts 2027-01-04 to 2027-01-10 in the sayj-mze2 CSV download archived under sources/mta_daily/ in the window Sat 2027-01-16 00:00 to Sun 20:00 ET (the first archived capture with all seven days posted; a resolution-only download up to 2027-01-19T17:00:00Z may stand in; none by then and the round is cancelled); card mta-subway-weekly@v3",
    "target_type": "continuous_normal",
-   "deadline": "2026-12-05T16:00:00Z",
-   "published_at": "2026-11-28T16:00:00Z",
-   "horizon_days": 2.0,
-   "batch_id": "batch-2026-11-30",
-   "domain": "consumer",
-   "consumer": {
-    "source": "sce",
-    "reference_date": "2026-11-01",
-    "capture_until": "2026-12-08T16:00:00Z",
-    "population": "US household heads",
-    "calendar_url": "https://www.newyorkfed.org/research/calendars/i-dec26.html"
-   },
-   "attribution": "Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at http://www.newyorkfed.org/microeconomics/sce and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.",
-   "publisher": "Federal Reserve Bank of New York, Survey of Consumer Expectations",
-   "methodology": "National rotating panel of US household heads. Unemployment Expectations worksheet; exact mean-probability column for a higher US unemployment rate one year ahead. This is the population's expectation rather than realized unemployment.",
-   "cadence": "monthly, official New York Fed economic-indicators calendar",
+   "zero_point": "yoy4",
+   "scoring": "grid21",
+   "deadline": "2027-01-04T04:59:00Z",
+   "published_at": "2026-12-28T04:59:00Z",
+   "horizon_days": 12.001,
+   "batch_id": "batch-2026-12-28",
+   "domain": "urban",
    "status": "open",
    "baselines": null,
    "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of"
+   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "zero_point_reference": {
+    "status": "pending",
+    "card": "mta-subway-weekly@v3",
+    "note": "computed from the capture archived at lock (2027-01-04T04:59:00Z)"
+   }
+  },
+  {
+   "round_id": "tsa-weekly-2026-12-27",
+   "tracker": "tsa",
+   "series": "tsa_checkpoint_weekly",
+   "question": "How many travelers will TSA report as screened at its checkpoints nationwide, summed over Monday 2026-12-21 to Sunday 2026-12-27, on https://www.tsa.gov/travel/passenger-volumes? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the target week.",
+   "unit": "travelers screened per Monday-to-Sunday week",
+   "release_at": "2026-12-29T17:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2026-12-21T04:59:00Z",
+   "resolve": "the sum of the seven daily numbers 2026-12-21 to 2026-12-27 in the first capture archived under sources/tsa_volumes/ at or after 2026-12-29T17:00:00Z that holds all seven dates; none by 2027-01-01T17:00:00Z and the round is cancelled; later TSA revisions never change it; card tsa-checkpoint-weekly@v3",
+   "target_type": "continuous_normal",
+   "zero_point": "yoy_d35_d4",
+   "zero_point_spec": {
+    "lag": 3,
+    "digits": 2,
+    "step_back": 0,
+    "end": "newest",
+    "keep": "start",
+    "target_len": 7,
+    "base": "same_period",
+    "name": "yoy_d35_d4",
+    "family": "yoy_k",
+    "period": "day",
+    "k": 32,
+    "max_lag": 34,
+    "spread": {
+     "rule": "rms",
+     "n": 13,
+     "search": 26,
+     "end": "nominal"
+    }
+   },
+   "scoring": "grid21",
+   "deadline": "2026-12-21T04:59:00Z",
+   "published_at": "2026-12-14T04:59:00Z",
+   "horizon_days": 8.501,
+   "batch_id": "batch-2026-12-14",
+   "domain": "urban",
+   "status": "open",
+   "baselines": {
+    "persistence": {
+     "mean": 15786723.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 17507171.3,
+     "sd": 2327588.48,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 16946221.94,
+     "sd": 616179.75,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 17840017.42,
+     "sd": 1109515.35,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
+   "zero_point_reference": {
+    "status": "pending",
+    "card": "tsa-checkpoint-weekly@v3",
+    "note": "computed from the capture archived at lock (2026-12-21T04:59:00Z)"
+   }
+  },
+  {
+   "round_id": "tsa-weekly-2027-01-03",
+   "tracker": "tsa",
+   "series": "tsa_checkpoint_weekly",
+   "question": "How many travelers will TSA report as screened at its checkpoints nationwide, summed over Monday 2026-12-28 to Sunday 2027-01-03, on https://www.tsa.gov/travel/passenger-volumes? Holiday flag (364-day comparison misaligned): New Year's Day 2027-01-01 is compared with 2026-01-02 (the holiday fell on 2026-01-01) in the target week; Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the reference days.",
+   "unit": "travelers screened per Monday-to-Sunday week",
+   "release_at": "2027-01-05T17:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2026-12-28T04:59:00Z",
+   "resolve": "the sum of the seven daily numbers 2026-12-28 to 2027-01-03 in the first capture archived under sources/tsa_volumes/ at or after 2027-01-05T17:00:00Z that holds all seven dates; none by 2027-01-08T17:00:00Z and the round is cancelled; later TSA revisions never change it; card tsa-checkpoint-weekly@v3",
+   "target_type": "continuous_normal",
+   "zero_point": "yoy_d35_d4",
+   "zero_point_spec": {
+    "lag": 3,
+    "digits": 2,
+    "step_back": 0,
+    "end": "newest",
+    "keep": "start",
+    "target_len": 7,
+    "base": "same_period",
+    "name": "yoy_d35_d4",
+    "family": "yoy_k",
+    "period": "day",
+    "k": 32,
+    "max_lag": 34,
+    "spread": {
+     "rule": "rms",
+     "n": 13,
+     "search": 26,
+     "end": "nominal"
+    }
+   },
+   "scoring": "grid21",
+   "deadline": "2026-12-28T04:59:00Z",
+   "published_at": "2026-12-21T04:59:00Z",
+   "horizon_days": 8.501,
+   "batch_id": "batch-2026-12-21",
+   "domain": "urban",
+   "status": "open",
+   "baselines": {
+    "persistence": {
+     "mean": 15786723.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 17507171.3,
+     "sd": 2418391.83,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 16946221.94,
+     "sd": 616179.75,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 17840017.42,
+     "sd": 1109515.35,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
+   "zero_point_reference": {
+    "status": "pending",
+    "card": "tsa-checkpoint-weekly@v3",
+    "note": "computed from the capture archived at lock (2026-12-28T04:59:00Z)"
+   }
+  },
+  {
+   "round_id": "tsa-weekly-2027-01-10",
+   "tracker": "tsa",
+   "series": "tsa_checkpoint_weekly",
+   "question": "How many travelers will TSA report as screened at its checkpoints nationwide, summed over Monday 2027-01-04 to Sunday 2027-01-10, on https://www.tsa.gov/travel/passenger-volumes? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the reference days; New Year's Day 2027-01-01 is compared with 2026-01-02 (the holiday fell on 2026-01-01) in the reference days.",
+   "unit": "travelers screened per Monday-to-Sunday week",
+   "release_at": "2027-01-12T17:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2027-01-04T04:59:00Z",
+   "resolve": "the sum of the seven daily numbers 2027-01-04 to 2027-01-10 in the first capture archived under sources/tsa_volumes/ at or after 2027-01-12T17:00:00Z that holds all seven dates; none by 2027-01-15T17:00:00Z and the round is cancelled; later TSA revisions never change it; card tsa-checkpoint-weekly@v3",
+   "target_type": "continuous_normal",
+   "zero_point": "yoy_d35_d4",
+   "zero_point_spec": {
+    "lag": 3,
+    "digits": 2,
+    "step_back": 0,
+    "end": "newest",
+    "keep": "start",
+    "target_len": 7,
+    "base": "same_period",
+    "name": "yoy_d35_d4",
+    "family": "yoy_k",
+    "period": "day",
+    "k": 32,
+    "max_lag": 34,
+    "spread": {
+     "rule": "rms",
+     "n": 13,
+     "search": 26,
+     "end": "nominal"
+    }
+   },
+   "scoring": "grid21",
+   "deadline": "2027-01-04T04:59:00Z",
+   "published_at": "2026-12-28T04:59:00Z",
+   "horizon_days": 8.501,
+   "batch_id": "batch-2026-12-28",
+   "domain": "urban",
+   "status": "open",
+   "baselines": {
+    "persistence": {
+     "mean": 15786723.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 17507171.3,
+     "sd": 2505907.0,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 16946221.94,
+     "sd": 616179.75,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 17840017.42,
+     "sd": 1109515.35,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
+   "zero_point_reference": {
+    "status": "pending",
+    "card": "tsa-checkpoint-weekly@v3",
+    "note": "computed from the capture archived at lock (2027-01-04T04:59:00Z)"
+   }
+  },
+  {
+   "round_id": "ec-2027-01-cci-eu",
+   "tracker": "ec_consumer_survey",
+   "series": "ec_cci_eu",
+   "question": "What seasonally adjusted consumer confidence balance will the European Commission report for the European Union in its full January 2027 Business and Consumer Survey release?",
+   "unit": "balance, percentage points",
+   "release_at": "2027-01-28T10:00:00Z",
+   "release_estimated": false,
+   "lock_at": "2027-01-19T15:00:00Z",
+   "resolve": "First print of January 2027 EU.CONS in the full Business and Consumer Survey release on 28 January (11:00 Brussels time), archived as sources/ecbcs/2701.zip. Submissions lock 48 hours before the 21 January flash estimate, which does not settle this question.",
+   "target_type": "continuous_normal",
+   "scoring": "grid21",
+   "deadline": "2027-01-19T15:00:00Z",
+   "published_at": "2027-01-12T15:00:00Z",
+   "horizon_days": 8.792,
+   "batch_id": "batch-2027-01-18",
+   "domain": "consumer",
+   "status": "open",
+   "baselines": {
+    "persistence": {
+     "mean": -17.3,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": -15.87,
+     "sd": 5.46,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": -16.48,
+     "sd": 1.32,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": -14.37,
+     "sd": 2.11,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true
+  },
+  {
+   "round_id": "ec-2027-01-cci-ea",
+   "tracker": "ec_consumer_survey",
+   "series": "ec_cci_ea",
+   "question": "What seasonally adjusted consumer confidence balance will the European Commission report for the euro area in its full January 2027 Business and Consumer Survey release?",
+   "unit": "balance, percentage points",
+   "release_at": "2027-01-28T10:00:00Z",
+   "release_estimated": false,
+   "lock_at": "2027-01-19T15:00:00Z",
+   "resolve": "First print of January 2027 EA.CONS in the full Business and Consumer Survey release on 28 January (11:00 Brussels time), archived as sources/ecbcs/2701.zip. Submissions lock 48 hours before the 21 January flash estimate, which does not settle this question.",
+   "target_type": "continuous_normal",
+   "scoring": "grid21",
+   "deadline": "2027-01-19T15:00:00Z",
+   "published_at": "2027-01-12T15:00:00Z",
+   "horizon_days": 8.792,
+   "batch_id": "batch-2027-01-18",
+   "domain": "consumer",
+   "status": "open",
+   "baselines": {
+    "persistence": {
+     "mean": -17.9,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": -16.51,
+     "sd": 5.64,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": -17.1,
+     "sd": 1.41,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": -14.56,
+     "sd": 2.36,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true
+  },
+  {
+   "round_id": "aaii-2026-12-24",
+   "tracker": "aaii",
+   "series": "aaii_bull_bear_spread",
+   "question": "AAII Investor Sentiment Survey: percent of AAII members bullish about the stock market's direction over the next six months, minus percent bearish (the bull-bear spread)",
+   "unit": "percentage points (bullish minus bearish)",
+   "release_at": "2026-12-24T15:00:00Z",
+   "release_estimated": true,
+   "lock_at": "2026-12-22T15:00:00Z",
+   "resolve": "First published AAII sentiment results for the voting week ending 23 December 2026. Use that dated results-page row, archived by SSA, and subtract bearish from bullish. The release time is estimated; a missing holiday week is not filled with a neighboring result.",
+   "target_type": "continuous_normal",
+   "scoring": "grid21",
+   "deadline": "2026-12-22T15:00:00Z",
+   "published_at": "2026-12-15T15:00:00Z",
+   "horizon_days": 2.0,
+   "batch_id": "batch-2026-12-21",
+   "domain": "consumer",
+   "status": "open",
+   "baselines": {
+    "persistence": {
+     "mean": 8.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": -3.02,
+     "sd": 17.66,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": -3.02,
+     "sd": 9.17,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": -6.72,
+     "sd": 8.86,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true
   }
  ],
  "entrants": [
@@ -144474,10 +144129,6 @@
   ],
   "sce_moving_age_under_40": [
    {
-    "date": "2018-03-01",
-    "value": 26.10873603820801
-   },
-   {
     "date": "2018-04-01",
     "value": 27.23392868041992
    },
@@ -144888,13 +144539,13 @@
    {
     "date": "2026-10-01",
     "value": 25.15867233276367
+   },
+   {
+    "date": "2026-11-01",
+    "value": 23.69875907897949
    }
   ],
   "sce_moving_age_40_60": [
-   {
-    "date": "2018-03-01",
-    "value": 15.81926250457764
-   },
    {
     "date": "2018-04-01",
     "value": 16.18379402160645
@@ -145306,13 +144957,13 @@
    {
     "date": "2026-10-01",
     "value": 12.5885009765625
+   },
+   {
+    "date": "2026-11-01",
+    "value": 12.28136730194092
    }
   ],
   "sce_moving_age_over_60": [
-   {
-    "date": "2018-03-01",
-    "value": 12.08955383300781
-   },
    {
     "date": "2018-04-01",
     "value": 12.91736698150635
@@ -145724,13 +145375,13 @@
    {
     "date": "2026-10-01",
     "value": 7.474983692169189
+   },
+   {
+    "date": "2026-11-01",
+    "value": 7.610760688781738
    }
   ],
   "sce_moving_income_under_50k": [
-   {
-    "date": "2018-03-01",
-    "value": 19.78578758239746
-   },
    {
     "date": "2018-04-01",
     "value": 19.4550838470459
@@ -146142,13 +145793,13 @@
    {
     "date": "2026-10-01",
     "value": 15.38163185119629
+   },
+   {
+    "date": "2026-11-01",
+    "value": 15.78275299072266
    }
   ],
   "sce_moving_income_50_100k": [
-   {
-    "date": "2018-03-01",
-    "value": 18.1229248046875
-   },
    {
     "date": "2018-04-01",
     "value": 18.0875358581543
@@ -146560,13 +146211,13 @@
    {
     "date": "2026-10-01",
     "value": 13.77944087982178
+   },
+   {
+    "date": "2026-11-01",
+    "value": 13.75302791595459
    }
   ],
   "sce_moving_income_over_100k": [
-   {
-    "date": "2018-03-01",
-    "value": 12.52252769470215
-   },
    {
     "date": "2018-04-01",
     "value": 15.580641746521
@@ -146978,13 +146629,13 @@
    {
     "date": "2026-10-01",
     "value": 13.39072132110596
+   },
+   {
+    "date": "2026-11-01",
+    "value": 12.0061674118042
    }
   ],
   "sce_moving_region_west": [
-   {
-    "date": "2018-03-01",
-    "value": 17.46661949157715
-   },
    {
     "date": "2018-04-01",
     "value": 17.59634399414062
@@ -147396,13 +147047,13 @@
    {
     "date": "2026-10-01",
     "value": 15.00460529327393
+   },
+   {
+    "date": "2026-11-01",
+    "value": 13.53933429718018
    }
   ],
   "sce_moving_region_midwest": [
-   {
-    "date": "2018-03-01",
-    "value": 16.33044052124023
-   },
    {
     "date": "2018-04-01",
     "value": 15.2758674621582
@@ -147814,13 +147465,13 @@
    {
     "date": "2026-10-01",
     "value": 12.58934688568115
+   },
+   {
+    "date": "2026-11-01",
+    "value": 11.68252849578857
    }
   ],
   "sce_moving_region_south": [
-   {
-    "date": "2018-03-01",
-    "value": 17.34698295593262
-   },
    {
     "date": "2018-04-01",
     "value": 19.10301399230957
@@ -148232,13 +147883,13 @@
    {
     "date": "2026-10-01",
     "value": 15.54544544219971
+   },
+   {
+    "date": "2026-11-01",
+    "value": 15.88652896881104
    }
   ],
   "sce_moving_region_northeast": [
-   {
-    "date": "2018-03-01",
-    "value": 18.45746040344238
-   },
    {
     "date": "2018-04-01",
     "value": 20.00235748291016
@@ -148650,13 +148301,13 @@
    {
     "date": "2026-10-01",
     "value": 11.62259578704834
+   },
+   {
+    "date": "2026-11-01",
+    "value": 11.21469879150391
    }
   ],
   "sce_moving_national": [
-   {
-    "date": "2018-03-01",
-    "value": 17.34447860717773
-   },
    {
     "date": "2018-04-01",
     "value": 18.07699775695801
@@ -149068,6 +148719,10 @@
    {
     "date": "2026-10-01",
     "value": 14.12238216400146
+   },
+   {
+    "date": "2026-11-01",
+    "value": 13.66279125213623
    }
   ],
   "ec_cci_eu": [
@@ -152611,6 +152266,178 @@
  },
  "tasks": [
   {
+   "id": "consumer_sce",
+   "label": "Household spending and market expectations",
+   "group": "sentiment",
+   "domain": "consumer",
+   "population": "US household heads",
+   "cadence": "monthly, on the New York Fed calendar",
+   "question_type": "number",
+   "unit": "%",
+   "status": "active",
+   "source": {
+    "name": "New York Fed SCE",
+    "url": "https://www.newyorkfed.org/microeconomics/sce"
+   },
+   "match": {
+    "series": [
+     "sce_spending_growth",
+     "sce_stock_prices_rise",
+     "sce_unemployment_rise"
+    ]
+   },
+   "note": "Three measures: expected spending growth, higher-stock-price probability and higher-unemployment probability."
+  },
+  {
+   "id": "ec_consumer",
+   "label": "EU consumer confidence",
+   "group": "sentiment",
+   "domain": "consumer",
+   "population": "EU and euro-area consumers",
+   "cadence": "monthly; flash a week before month end",
+   "question_type": "number",
+   "unit": " pts",
+   "status": "active",
+   "source": {
+    "name": "European Commission, DG ECFIN",
+    "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
+   },
+   "match": {
+    "series": [
+     "ec_cci_eu",
+     "ec_cci_ea"
+    ]
+   },
+   "note": "Consumer confidence indicator, seasonally adjusted balance. Rounds lock before the flash and score the first print in the full release. Credit: European Commission, DG ECFIN, Business and Consumer Surveys."
+  },
+  {
+   "id": "consumer_michigan",
+   "label": "Michigan inflation expectations",
+   "group": "sentiment",
+   "domain": "consumer",
+   "population": "US survey households",
+   "cadence": "monthly preliminary and final releases",
+   "question_type": "number",
+   "unit": "%",
+   "status": "permission-needed",
+   "source": {
+    "name": "University of Michigan",
+    "url": "https://www.sca.isr.umich.edu/"
+   },
+   "match": {
+    "series": [
+     "umich_inflation_1y_preliminary",
+     "umich_inflation_1y_final"
+    ]
+   },
+   "note": "Registered; on hold until the Surveys of Consumers team confirms the requested use. No new questions open for this source. The existing Michigan sentiment track is unchanged."
+  },
+  {
+   "id": "consumer_mint",
+   "label": "US Mint weekly net sales",
+   "group": "sentiment",
+   "domain": "consumer",
+   "population": "Buyers of an eligible fixed-supply product",
+   "cadence": "weekly, through Sunday",
+   "question_type": "number",
+   "unit": "units",
+   "status": "preparing",
+   "source": {
+    "name": "United States Mint",
+    "url": "https://www.usmint.gov/about/production-sales-figures/cumulative-sales"
+   },
+   "match": {
+    "series": [
+     "mint_weekly_net_sales"
+    ]
+   },
+   "note": "Registered. Manual official reports and an eligible product with sufficient weekly history are required before questions open."
+  },
+  {
+   "id": "consumer_nyt",
+   "label": "NYT Best Sellers",
+   "group": "attention",
+   "domain": "consumer",
+   "population": "Purchases represented in the Hardcover Fiction list",
+   "cadence": "weekly",
+   "question_type": "ranking",
+   "unit": "ordered ISBN editions",
+   "status": "preparing",
+   "source": {
+    "name": "The New York Times",
+    "url": "https://developer.nytimes.com/docs/books-product/1/overview"
+   },
+   "match": {
+    "series": [
+     "nyt_bestsellers"
+    ]
+   },
+   "note": "Registered. Official API access and an evidenced sales/publication window are required before questions open. Data provided by The New York Times."
+  },
+  {
+   "id": "consumer_steam",
+   "label": "Steam Weekly Top Sellers",
+   "group": "attention",
+   "domain": "consumer",
+   "population": "US Steam purchasing activity",
+   "cadence": "weekly, Tuesday 1 a.m. Pacific",
+   "question_type": "ranking",
+   "unit": "ordered store IDs",
+   "status": "preparing",
+   "source": {
+    "name": "Steam",
+    "url": "https://store.steampowered.com/charts/topsellers/US"
+   },
+   "match": {
+    "series": [
+     "steam_weekly_top_sellers"
+    ]
+   },
+   "note": "Registered. Authenticated official API access and the measurement window must be configured before questions open. Data from Steam."
+  },
+  {
+   "id": "consumer_netflix",
+   "label": "Netflix Top 10",
+   "group": "attention",
+   "domain": "consumer",
+   "population": "Netflix viewers in the United States",
+   "cadence": "weekly",
+   "question_type": "ranking",
+   "unit": "ordered titles or seasons",
+   "status": "permission-needed",
+   "source": {
+    "name": "Netflix",
+    "url": "https://www.netflix.com/tudum/top10/"
+   },
+   "match": {
+    "series": [
+     "netflix_us_top10"
+    ]
+   },
+   "note": "Registered; awaiting written permission for research benchmark use. No forecasts are accepted or scored for this source."
+  },
+  {
+   "id": "consumer_acsi",
+   "label": "ACSI customer satisfaction",
+   "group": "sentiment",
+   "domain": "consumer",
+   "population": "Customers of the named companies and industry",
+   "cadence": "usually annual per company, industries released throughout the year",
+   "question_type": "profile",
+   "unit": "ACSI points",
+   "status": "permission-needed",
+   "source": {
+    "name": "American Customer Satisfaction Index",
+    "url": "https://theacsi.com/news-and-resources/press-releases/"
+   },
+   "match": {
+    "series": [
+     "acsi_company_scores"
+    ]
+   },
+   "note": "Registered; awaiting written permission for archival and public research display. No forecasts are accepted or scored for this source. One industry release will form one joint question."
+  },
+  {
    "id": "yougov_approval",
    "label": "Economist / YouGov approval",
    "group": "opinion",
@@ -153086,178 +152913,6 @@
     "series_prefix": "wiki_views_"
    },
    "note": "Both wiki_views templates are retired (generate_rounds.RETIRED_TEMPLATES)."
-  },
-  {
-   "id": "consumer_sce",
-   "label": "Household spending and market expectations",
-   "group": "sentiment",
-   "domain": "consumer",
-   "population": "US household heads",
-   "cadence": "monthly, on the New York Fed calendar",
-   "question_type": "number",
-   "unit": "%",
-   "status": "active",
-   "source": {
-    "name": "New York Fed SCE",
-    "url": "https://www.newyorkfed.org/microeconomics/sce"
-   },
-   "match": {
-    "series": [
-     "sce_spending_growth",
-     "sce_stock_prices_rise",
-     "sce_unemployment_rise"
-    ]
-   },
-   "note": "Three measures: expected spending growth, higher-stock-price probability and higher-unemployment probability."
-  },
-  {
-   "id": "ec_consumer",
-   "label": "EU consumer confidence",
-   "group": "sentiment",
-   "domain": "consumer",
-   "population": "EU and euro-area consumers",
-   "cadence": "monthly; flash a week before month end",
-   "question_type": "number",
-   "unit": " pts",
-   "status": "active",
-   "source": {
-    "name": "European Commission, DG ECFIN",
-    "url": "https://economy-finance.ec.europa.eu/economic-forecast-and-surveys/business-and-consumer-surveys_en"
-   },
-   "match": {
-    "series": [
-     "ec_cci_eu",
-     "ec_cci_ea"
-    ]
-   },
-   "note": "Consumer confidence indicator, seasonally adjusted balance. Rounds lock before the flash and score the first print in the full release. Credit: European Commission, DG ECFIN, Business and Consumer Surveys."
-  },
-  {
-   "id": "consumer_michigan",
-   "label": "Michigan inflation expectations",
-   "group": "sentiment",
-   "domain": "consumer",
-   "population": "US survey households",
-   "cadence": "monthly preliminary and final releases",
-   "question_type": "number",
-   "unit": "%",
-   "status": "permission-needed",
-   "source": {
-    "name": "University of Michigan",
-    "url": "https://www.sca.isr.umich.edu/"
-   },
-   "match": {
-    "series": [
-     "umich_inflation_1y_preliminary",
-     "umich_inflation_1y_final"
-    ]
-   },
-   "note": "Registered; on hold until the Surveys of Consumers team confirms the requested use. No new questions open for this source. The existing Michigan sentiment track is unchanged."
-  },
-  {
-   "id": "consumer_mint",
-   "label": "US Mint weekly net sales",
-   "group": "sentiment",
-   "domain": "consumer",
-   "population": "Buyers of an eligible fixed-supply product",
-   "cadence": "weekly, through Sunday",
-   "question_type": "number",
-   "unit": "units",
-   "status": "preparing",
-   "source": {
-    "name": "United States Mint",
-    "url": "https://www.usmint.gov/about/production-sales-figures/cumulative-sales"
-   },
-   "match": {
-    "series": [
-     "mint_weekly_net_sales"
-    ]
-   },
-   "note": "Registered. Manual official reports and an eligible product with sufficient weekly history are required before questions open."
-  },
-  {
-   "id": "consumer_nyt",
-   "label": "NYT Best Sellers",
-   "group": "attention",
-   "domain": "consumer",
-   "population": "Purchases represented in the Hardcover Fiction list",
-   "cadence": "weekly",
-   "question_type": "ranking",
-   "unit": "ordered ISBN editions",
-   "status": "preparing",
-   "source": {
-    "name": "The New York Times",
-    "url": "https://developer.nytimes.com/docs/books-product/1/overview"
-   },
-   "match": {
-    "series": [
-     "nyt_bestsellers"
-    ]
-   },
-   "note": "Registered. Official API access and an evidenced sales/publication window are required before questions open. Data provided by The New York Times."
-  },
-  {
-   "id": "consumer_steam",
-   "label": "Steam Weekly Top Sellers",
-   "group": "attention",
-   "domain": "consumer",
-   "population": "US Steam purchasing activity",
-   "cadence": "weekly, Tuesday 1 a.m. Pacific",
-   "question_type": "ranking",
-   "unit": "ordered store IDs",
-   "status": "preparing",
-   "source": {
-    "name": "Steam",
-    "url": "https://store.steampowered.com/charts/topsellers/US"
-   },
-   "match": {
-    "series": [
-     "steam_weekly_top_sellers"
-    ]
-   },
-   "note": "Registered. Authenticated official API access and the measurement window must be configured before questions open. Data from Steam."
-  },
-  {
-   "id": "consumer_netflix",
-   "label": "Netflix Top 10",
-   "group": "attention",
-   "domain": "consumer",
-   "population": "Netflix viewers in the United States",
-   "cadence": "weekly",
-   "question_type": "ranking",
-   "unit": "ordered titles or seasons",
-   "status": "permission-needed",
-   "source": {
-    "name": "Netflix",
-    "url": "https://www.netflix.com/tudum/top10/"
-   },
-   "match": {
-    "series": [
-     "netflix_us_top10"
-    ]
-   },
-   "note": "Registered; awaiting written permission for research benchmark use. No forecasts are accepted or scored for this source."
-  },
-  {
-   "id": "consumer_acsi",
-   "label": "ACSI customer satisfaction",
-   "group": "sentiment",
-   "domain": "consumer",
-   "population": "Customers of the named companies and industry",
-   "cadence": "usually annual per company, industries released throughout the year",
-   "question_type": "profile",
-   "unit": "ACSI points",
-   "status": "permission-needed",
-   "source": {
-    "name": "American Customer Satisfaction Index",
-    "url": "https://theacsi.com/news-and-resources/press-releases/"
-   },
-   "match": {
-    "series": [
-     "acsi_company_scores"
-    ]
-   },
-   "note": "Registered; awaiting written permission for archival and public research display. No forecasts are accepted or scored for this source. One industry release will form one joint question."
   },
   {
    "id": "seattle_calls_weekly",

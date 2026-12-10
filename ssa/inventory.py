@@ -803,10 +803,19 @@ INVENTORY = {
         "publisher": "University of Michigan Surveys of Consumers",
         "adapter": "ssa/adapters/consumer.py",
         "role": TARGET,
-        "state": PERMISSION_NEEDED,
+        "state": INTEGRATED,
         "rights": APPROVED_NO_REDISTRIBUTION,
-        "evidence": "Team review permits research use with attribution; public redistribution of original CSVs needs permission from umsurvey@umich.edu. The pipeline keeps originals and input snapshots private and separates preliminary/final targets and captured vintages. Permission email drafts also disclose the 67 previously public CSVs. Rights remain subject to maintainer sign-off; see docs/consumer-review/PIPELINE.md.",
-        "revisit": "Approve the named 1-year series after release-calendar and first-print checks.",
+        "conditions": (
+            "Academic research, free to viewers and without advertising. Credit "
+            "University of Michigan Surveys of Consumers and link to the source. "
+            "Only agreed headline figures and related forecasts and scores may "
+            "be displayed. Keep original CSVs and input snapshots private."),
+        "evidence": (
+            "University of Michigan Surveys of Consumers confirmed this use "
+            "by email on 2026-12-04. Approval covers the attributed headline "
+            "one-year inflation expectation and sentiment index as described "
+            "in SSA's request. Preliminary and final prints remain separate."),
+        "revisit": "Open a round after verifying the release calendar and first-print capture. Contact the publisher if the terms of use change.",
     },
     "consumer_sce_extensions": {
         "publisher": "Federal Reserve Bank of New York",
