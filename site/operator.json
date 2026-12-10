@@ -3,14 +3,14 @@
     {
       "id": "civiqs",
       "kind": "source",
-      "last_error": "economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+      "last_error": null,
+      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "state": "stale"
     },
     {
       "id": "sb_generic",
       "kind": "source",
-      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 37 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 37 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 38 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 38 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
       "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "state": "stale"
     }
@@ -33,7 +33,7 @@
     }
   },
   "entrant_round_states": [],
-  "generated_at": "2026-12-09T20:55:38Z",
+  "generated_at": "2026-12-10T14:29:44Z",
   "source_states": [
     {
       "alert": false,
@@ -41,7 +41,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-        "sources/aaii/2026-12-09.html sha256=c7902284afa422bfdffa76d44ee10577d8672b0949e85acf3bd79460a3b3ce9b"
+        "sources/aaii/2026-12-10.html sha256=0e8620bff8e5d067d0705cbfc4100a01012556258ba35e9de370c8e62332f5ed"
       ],
       "last_error": null,
       "next_deadline": null,
@@ -57,15 +57,14 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "civiqs/describe_feeling_us (91 snapshots; newest 2026-12-09); civiqs/economy_family_retro (90 snapshots; newest 2026-12-09); civiqs/economy_us_direction (91 snapshots; newest 2026-12-09); civiqs/economy_us_now (90 snapshots; newest 2026-12-09); civiqs/inflation_impact (90 snapshots; newest 2026-12-09)",
-        "fetched_days=0.9; changed_days=4.9; fetch_budget=2; change_budget=4; stale_keys=economy_us_direction",
-        "live attempt failed; same-source archive used"
+        "22 validated non-empty series",
+        "fetched_days=0.6; changed_days=5.6; fetch_budget=2; change_budget=4; stale_keys=economy_us_direction"
       ],
-      "last_error": "economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us",
+      "last_error": null,
       "next_deadline": null,
       "next_lock": null,
-      "next_retry": "2026-12-10T02:55:38Z",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+      "next_retry": null,
+      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
       "state": "stale"
@@ -108,7 +107,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-09.csv sha256=2160f2fea2553776db2d7a1369a9abdc16ed058b82ac0e038f45ab4d52f55ecd"
+        "sources/sb_approval/2026-12-10.csv sha256=166e33db2277d2fc82c9eae37b4cd488867f32428b751e678ded97d6d2a34721"
       ],
       "last_error": null,
       "next_deadline": null,
@@ -124,12 +123,12 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=15.9; changed_days=35.9; fetch_budget=2; change_budget=10"
+        "fetched_days=16.6; changed_days=36.6; fetch_budget=2; change_budget=10"
       ],
-      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 37 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 37 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 38 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 38 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
       "next_deadline": null,
       "next_lock": null,
-      "next_retry": "2026-12-10T02:55:38Z",
+      "next_retry": "2026-12-10T20:29:44Z",
       "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
       "source": "sb_generic",
@@ -188,8 +187,8 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=5.0; fetch_budget=3; change_budget=40",
-        "sources/umich/2026-12-09.json sha256=30da25f0e3e450468f34cff367e176af5e1e61a9bd89afe2c41f9c3d97309f76"
+        "fetched_days=-0.0; changed_days=5.7; fetch_budget=3; change_budget=40",
+        "sources/umich/2026-12-10.json sha256=30da25f0e3e450468f34cff367e176af5e1e61a9bd89afe2c41f9c3d97309f76"
       ],
       "last_error": null,
       "next_deadline": null,
