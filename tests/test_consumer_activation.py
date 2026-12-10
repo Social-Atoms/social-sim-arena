@@ -33,8 +33,8 @@ class ActivationTests(unittest.TestCase):
         self.assertEqual(len([key for key in tasks if key.startswith('consumer_')]), 7)
         self.assertEqual(tasks['consumer_netflix']['status'], 'permission-needed')
         self.assertEqual(tasks['consumer_acsi']['status'], 'permission-needed')
-        self.assertEqual(tasks['consumer_michigan']['status'], 'permission-needed')
-        # Only SCE may have live questions: Michigan waits for its permission reply.
+        self.assertEqual(tasks['consumer_michigan']['status'], 'preparing')
+        # Michigan has permission. A confirmed release and capture still gate its first round.
         self.assertTrue(all(consumer_round.source_for(r) == 'consumer_sce_extensions'
                             for r in definitions))
         examples = [r for r in season_with_examples()['rounds'] if 'consumer' in r]

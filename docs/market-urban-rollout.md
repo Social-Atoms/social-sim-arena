@@ -23,6 +23,7 @@ question page and under "Data sources & terms" in the docs.
 | Urban | NYC 311, New York subway, national TSA checkpoint throughput, Seattle community calls | 14 Dec, 04:59–07:59; corresponding locks 21 Dec |
 | Urban | Singapore taxi availability and HDB carpark occupancy | 16–17 Dec; corresponding locks 23–24 Dec |
 | Urban | Singapore LTA station and bus interchange volumes, BLS rent CPI | Later releases on each source’s calendar |
+| Urban | Austin mixed-beverage receipts and Chicago CTA rail ridership | February–April 2027 target months, integrated from #276 |
 
 The earliest round needs the production deployment by **14 December at 03:00 UTC
 (14:00 Sydney)** for its full listing week. The manifest drops the original
@@ -39,6 +40,15 @@ scoring. The Urban cards still set each target’s reference, observation window
 and missing-data rule. Profile and ranking questions use their registered
 contracts. Weighted multi-station profiles and special-event designs need
 their own reviewed rounds.
+
+The [Market source spec](https://docs.google.com/document/d/1bQ_t1HlgdA5PIfARGs2VU_u8ysVAaojSj92KeumiNDY/edit)
+and [Urban dataset spec](https://docs.google.com/document/d/1cColIJonaIfA4dlclnWUat2_zRz6nT5eF48QVSkuGp0/edit)
+describe the wider research program. The Urban opening uses the routine targets:
+systemwide subway and checkpoint counts, city service calls and the named
+Singapore locations. Geography profiles, congestion events, Zillow rankings,
+and proposals such as Bluebikes remain future question designs. The existing
+Market IMDb vote-count/ranking implementation still needs a reviewed future
+film slate and a capture rehearsal before publication.
 
 ## Waiting outside this release's active question set
 

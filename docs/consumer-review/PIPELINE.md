@@ -1,14 +1,14 @@
 # Consumer and Market Pipeline
 
-This implementation connects five sources to the arena's existing forecast
-types and scorers. Following the confirmed rollout, seven source tasks are
-registered on the website and four reviewed questions are added to the season:
-SCE's three October measures (release November 9, 2026, 11 a.m. Eastern), and
-Michigan's November final one-year inflation expectation (release November 20,
-2026, 10 a.m. Eastern). Dates are from the official New York Fed calendar.
+This implementation connects Market sources to the arena's forecast and scoring
+pipeline. The [rollout](../market-urban-rollout.md) lists the current opening
+rounds. The three SCE extensions use the next confirmed New York Fed release.
 
-SCE and Mint have attribution-based approval. Michigan, NYT and Steam are
-approved for the documented private-original-data route. Netflix and ACSI keep
+SCE and Mint have attribution-based approval. The University of Michigan gave
+written approval on 4 December 2026 for attributed headline values in academic
+research, with free access and no ads. SSA keeps the original CSVs private and
+requires a confirmed calendar and a verified first-print route before opening a
+question. NYT and Steam use the documented private-original-data route. Netflix and ACSI keep
 their permission blocks and have no live question, collector or scoring target.
 Their website task registration explicitly says that forecasts are not accepted.
 Mint awaits an eligible product and sufficient adjacent manual reports; NYT
@@ -152,8 +152,9 @@ definitions in its [official chart application module](https://cdn.akamai.steams
 authenticated retrieval needs an operator's key and is not claimed as verified
 by the synthetic integration tests.
 
-Permission drafts for Michigan, ACSI and Netflix are in
-[Permission Email Drafts](PERMISSION_EMAIL_DRAFTS.md). They have not been sent.
+The original permission drafts are in
+[Permission Email Drafts](PERMISSION_EMAIL_DRAFTS.md). The publisher's Michigan
+approval applies to the headline-only request described above.
 
 ## Verified Runner and Website
 

@@ -361,15 +361,24 @@ def main(argv=None):
     envfile.load()
     now = refresh.now_utc()
 
-    sources = {
-        "sb_approval": sb.fetch(sb.APPROVAL_URL),
-        "sb_generic": sb.fetch(sb.GENERIC_URL),
-        "umich": series_registry.michigan_history(),
-    }
-    series = refresh.build_series(
-        sb.approval_polls(rows=sources["sb_approval"]),
-        sb.generic_ballot_polls(rows=sources["sb_generic"]),
-        sources["umich"], sources)
+    sources, failed = {}, {}
+    for name, fetch in (
+        ("sb_approval", lambda: sb.fetch(sb.APPROVAL_URL)),
+        ("sb_generic", lambda: sb.fetch(sb.GENERIC_URL)),
+        ("umich", series_registry.michigan_history),
+    ):
+        try:
+            sources[name] = fetch()
+        except Exception as error:  # A separate tracker can still settle.
+            failed[name] = error
+    approval = sb.approval_polls(rows=sources["sb_approval"]) if "sb_approval" in sources else []
+    generic = sb.generic_ballot_polls(rows=sources["sb_generic"]) if "sb_generic" in sources else []
+    series, source_failures = refresh.build_series(
+        approval, generic, sources.get("umich", []), sources,
+        unavailable_sources=failed, isolate_failures=True)
+    failed.update(source_failures)
+    for name, error in sorted(failed.items()):
+        print(f"Settlement skipped source {name}: {type(error).__name__}: {error}")
 
     with open(QUESTIONS) as f:
         season = json.load(f)
