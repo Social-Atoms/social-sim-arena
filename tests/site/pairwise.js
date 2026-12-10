@@ -201,6 +201,8 @@ window.__data=published;window.__tab='agg';
     ...Array.from({length:6},(_,i)=>'anon-a'+(i+1))];
   fixture.entrants.push(...late.map(entrant_id=>({entrant_id,name:entrant_id,type:'participant'})),
     {entrant_id:'late-model',name:'Late model',type:'llm'},{entrant_id:'late-baseline',name:'Late baseline',type:'baseline'});
+  // The fixture models active newcomers, including IDs now retired in production.
+  for (const id of late) delete fixture.retired[id];
   const laterIds=[...late,'late-model-web','late-baseline','gemini-pro-web-late-arm'];
   // Perfect, fully covered newcomers still get no Season 0 eligibility.
   for(const r of fixture.rounds)if(r.status==='resolved'&&r.scores){

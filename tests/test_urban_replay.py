@@ -160,9 +160,8 @@ def run(r, source, *, lock_now, resolve_now, rights_pending=False,
         scored = dict(r, baselines=row["baselines"])
         board = refresh.build_leaderboard([scored], {r["round_id"]: res})
         got = scored["scores"]["stub"]
-        want = scoring.crps_normal(fc["topline"]["mean"], fc["topline"]["sd"],
-                                   res["value"])
-        ref_crps = scoring.crps_normal(ref["mean"], ref["sd"], res["value"])
+        want = scoring.crps_for_round(fc["topline"], res["value"], r)
+        ref_crps = scoring.crps_for_round(ref, res["value"], r)
         assert got["crps"] == round(want, 4)
         assert got["skill"] == round(scoring.skill(want, ref_crps), 4)
         assert board[0]["entrant"] == "stub"

@@ -246,7 +246,8 @@ def test_no_round_asks_for_a_base_its_publisher_stopped_reporting():
     was public eleven days before that lock. So the new base is a new id.
     """
     import datetime as dt
-    now = dt.datetime.now(dt.timezone.utc)
+    # W40 was the first reviewed round on the corrected registered-voter base.
+    migration = dt.datetime(2026, 9, 27, 14, tzinfo=dt.timezone.utc)
 
     def at(value):
         return dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
@@ -255,7 +256,7 @@ def test_no_round_asks_for_a_base_its_publisher_stopped_reporting():
     stalled = {"yougov_approval", "yougov_strong_approval",
                "yougov_weak_approval", "yougov_cost_approval",
                "yougov_trade_approval"}
-    future = [r for r in rounds if at(r["lock_at"]) > now]
+    future = [r for r in rounds if at(r["lock_at"]) >= migration]
     on_stalled = [r["round_id"] for r in future if r.get("series") in stalled]
     assert not on_stalled, \
         f"these lock against a base the publisher no longer reports: {on_stalled}"
