@@ -15,7 +15,7 @@ sys.path.insert(0, ROOT)
 
 import jsonschema                                                  # noqa: E402
 
-from ssa import agent_api, harness, refresh, scoring              # noqa: E402
+from ssa import agent_api, batches, harness, refresh, scoring              # noqa: E402
 from tools import generate_rounds                                  # noqa: E402
 from tools import validate_submission as v                         # noqa: E402
 
@@ -196,8 +196,12 @@ def test_generated_rounds_carry_the_rule_from_the_first_grid_batch():
 def test_no_published_round_changed_rule():
     with open(os.path.join(ROOT, "questions", "season0.json")) as f:
         rounds = json.load(f)["rounds"]
-    assert not [r["round_id"] for r in rounds if r.get("scoring")], \
-        "the grid applies from GRID21_FIRST_BATCH on; published rounds keep their rule"
+    for r in rounds:
+        legacy = batches.batch_of(r["lock_at"]) < generate_rounds.GRID21_FIRST_BATCH
+        if legacy or r.get("target_type") == "ranking_list":
+            assert "scoring" not in r, r["round_id"]
+        elif r.get("scoring") is not None:
+            assert r["scoring"] == scoring.GRID21, r["round_id"]
 
 
 if __name__ == "__main__":
