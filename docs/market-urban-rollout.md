@@ -41,10 +41,8 @@ and missing-data rule. Profile and ranking questions use their registered
 contracts. Weighted multi-station profiles and special-event designs need
 their own reviewed rounds.
 
-The [Market source spec](https://docs.google.com/document/d/1bQ_t1HlgdA5PIfARGs2VU_u8ysVAaojSj92KeumiNDY/edit)
-and [Urban dataset spec](https://docs.google.com/document/d/1cColIJonaIfA4dlclnWUat2_zRz6nT5eF48QVSkuGp0/edit)
-describe the wider research program. The Urban opening uses the routine targets:
-systemwide subway and checkpoint counts, city service calls and the named
+The Urban opening uses the routine targets: systemwide subway and checkpoint
+counts, city service calls and the named
 Singapore locations. Geography profiles, congestion events, Zillow rankings,
 and proposals such as Bluebikes remain future question designs. The existing
 Market IMDb vote-count/ranking implementation still needs a reviewed future

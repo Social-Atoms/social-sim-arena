@@ -24,6 +24,14 @@
     "sha256": "5d5378f788a49ddee7412b8306b4b8376a7f734d26c54d0aa47ddc47f4f76e3b",
     "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&limit=1000&offset=2000"
   },
+  "cta_daily": {
+    "bytes": 127112,
+    "changed_at": "2026-12-10T14:42:31Z",
+    "fetched_at": "2026-12-10T14:42:31Z",
+    "file": "sources/cta_daily/2026-12-10.json",
+    "sha256": "bda5defe7f390edc567189629354455c554d99ab6648e6bcafc3b2a111656147",
+    "url": "https://data.cityofchicago.org/resource/6iiy-9s97.json?%24where=service_date+%3E%3D+%272023-12-06T00%3A00%3A00%27&%24order=service_date&%24limit=5000"
+  },
   "lta-pv/bus": {
     "bytes": 1800049,
     "changed_at": "2026-11-10T03:54:35Z",
@@ -107,6 +115,14 @@
     "file": "sources/tsa_volumes/2026-11-09/current.html",
     "sha256": "f16cf7796091b48e9d9cc2e313acab251bd099b3af71a7675698e9ac619ffba2",
     "url": "https://www.tsa.gov/travel/passenger-volumes"
+  },
+  "tx_mixbev": {
+    "bytes": 3408,
+    "changed_at": "2026-12-10T14:42:31Z",
+    "fetched_at": "2026-12-10T14:42:31Z",
+    "file": "sources/tx_mixbev/2026-12-10.json",
+    "sha256": "0c609d011900dc8937c11c7d50d436fd3cd1c1ec20ef690c2d83b8d63463dd9f",
+    "url": "https://data.texas.gov/resource/naix-2893.json?%24select=obligation_end_date_yyyymmdd+as+d%2C+sum%28total_receipts%29+as+tot%2C+sum%28liquor_receipts%29+as+liq%2C+sum%28wine_receipts%29+as+wine%2C+sum%28beer_receipts%29+as+beer%2C+sum%28cover_charge_receipts%29+as+cover%2C+count%28%2A%29+as+n&%24where=upper%28location_city%29%3D%27AUSTIN%27+AND+obligation_end_date_yyyymmdd+%3E%3D+%272024-10-01T00%3A00%3A00%27&%24group=d&%24order=d&%24limit=5000"
   },
   "umich": {
     "bytes": 14442,
