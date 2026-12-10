@@ -109,7 +109,7 @@ MAX_WEEKS_AHEAD = 8
 # batches keep the rules they were published under. A ranking round has no
 # distribution to grid and is never marked. Announce at least a week before
 # the batch is published (ssa/batches.published_at).
-GRID21_FIRST_BATCH = "batch-2026-12-07"
+GRID21_FIRST_BATCH = "batch-2026-12-14"
 
 
 def mark_scoring(r):

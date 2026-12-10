@@ -101401,9 +101401,59 @@
    "batch_id": "batch-2027-01-11",
    "domain": "urban",
    "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "zero point mean6 cannot be computed from the history frozen at lock: only 10 of 12 past targets qualify for the spread; the round is not posted"
+   "baselines": {
+    "persistence": {
+     "mean": 0.22,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 0.12,
+     "sd": 1.85,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 0.22,
+     "sd": 1.0,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 0.26,
+     "sd": 1.0,
+     "method": "climatology"
+    },
+    "mean6": {
+     "method": "mean6",
+     "family": "mean_k",
+     "mean": 0.207,
+     "window": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "step_back": 0,
+     "sd": 0.118,
+     "spread": "rms_12",
+     "spread_targets": [
+      "2026-11",
+      "2026-10",
+      "2026-09",
+      "2026-08",
+      "2026-07",
+      "2026-06",
+      "2026-05",
+      "2026-04",
+      "2026-03",
+      "2026-02",
+      "2026-01",
+      "2025-12"
+     ]
+    }
+   },
+   "scoreable": true
   },
   {
    "round_id": "cpi-rent-2027-01",
@@ -101440,9 +101490,59 @@
    "batch_id": "batch-2027-02-08",
    "domain": "urban",
    "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "zero point mean6 cannot be computed from the history frozen at lock: only 5 of 6 eligible values within 8 periods before 2027-01"
+   "baselines": {
+    "persistence": {
+     "mean": 0.22,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 0.12,
+     "sd": 2.1,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 0.22,
+     "sd": 1.0,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 0.26,
+     "sd": 1.0,
+     "method": "climatology"
+    },
+    "mean6": {
+     "method": "mean6",
+     "family": "mean_k",
+     "mean": 0.207,
+     "window": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10",
+      "2026-11"
+     ],
+     "step_back": 1,
+     "sd": 0.118,
+     "spread": "rms_12",
+     "spread_targets": [
+      "2026-11",
+      "2026-10",
+      "2026-09",
+      "2026-08",
+      "2026-07",
+      "2026-06",
+      "2026-05",
+      "2026-04",
+      "2026-03",
+      "2026-02",
+      "2026-01",
+      "2025-12"
+     ]
+    }
+   },
+   "scoreable": true
   },
   {
    "round_id": "nyc311-2026-12-27",
@@ -101542,9 +101642,29 @@
    "batch_id": "batch-2026-12-14",
    "domain": "urban",
    "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "baselines": {
+    "persistence": {
+     "mean": 128790.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 132222.76,
+     "sd": 6577.49,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 131024.67,
+     "sd": 3646.92,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 121917.21,
+     "sd": 10287.29,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
    "zero_point_reference": {
     "status": "pending",
     "card": "sg-coe-cat-a-premium@v3",
@@ -102434,9 +102554,29 @@
    "batch_id": "batch-2026-12-14",
    "domain": "urban",
    "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "baselines": {
+    "persistence": {
+     "mean": 27674343.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 24082100.82,
+     "sd": 4787394.68,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 25947227.94,
+     "sd": 2041316.08,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 25425338.25,
+     "sd": 2005381.82,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
    "zero_point_reference": {
     "status": "pending",
     "card": "mta-subway-weekly@v3",
@@ -102462,9 +102602,29 @@
    "batch_id": "batch-2026-12-21",
    "domain": "urban",
    "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "baselines": {
+    "persistence": {
+     "mean": 27674343.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 24082100.82,
+     "sd": 5072847.33,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 25947227.94,
+     "sd": 2041316.08,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 25425338.25,
+     "sd": 2005381.82,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
    "zero_point_reference": {
     "status": "pending",
     "card": "mta-subway-weekly@v3",
@@ -102490,9 +102650,29 @@
    "batch_id": "batch-2026-12-28",
    "domain": "urban",
    "status": "open",
-   "baselines": null,
-   "scoreable": false,
-   "baseline_note": "no machine-readable series for this tracker: forecasts are collected and hashed, but cannot be scored, because skill is measured against a persistence baseline this round has none of",
+   "baselines": {
+    "persistence": {
+     "mean": 27674343.0,
+     "sd": 1.5,
+     "method": "persistence"
+    },
+    "trend": {
+     "mean": 24082100.82,
+     "sd": 5343071.42,
+     "method": "trend_ols"
+    },
+    "ewma": {
+     "mean": 25947227.94,
+     "sd": 2041316.08,
+     "method": "ewma"
+    },
+    "climatology": {
+     "mean": 25425338.25,
+     "sd": 2005381.82,
+     "method": "climatology"
+    }
+   },
+   "scoreable": true,
    "zero_point_reference": {
     "status": "pending",
     "card": "mta-subway-weekly@v3",
@@ -143792,7 +143972,424 @@
     "value": 80677.0
    }
   ],
-  "mta_subway_weekly": [],
+  "mta_subway_weekly": [
+   {
+    "date": "2024-12-15",
+    "value": 26738346.0
+   },
+   {
+    "date": "2024-12-22",
+    "value": 25305033.0
+   },
+   {
+    "date": "2024-12-29",
+    "value": 17546439.0
+   },
+   {
+    "date": "2025-01-05",
+    "value": 18867861.0
+   },
+   {
+    "date": "2025-01-12",
+    "value": 22540341.0
+   },
+   {
+    "date": "2025-01-19",
+    "value": 23083538.0
+   },
+   {
+    "date": "2025-01-26",
+    "value": 21410196.0
+   },
+   {
+    "date": "2025-02-02",
+    "value": 23449445.0
+   },
+   {
+    "date": "2025-02-09",
+    "value": 24163931.0
+   },
+   {
+    "date": "2025-02-16",
+    "value": 23917510.0
+   },
+   {
+    "date": "2025-02-23",
+    "value": 21687593.0
+   },
+   {
+    "date": "2025-03-02",
+    "value": 24609928.0
+   },
+   {
+    "date": "2025-03-09",
+    "value": 24810932.0
+   },
+   {
+    "date": "2025-03-16",
+    "value": 25333752.0
+   },
+   {
+    "date": "2025-03-23",
+    "value": 24984844.0
+   },
+   {
+    "date": "2025-03-30",
+    "value": 25187075.0
+   },
+   {
+    "date": "2025-04-06",
+    "value": 24978178.0
+   },
+   {
+    "date": "2025-04-13",
+    "value": 25389165.0
+   },
+   {
+    "date": "2025-04-20",
+    "value": 24265060.0
+   },
+   {
+    "date": "2025-04-27",
+    "value": 26086684.0
+   },
+   {
+    "date": "2025-05-04",
+    "value": 26336075.0
+   },
+   {
+    "date": "2025-05-11",
+    "value": 25999124.0
+   },
+   {
+    "date": "2025-05-18",
+    "value": 25678098.0
+   },
+   {
+    "date": "2025-05-25",
+    "value": 25431290.0
+   },
+   {
+    "date": "2025-06-01",
+    "value": 23941450.0
+   },
+   {
+    "date": "2025-06-08",
+    "value": 25902008.0
+   },
+   {
+    "date": "2025-06-15",
+    "value": 25641377.0
+   },
+   {
+    "date": "2025-06-22",
+    "value": 24495504.0
+   },
+   {
+    "date": "2025-06-29",
+    "value": 24721174.0
+   },
+   {
+    "date": "2025-07-06",
+    "value": 21444194.0
+   },
+   {
+    "date": "2025-07-13",
+    "value": 24100620.0
+   },
+   {
+    "date": "2025-07-20",
+    "value": 24298204.0
+   },
+   {
+    "date": "2025-07-27",
+    "value": 24557506.0
+   },
+   {
+    "date": "2025-08-03",
+    "value": 23690179.0
+   },
+   {
+    "date": "2025-08-10",
+    "value": 24059735.0
+   },
+   {
+    "date": "2025-08-17",
+    "value": 23271784.0
+   },
+   {
+    "date": "2025-08-24",
+    "value": 23134213.0
+   },
+   {
+    "date": "2025-08-31",
+    "value": 23572411.0
+   },
+   {
+    "date": "2025-09-07",
+    "value": 22963021.0
+   },
+   {
+    "date": "2025-09-14",
+    "value": 26829876.0
+   },
+   {
+    "date": "2025-09-21",
+    "value": 26797621.0
+   },
+   {
+    "date": "2025-09-28",
+    "value": 25624346.0
+   },
+   {
+    "date": "2025-10-05",
+    "value": 25022041.0
+   },
+   {
+    "date": "2025-10-12",
+    "value": 25574853.0
+   },
+   {
+    "date": "2025-10-19",
+    "value": 25079578.0
+   },
+   {
+    "date": "2025-10-26",
+    "value": 26658329.0
+   },
+   {
+    "date": "2025-11-02",
+    "value": 27949457.0
+   },
+   {
+    "date": "2025-11-09",
+    "value": 26548082.0
+   },
+   {
+    "date": "2025-11-16",
+    "value": 26216643.0
+   },
+   {
+    "date": "2025-11-23",
+    "value": 26684598.0
+   },
+   {
+    "date": "2025-11-30",
+    "value": 21085403.0
+   },
+   {
+    "date": "2025-12-07",
+    "value": 27196871.0
+   },
+   {
+    "date": "2025-12-14",
+    "value": 27712124.0
+   },
+   {
+    "date": "2025-12-21",
+    "value": 26804279.0
+   },
+   {
+    "date": "2025-12-28",
+    "value": 18932481.0
+   },
+   {
+    "date": "2026-01-04",
+    "value": 19486581.0
+   },
+   {
+    "date": "2026-01-11",
+    "value": 23932459.0
+   },
+   {
+    "date": "2026-01-18",
+    "value": 24161390.0
+   },
+   {
+    "date": "2026-01-25",
+    "value": 21295550.0
+   },
+   {
+    "date": "2026-02-01",
+    "value": 23064622.0
+   },
+   {
+    "date": "2026-02-08",
+    "value": 25405022.0
+   },
+   {
+    "date": "2026-02-15",
+    "value": 25856517.0
+   },
+   {
+    "date": "2026-02-22",
+    "value": 22085854.0
+   },
+   {
+    "date": "2026-03-01",
+    "value": 21832965.0
+   },
+   {
+    "date": "2026-03-08",
+    "value": 25714804.0
+   },
+   {
+    "date": "2026-03-15",
+    "value": 26497805.0
+   },
+   {
+    "date": "2026-03-22",
+    "value": 26037532.0
+   },
+   {
+    "date": "2026-03-29",
+    "value": 26259977.0
+   },
+   {
+    "date": "2026-04-05",
+    "value": 25041344.0
+   },
+   {
+    "date": "2026-04-12",
+    "value": 24992042.0
+   },
+   {
+    "date": "2026-04-19",
+    "value": 26771331.0
+   },
+   {
+    "date": "2026-04-26",
+    "value": 26903226.0
+   },
+   {
+    "date": "2026-05-03",
+    "value": 27047300.0
+   },
+   {
+    "date": "2026-05-10",
+    "value": 26623822.0
+   },
+   {
+    "date": "2026-05-17",
+    "value": 27802966.0
+   },
+   {
+    "date": "2026-05-24",
+    "value": 25846643.0
+   },
+   {
+    "date": "2026-05-31",
+    "value": 24350520.0
+   },
+   {
+    "date": "2026-06-07",
+    "value": 26931732.0
+   },
+   {
+    "date": "2026-06-14",
+    "value": 27237510.0
+   },
+   {
+    "date": "2026-06-21",
+    "value": 25714427.0
+   },
+   {
+    "date": "2026-06-28",
+    "value": 25704489.0
+   },
+   {
+    "date": "2026-07-05",
+    "value": 21717246.0
+   },
+   {
+    "date": "2026-07-12",
+    "value": 24323747.0
+   },
+   {
+    "date": "2026-07-19",
+    "value": 24528417.0
+   },
+   {
+    "date": "2026-07-26",
+    "value": 25311469.0
+   },
+   {
+    "date": "2026-08-02",
+    "value": 24999328.0
+   },
+   {
+    "date": "2026-08-09",
+    "value": 24366786.0
+   },
+   {
+    "date": "2026-08-16",
+    "value": 23916896.0
+   },
+   {
+    "date": "2026-08-23",
+    "value": 23289865.0
+   },
+   {
+    "date": "2026-08-30",
+    "value": 23418147.0
+   },
+   {
+    "date": "2026-09-06",
+    "value": 23798015.0
+   },
+   {
+    "date": "2026-09-13",
+    "value": 24209498.0
+   },
+   {
+    "date": "2026-09-20",
+    "value": 27102377.0
+   },
+   {
+    "date": "2026-09-27",
+    "value": 25809198.0
+   },
+   {
+    "date": "2026-10-04",
+    "value": 27021609.0
+   },
+   {
+    "date": "2026-10-11",
+    "value": 27309994.0
+   },
+   {
+    "date": "2026-10-18",
+    "value": 26802823.0
+   },
+   {
+    "date": "2026-10-25",
+    "value": 27871107.0
+   },
+   {
+    "date": "2026-11-01",
+    "value": 29328497.0
+   },
+   {
+    "date": "2026-11-08",
+    "value": 26722638.0
+   },
+   {
+    "date": "2026-11-15",
+    "value": 26513617.0
+   },
+   {
+    "date": "2026-11-22",
+    "value": 27184128.0
+   },
+   {
+    "date": "2026-11-29",
+    "value": 21283884.0
+   },
+   {
+    "date": "2026-12-06",
+    "value": 27674343.0
+   }
+  ],
   "tsa_checkpoint_weekly": [
    {
     "date": "2024-11-10",
@@ -144211,7 +144808,424 @@
     "value": 15786723.0
    }
   ],
-  "sg_coe_premium_cat_a": [],
+  "sg_coe_premium_cat_a": [
+   {
+    "date": "2022-08-15",
+    "value": 87889.0
+   },
+   {
+    "date": "2022-09-01",
+    "value": 86000.0
+   },
+   {
+    "date": "2022-09-15",
+    "value": 84000.0
+   },
+   {
+    "date": "2022-10-01",
+    "value": 80501.0
+   },
+   {
+    "date": "2022-10-15",
+    "value": 81089.0
+   },
+   {
+    "date": "2022-11-01",
+    "value": 87235.0
+   },
+   {
+    "date": "2022-11-15",
+    "value": 90589.0
+   },
+   {
+    "date": "2022-12-01",
+    "value": 88503.0
+   },
+   {
+    "date": "2022-12-15",
+    "value": 88007.0
+   },
+   {
+    "date": "2023-01-01",
+    "value": 80000.0
+   },
+   {
+    "date": "2023-01-15",
+    "value": 86000.0
+   },
+   {
+    "date": "2023-02-01",
+    "value": 86000.0
+   },
+   {
+    "date": "2023-02-15",
+    "value": 86556.0
+   },
+   {
+    "date": "2023-03-01",
+    "value": 88000.0
+   },
+   {
+    "date": "2023-03-15",
+    "value": 93503.0
+   },
+   {
+    "date": "2023-04-01",
+    "value": 96501.0
+   },
+   {
+    "date": "2023-04-15",
+    "value": 103721.0
+   },
+   {
+    "date": "2023-05-01",
+    "value": 101001.0
+   },
+   {
+    "date": "2023-05-15",
+    "value": 92000.0
+   },
+   {
+    "date": "2023-06-01",
+    "value": 98001.0
+   },
+   {
+    "date": "2023-06-15",
+    "value": 96206.0
+   },
+   {
+    "date": "2023-07-01",
+    "value": 97000.0
+   },
+   {
+    "date": "2023-07-15",
+    "value": 95202.0
+   },
+   {
+    "date": "2023-08-01",
+    "value": 99499.0
+   },
+   {
+    "date": "2023-08-15",
+    "value": 100000.0
+   },
+   {
+    "date": "2023-09-01",
+    "value": 101000.0
+   },
+   {
+    "date": "2023-09-15",
+    "value": 105000.0
+   },
+   {
+    "date": "2023-10-01",
+    "value": 104000.0
+   },
+   {
+    "date": "2023-10-15",
+    "value": 106000.0
+   },
+   {
+    "date": "2023-11-01",
+    "value": 95689.0
+   },
+   {
+    "date": "2023-11-15",
+    "value": 85001.0
+   },
+   {
+    "date": "2023-12-01",
+    "value": 88020.0
+   },
+   {
+    "date": "2023-12-15",
+    "value": 85000.0
+   },
+   {
+    "date": "2024-01-01",
+    "value": 65010.0
+   },
+   {
+    "date": "2024-01-15",
+    "value": 81589.0
+   },
+   {
+    "date": "2024-02-01",
+    "value": 79000.0
+   },
+   {
+    "date": "2024-02-15",
+    "value": 76801.0
+   },
+   {
+    "date": "2024-03-01",
+    "value": 83000.0
+   },
+   {
+    "date": "2024-03-15",
+    "value": 85489.0
+   },
+   {
+    "date": "2024-04-01",
+    "value": 89000.0
+   },
+   {
+    "date": "2024-04-15",
+    "value": 94010.0
+   },
+   {
+    "date": "2024-05-01",
+    "value": 93604.0
+   },
+   {
+    "date": "2024-05-15",
+    "value": 92700.0
+   },
+   {
+    "date": "2024-06-01",
+    "value": 88200.0
+   },
+   {
+    "date": "2024-06-15",
+    "value": 90889.0
+   },
+   {
+    "date": "2024-07-01",
+    "value": 91001.0
+   },
+   {
+    "date": "2024-07-15",
+    "value": 91899.0
+   },
+   {
+    "date": "2024-08-01",
+    "value": 94289.0
+   },
+   {
+    "date": "2024-08-15",
+    "value": 93900.0
+   },
+   {
+    "date": "2024-09-01",
+    "value": 96490.0
+   },
+   {
+    "date": "2024-09-15",
+    "value": 98524.0
+   },
+   {
+    "date": "2024-10-01",
+    "value": 103799.0
+   },
+   {
+    "date": "2024-10-15",
+    "value": 102900.0
+   },
+   {
+    "date": "2024-11-01",
+    "value": 99889.0
+   },
+   {
+    "date": "2024-11-15",
+    "value": 89889.0
+   },
+   {
+    "date": "2024-12-01",
+    "value": 94000.0
+   },
+   {
+    "date": "2024-12-15",
+    "value": 96000.0
+   },
+   {
+    "date": "2025-01-01",
+    "value": 93699.0
+   },
+   {
+    "date": "2025-01-15",
+    "value": 93601.0
+   },
+   {
+    "date": "2025-02-01",
+    "value": 85000.0
+   },
+   {
+    "date": "2025-02-15",
+    "value": 92850.0
+   },
+   {
+    "date": "2025-03-01",
+    "value": 92730.0
+   },
+   {
+    "date": "2025-03-15",
+    "value": 94502.0
+   },
+   {
+    "date": "2025-04-01",
+    "value": 97724.0
+   },
+   {
+    "date": "2025-04-15",
+    "value": 99500.0
+   },
+   {
+    "date": "2025-05-01",
+    "value": 103009.0
+   },
+   {
+    "date": "2025-05-15",
+    "value": 102501.0
+   },
+   {
+    "date": "2025-06-01",
+    "value": 96999.0
+   },
+   {
+    "date": "2025-06-15",
+    "value": 98124.0
+   },
+   {
+    "date": "2025-07-01",
+    "value": 101102.0
+   },
+   {
+    "date": "2025-07-15",
+    "value": 101102.0
+   },
+   {
+    "date": "2025-08-01",
+    "value": 102009.0
+   },
+   {
+    "date": "2025-08-15",
+    "value": 104524.0
+   },
+   {
+    "date": "2025-09-01",
+    "value": 107889.0
+   },
+   {
+    "date": "2025-09-15",
+    "value": 119003.0
+   },
+   {
+    "date": "2025-10-01",
+    "value": 128105.0
+   },
+   {
+    "date": "2025-10-15",
+    "value": 122000.0
+   },
+   {
+    "date": "2025-11-01",
+    "value": 110002.0
+   },
+   {
+    "date": "2025-11-15",
+    "value": 109000.0
+   },
+   {
+    "date": "2025-12-01",
+    "value": 105413.0
+   },
+   {
+    "date": "2025-12-15",
+    "value": 109501.0
+   },
+   {
+    "date": "2026-01-07",
+    "value": 102009.0
+   },
+   {
+    "date": "2026-01-21",
+    "value": 109501.0
+   },
+   {
+    "date": "2026-02-04",
+    "value": 106320.0
+   },
+   {
+    "date": "2026-02-20",
+    "value": 106501.0
+   },
+   {
+    "date": "2026-03-04",
+    "value": 108220.0
+   },
+   {
+    "date": "2026-03-18",
+    "value": 111890.0
+   },
+   {
+    "date": "2026-04-08",
+    "value": 118000.0
+   },
+   {
+    "date": "2026-04-22",
+    "value": 123010.0
+   },
+   {
+    "date": "2026-05-06",
+    "value": 124790.0
+   },
+   {
+    "date": "2026-05-20",
+    "value": 124229.0
+   },
+   {
+    "date": "2026-06-04",
+    "value": 126009.0
+   },
+   {
+    "date": "2026-06-17",
+    "value": 123847.0
+   },
+   {
+    "date": "2026-07-08",
+    "value": 129000.0
+   },
+   {
+    "date": "2026-07-22",
+    "value": 126000.0
+   },
+   {
+    "date": "2026-08-05",
+    "value": 123890.0
+   },
+   {
+    "date": "2026-08-19",
+    "value": 128501.0
+   },
+   {
+    "date": "2026-09-09",
+    "value": 133009.0
+   },
+   {
+    "date": "2026-09-23",
+    "value": 131890.0
+   },
+   {
+    "date": "2026-10-07",
+    "value": 130001.0
+   },
+   {
+    "date": "2026-10-21",
+    "value": 132004.0
+   },
+   {
+    "date": "2026-11-04",
+    "value": 139001.0
+   },
+   {
+    "date": "2026-11-18",
+    "value": 130100.0
+   },
+   {
+    "date": "2026-12-09",
+    "value": 128790.0
+   }
+  ],
   "sg_taxi_free_downtown_fri2300": [],
   "sg_hdb_occ_clementi_sat2000": [],
   "sg_pv_train_ew24ns1_weekday_tapin": [
@@ -144410,6 +145424,14 @@
    {
     "date": "2026-09-01",
     "value": 0.24659430563003237
+   },
+   {
+    "date": "2026-10-01",
+    "value": 0.20158559950624877
+   },
+   {
+    "date": "2026-11-01",
+    "value": 0.21668952467890357
    }
   ],
   "sce_moving_age_under_40": [

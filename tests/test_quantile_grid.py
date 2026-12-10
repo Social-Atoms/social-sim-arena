@@ -185,9 +185,9 @@ def test_the_crowd_pools_a_grid_member_like_any_other():
 
 
 def test_generated_rounds_carry_the_rule_from_the_first_grid_batch():
-    before = {"lock_at": "2026-12-05T14:00:00Z", "target_type": "continuous_normal"}
-    first = {"lock_at": "2026-12-08T14:00:00Z", "target_type": "continuous_normal"}
-    rank = {"lock_at": "2026-12-08T14:00:00Z", "target_type": "ranking_list"}
+    before = {"lock_at": "2026-12-08T14:00:00Z", "target_type": "continuous_normal"}
+    first = {"lock_at": "2026-12-15T14:00:00Z", "target_type": "continuous_normal"}
+    rank = {"lock_at": "2026-12-15T14:00:00Z", "target_type": "ranking_list"}
     assert "scoring" not in generate_rounds.mark_scoring(before)
     assert generate_rounds.mark_scoring(first)["scoring"] == "grid21"
     assert "scoring" not in generate_rounds.mark_scoring(rank)
