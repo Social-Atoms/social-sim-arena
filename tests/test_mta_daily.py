@@ -397,7 +397,7 @@ def test_the_proposed_rounds_follow_the_card():
     doc = json.load(open(os.path.join(ROOT, "docs", "data-cards",
                                       "mta-subway-weekly.rounds.json")))
     rounds = doc["rounds"]
-    weeks = [date(2026, 11, 30) + timedelta(days=7 * i) for i in range(6)]
+    weeks = [date(2026, 12, 21) + timedelta(days=7 * i) for i in range(3)]
     assert [r["round_id"] for r in rounds] == \
         [f"mta-subway-{(w + timedelta(days=6)).isoformat()}" for w in weeks]
     # Owner decision 2026-11-10: no unscored trials, every round is scored.
@@ -414,9 +414,10 @@ def test_the_proposed_rounds_follow_the_card():
         flagged = m.holiday_flags(w)
         assert ("Holiday flag" in r["question"]) == any(flagged.values())
         # Admitted verbatim: the season carries exactly the card's round.
+        assert r["scoring"] == "grid21"
         assert published[r["round_id"]] == r
-    assert rounds[0]["lock_at"] == "2026-11-30T04:59:00Z"      # Sun 11-29 23:59 ET
-    assert rounds[5]["lock_at"] == "2027-01-04T04:59:00Z"      # Sun 01-03 23:59 ET
+    assert rounds[0]["lock_at"] == "2026-12-21T04:59:00Z"      # Sun 12-20 23:59 ET
+    assert rounds[-1]["lock_at"] == "2027-01-04T04:59:00Z"      # Sun 01-03 23:59 ET
     # Rights granted 2026-11-15: the rounds now pass the season validator.
     assert season.validate_document(doc) == []
     ok(test_the_proposed_rounds_follow_the_card)

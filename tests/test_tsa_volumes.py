@@ -327,7 +327,7 @@ def test_the_proposed_rounds_follow_the_card():
     doc = json.load(open(os.path.join(ROOT, "docs", "data-cards",
                                       "tsa-checkpoint-weekly.rounds.json")))
     rounds = doc["rounds"]
-    weeks = [date(2026, 11, 30) + timedelta(days=7 * i) for i in range(6)]
+    weeks = [date(2026, 12, 21) + timedelta(days=7 * i) for i in range(3)]
     assert [r["round_id"] for r in rounds] == \
         [f"tsa-weekly-{(w + timedelta(days=6)).isoformat()}" for w in weeks]
     # Owner decision 2026-11-10: no unscored trials, every round is scored.
@@ -340,9 +340,10 @@ def test_the_proposed_rounds_follow_the_card():
         assert r["release_at"] == t.resolution_instant(w).strftime("%Y-%m-%dT%H:%M:%SZ")
         assert baselines.normalize_spec(r["zero_point"]) == baselines.normalize_spec(t.YOY)
         assert season._shape_problems(r) == [] and t.CARD in r["resolve"]
+        assert r["scoring"] == "grid21"
         assert published[r["round_id"]] == r
-    assert rounds[0]["lock_at"] == "2026-11-30T04:59:00Z"      # Sun 11-29 23:59 ET
-    assert rounds[1]["release_at"] == "2026-12-15T17:00:00Z"   # Tue 12-15 12:00 ET
+    assert rounds[0]["lock_at"] == "2026-12-21T04:59:00Z"      # Sun 12-20 23:59 ET
+    assert rounds[1]["release_at"] == "2027-01-05T17:00:00Z"   # Tue 01-05 12:00 ET
     # Rights granted 2026-11-15: the rounds now pass the season validator.
     assert season.validate_document(doc) == []
     ok(test_the_proposed_rounds_follow_the_card)
