@@ -1,4 +1,4 @@
-# Market and Urban rollout — 10 November 2026
+# Market and Urban rollout — December 2026
 
 This release adds a future question batch to the current arena. It preserves
 published questions, results, scoring and the frozen S0/Common cohort. It does
@@ -13,36 +13,43 @@ confirm each verdict in `ssa/inventory.py`. Every credit line and required
 disclaimer is written once in `ssa/source_notices.py` and printed on each
 question page and under "Data sources & terms" in the docs.
 
-## Admitted launch
+## Launch schedule
 
-| Track | Sources | Question status |
+| Track | Target | First listing (UTC) |
 | --- | --- | --- |
-| Market | New York Fed household spending, stock-price expectations and unemployment expectations | November survey, released 7 December; lock 5 December 16:00 UTC |
-| Market | European Commission consumer confidence, EU and euro area | Existing dev definitions, lock 18 November; no country profile |
-| Urban | Seattle community calls, NYC 311, NY Fed moving profile, BLS CPI rent, Singapore COE, taxis, HDB carparks, LTA train and bus | 32 new future rounds, plus the three market SCE rounds above |
-| Urban | MTA subway ridership and TSA checkpoint numbers (rights granted 15 November) | 12 new future rounds, six each, weekly locks Sunday 29 November to Sunday 3 January 23:59 ET; all scored |
+| Market | AAII bull–bear spread for the weekly survey ending 23 December | 15 Dec, 15:00; locks 22 Dec, 15:00; the following release is estimated |
+| Market | EU and euro-area January consumer confidence | 12 Jan, 15:00; locks 19 Jan, 15:00; flash 21 Jan; settles on the 28 Jan full release |
+| Urban | Singapore Category A COE | 14 Dec, 03:00; locks 21 Dec, 03:00 |
+| Urban | NYC 311, New York subway, national TSA checkpoint throughput, Seattle community calls | 14 Dec, 04:59–07:59; corresponding locks 21 Dec |
+| Urban | Singapore taxi availability and HDB carpark occupancy | 16–17 Dec; corresponding locks 23–24 Dec |
+| Urban | Singapore LTA station and bus interchange volumes, BLS rent CPI | Later releases on each source’s calendar |
 
-All 47 newly added rounds count toward scoring. The owner's 10 November decision
-removes unscored trial requirements. Capture completeness, a valid reference,
-pre-behavior locks, missing-data rules and cancellation checks still apply.
-The first new Urban locks are 30 November 04:59 UTC (MTA and TSA, Sunday
-29 November 23:59 ET) and 15:59 UTC (LTA December targets). Questions are
-listed a week before they lock, so main needs this release by about 22
-November; if it slips, move the 29 November MTA/TSA rounds forward or drop
-them before they are published.
-The three October SCE definitions that never reached main before their locks
-are withdrawn from the dev manifest and replaced by future November targets.
-Every question already on main remains unchanged.
+The earliest round needs the production deployment by **14 December at 03:00 UTC
+(14:00 Sydney)** for its full listing week. The manifest drops the original
+November survey rounds and Urban locks that did not leave a full week.
+NY Fed SCE spending, stocks, unemployment and the Urban moving profile are
+wired for a later wave once its release is confirmed. The European Commission's
+[2027 release calendar](https://ec.europa.eu/economy_finance/db_indicators/surveys/documents/calendar/Publication%20dates%202027.pdf)
+supplies the flash and full-release timestamps.
+
+The new scalar targets take `quantile_grid` with 21 ordered values at
+`(i − 0.5) / 21`, or `mean` and `sd`. Both formats and the reference forecast
+use the same 21-point pinball score. Existing published questions retain their
+scoring. The Urban cards still set each target’s reference, observation window
+and missing-data rule. Profile and ranking questions use their registered
+contracts. Weighted multi-station profiles and special-event designs need
+their own reviewed rounds.
 
 ## Waiting outside this release's active question set
 
 | Sources | What is still needed |
 | --- | --- |
-| Michigan inflation, Netflix, ACSI | Written source permission and source-specific release contracts |
+| Michigan inflation | Written publisher approval received 4 December for academic, free, ad-free display of agreed attributed headlines. The next question needs an official release date and verified first-print capture. Originals stay private. |
+| Netflix, ACSI | Source-specific permission to publish resolved values |
 | NYT | Evidence for the sales/publication window; API key is configured |
 | Steam | Production key and reviewed measurement window |
 | US Mint | Eligible product evidence and adjacent manual reports |
-| Texas, Chicago CTA, Zillow | Rights granted 15 November; implementation is on a separate dev branch, not in this release |
+| Zillow | Private archive support; metro profile and ranking questions need review |
 | OpenTable | Parked; no collection or activation |
 
 These sources are not added as live questions. Disabled reusable adapters may
