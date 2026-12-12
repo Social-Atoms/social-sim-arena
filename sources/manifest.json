@@ -8,6 +8,78 @@
     "sha256": "a558bf50939e39c4100133a621378c87468432d6819418b8b4d800bef8a32146",
     "url": "https://www.aaii.com/sentimentsurvey/sent_results"
   },
+  "bls_cpi": {
+    "bytes": 4352,
+    "changed_at": "2026-12-10T14:40:18Z",
+    "fetched_at": "2026-12-10T14:40:18Z",
+    "file": "sources/bls_cpi/2026-12-10T1440Z.json",
+    "sha256": "1851c05c4c4e228e2add2401453ee6d3733dfde017fe1dd4f7af03ffbf31903d",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
+  },
+  "coe": {
+    "bytes": 1492,
+    "changed_at": "2026-12-10T14:40:18Z",
+    "fetched_at": "2026-12-10T14:40:18Z",
+    "file": "sources/coe/2026-12-10T1440Z/page-02000.json",
+    "sha256": "5d5378f788a49ddee7412b8306b4b8376a7f734d26c54d0aa47ddc47f4f76e3b",
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_69b3380ad7e51aff3a7dcc84eba52b8a&limit=1000&offset=2000"
+  },
+  "cta_daily": {
+    "bytes": 127112,
+    "changed_at": "2026-12-10T14:42:31Z",
+    "fetched_at": "2026-12-10T14:42:31Z",
+    "file": "sources/cta_daily/2026-12-10.json",
+    "sha256": "bda5defe7f390edc567189629354455c554d99ab6648e6bcafc3b2a111656147",
+    "url": "https://data.cityofchicago.org/resource/6iiy-9s97.json?%24where=service_date+%3E%3D+%272023-12-06T00%3A00%3A00%27&%24order=service_date&%24limit=5000"
+  },
+  "lta-pv/bus": {
+    "bytes": 1800049,
+    "changed_at": "2026-11-10T03:54:35Z",
+    "fetched_at": "2026-11-10T03:54:35Z",
+    "file": "sources/lta-pv/bus/202610.zip",
+    "sha256": "2a1baf567f1a0fa713535567e51c646a77b5981b49acf3cb6a369637d3d63368",
+    "url": "https://ltafarecard.s3.ap-southeast-1.amazonaws.com/202610/transport_node_bus_202610.zip"
+  },
+  "lta-pv/train": {
+    "bytes": 73234,
+    "changed_at": "2026-11-10T03:54:24Z",
+    "fetched_at": "2026-11-10T03:54:24Z",
+    "file": "sources/lta-pv/train/202610.zip",
+    "sha256": "daca4e7db49f093d8f2ddf463487d2c0252e8686a7b81a4b2ae4c75dc6b0499c",
+    "url": "https://ltafarecard.s3.ap-southeast-1.amazonaws.com/202610/transport_node_train_202610.zip"
+  },
+  "lta-rt/carpark-hdb": {
+    "bytes": 307901,
+    "changed_at": "2026-12-10T14:43:45Z",
+    "fetched_at": "2026-12-10T14:43:45Z",
+    "file": "sources/lta-rt/carpark-hdb/2026-11-28/2000.json",
+    "sha256": "0493ec7e8d132d4c6aee398c1d33d78dd83253946d5564915ee45e3d7d243756",
+    "url": "https://api.data.gov.sg/v1/transport/carpark-availability?date_time=2026-11-28T20:00:00"
+  },
+  "lta-rt/taxi": {
+    "bytes": 71962,
+    "changed_at": "2026-12-10T14:46:21Z",
+    "fetched_at": "2026-12-10T14:46:21Z",
+    "file": "sources/lta-rt/taxi/2026-11-27/2300.json",
+    "sha256": "6dc449ee38ddd74e9ef2e4e8ed92b7a06781d96af6c6ec97547992d9e25f02c9",
+    "url": "https://api.data.gov.sg/v1/transport/taxi-availability?date_time=2026-11-27T23:00:00"
+  },
+  "mta_daily": {
+    "bytes": 559208,
+    "changed_at": "2026-12-10T14:37:32Z",
+    "fetched_at": "2026-12-10T14:37:32Z",
+    "file": "sources/mta_daily/2026-12-10.csv",
+    "sha256": "691420d20eb4ca9871fe09272e9e5e99656d2d3f436e97684aca22e5cb0d86ec",
+    "url": "https://data.ny.gov/api/v3/views/sayj-mze2/export.csv"
+  },
+  "nyc311": {
+    "bytes": 222261,
+    "changed_at": "2026-11-09T01:59:05Z",
+    "fetched_at": "2026-11-09T01:59:05Z",
+    "file": "sources/nyc311/2026-11-09.json",
+    "sha256": "9fec16f70dbbb2d818e9efa0cf415cf836bb29e21d6b49a2a80917a54f02e1cc",
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=date_trunc_ymd%28created_date%29+as+d%2C+agency%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272026-02-02T00%3A00%3A00%27&%24group=d%2C+agency&%24order=d%2C+agency&%24limit=50000"
+  },
   "sb_approval": {
     "bytes": 1843133,
     "changed_at": "2026-12-12T05:50:42Z",
@@ -25,6 +97,48 @@
     "note": "Silver Bulletin generic-ballot database, published as a Google Sheet",
     "sha256": "5a0ff534563f708376cf8ad6f79d6ef199cf5d965427d25b30c9e2d8387dca9d",
     "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv"
+  },
+  "seattle_cad": {
+    "bytes": 145607,
+    "changed_at": "2026-11-08T22:26:39Z",
+    "fetched_at": "2026-11-08T22:26:39Z",
+    "file": "sources/seattle_cad/2026-11-08.json",
+    "sha256": "77ee14e6a5f87115e977064b0b84937020af2b6bd4b057f38ecac3381d294fea",
+    "url": "https://cos-data.seattle.gov/resource/33kz-ixgy.json?%24select=date_trunc_ymd%28cad_event_original_time_queued%29+as+d%2C+call_type%2C+count%28distinct+cad_event_number%29+as+n&%24where=cad_event_original_time_queued+%3E%3D+%272025-08-25T00%3A00%3A00%27&%24group=d%2C+call_type&%24order=d%2C+call_type&%24limit=50000"
+  },
+  "sg-ref/hdb-carpark-info": {
+    "bytes": 100143,
+    "changed_at": "2026-11-09T01:12:56Z",
+    "fetched_at": "2026-11-09T01:12:56Z",
+    "file": "sources/sg-ref/hdb-carpark-info/2026-11-09-p2.json",
+    "note": "card-stage fetch (sg-hdb-carpark-clementi-sat2000@v2), pinned for the season by sha256",
+    "sha256": "36a36709bf50eba31b2f26b386962769b2d6355b036ccf22781128b83993f5b9",
+    "url": "https://data.gov.sg/api/action/datastore_search?resource_id=d_23f946fa557947f93a8043bbef41dd09&limit=1000&offset=2000"
+  },
+  "sg-ref/ura-mp2019-planning-area-nosea": {
+    "bytes": 2092229,
+    "changed_at": "2026-11-09T01:02:11Z",
+    "fetched_at": "2026-11-09T01:02:11Z",
+    "file": "sources/sg-ref/ura-mp2019-planning-area-nosea/2026-11-09.geojson",
+    "note": "card-stage fetch (sg-taxi-downtown-fri2300@v2), pinned for the season by sha256",
+    "sha256": "f23856251b467089f788d0fff72ef5a38e753f21aa69b4352401d7ed50d380cc",
+    "url": "https://s3.ap-southeast-1.amazonaws.com/blobs.data.gov.sg/d_4765db0e87b9c86336792efe8a1f7a66.geojson (via https://api-open.data.gov.sg/v1/public/api/datasets/d_4765db0e87b9c86336792efe8a1f7a66/poll-download; signature removed)"
+  },
+  "tsa_volumes": {
+    "bytes": 197250,
+    "changed_at": "2026-11-09T02:05:57Z",
+    "fetched_at": "2026-11-09T02:05:57Z",
+    "file": "sources/tsa_volumes/2026-11-09/current.html",
+    "sha256": "f16cf7796091b48e9d9cc2e313acab251bd099b3af71a7675698e9ac619ffba2",
+    "url": "https://www.tsa.gov/travel/passenger-volumes"
+  },
+  "tx_mixbev": {
+    "bytes": 3408,
+    "changed_at": "2026-12-10T14:42:31Z",
+    "fetched_at": "2026-12-10T14:42:31Z",
+    "file": "sources/tx_mixbev/2026-12-10.json",
+    "sha256": "0c609d011900dc8937c11c7d50d436fd3cd1c1ec20ef690c2d83b8d63463dd9f",
+    "url": "https://data.texas.gov/resource/naix-2893.json?%24select=obligation_end_date_yyyymmdd+as+d%2C+sum%28total_receipts%29+as+tot%2C+sum%28liquor_receipts%29+as+liq%2C+sum%28wine_receipts%29+as+wine%2C+sum%28beer_receipts%29+as+beer%2C+sum%28cover_charge_receipts%29+as+cover%2C+count%28%2A%29+as+n&%24where=upper%28location_city%29%3D%27AUSTIN%27+AND+obligation_end_date_yyyymmdd+%3E%3D+%272024-10-01T00%3A00%3A00%27&%24group=d&%24order=d&%24limit=5000"
   },
   "umich": {
     "bytes": 14442,

@@ -258,6 +258,21 @@ def test_a_quantile_answer_is_refused():
     assert out["receipt"]["accepted"] == 2, out["results"]
 
 
+def test_fixed_grid_rounds_publish_and_enforce_their_answer_contract():
+    doc = read(SANDBOX)
+    response = build_answers(doc)
+    response["answers"][0]["topline"] = {"quantile_grid": list(range(21))}
+    old = bundle.normalise(response, doc, now=before_deadline(doc))
+    assert old["receipt"]["rejected"] == 1, old["results"]
+
+    scalar = doc["questions"][0]
+    scalar.update(bundle.question_from_round(dict(scalar, scoring="grid21")))
+    assert scalar["scoring"] == "grid21"
+    assert bundle.check_bundle(doc) == []
+    new = bundle.normalise(response, doc, now=before_deadline(doc))
+    assert new["receipt"]["accepted"] == 3, new["results"]
+
+
 def test_a_profile_missing_one_cell_is_refused():
     """The energy score is a norm over the whole vector: a hole has no score."""
     doc = read(SANDBOX)

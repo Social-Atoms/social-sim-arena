@@ -2943,6 +2943,855 @@
       "target_type": "continuous_normal",
       "tracker": "ny_fed_sce",
       "unit": "percent, median expected inflation"
+    },
+    {
+      "round_id": "cpi-rent-2026-12",
+      "tracker": "bls_cpi",
+      "series": "cpi_rent_sa_mom",
+      "question": "US Bureau of Labor Statistics, Consumer Price Index: by how much will the seasonally adjusted CPI-U index for rent of primary residence, US city average (series CUSR0000SEHA), change from the month before to December 2026, in percent, computed from the two published index levels (not the one-decimal figure in the BLS press table)? The series is smooth: the ranked reference, the mean of the six latest one-month changes, has missed by about 0.06 points on average since mid-2023. The release is scheduled for 2027-01-13 at 08:30 ET.",
+      "unit": "percent, one-month change, seasonally adjusted",
+      "release_at": "2027-01-13T13:30:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-01-11T13:30:00Z",
+      "resolve": "100 x (L_M / L_M-1 - 1) for M = December 2026, both CUSR0000SEHA index levels taken from the first BLS Public Data API response archived under sources/bls_cpi/ at or after the 08:30 ET release whose newest period is M; never rounded, and later revisions (including the February seasonal re-estimation) never change it. A release cancelled, delayed past release + 45 days, or a missing M-1 level cancels the round; it is never built from a two-month change.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean6",
+        "family": "mean_k",
+        "period": "month",
+        "k": 6,
+        "search": 8,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 14
+        },
+        "target": "2026-12"
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "cpi-rent-2027-01",
+      "tracker": "bls_cpi",
+      "series": "cpi_rent_sa_mom",
+      "question": "US Bureau of Labor Statistics, Consumer Price Index: by how much will the seasonally adjusted CPI-U index for rent of primary residence, US city average (series CUSR0000SEHA), change from the month before to January 2027, in percent, computed from the two published index levels (not the one-decimal figure in the BLS press table)? The series is smooth: the ranked reference, the mean of the six latest one-month changes, has missed by about 0.06 points on average since mid-2023. The release is scheduled for 2027-02-11 at 08:30 ET.",
+      "unit": "percent, one-month change, seasonally adjusted",
+      "release_at": "2027-02-11T13:30:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-02-09T13:30:00Z",
+      "resolve": "100 x (L_M / L_M-1 - 1) for M = January 2027, both CUSR0000SEHA index levels taken from the first BLS Public Data API response archived under sources/bls_cpi/ at or after the 08:30 ET release whose newest period is M; never rounded, and later revisions (including the February seasonal re-estimation) never change it. A release cancelled, delayed past release + 45 days, or a missing M-1 level cancels the round; it is never built from a two-month change.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean6",
+        "family": "mean_k",
+        "period": "month",
+        "k": 6,
+        "search": 8,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 14
+        },
+        "target": "2027-01"
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "nyc311-2026-12-27",
+      "tracker": "nyc_311",
+      "series": "nyc311_requests_weekly",
+      "question": "How many NYC 311 service requests will have a created_date in the week Monday 2026-12-21 to Sunday 2026-12-27, New York local time? Count every row of NYC Open Data dataset erm2-nwe9 (311 Service Requests from 2020 to Present): all complaint types, agencies, statuses and channels, citywide. There is no publisher release calendar: SSA sets and resolves this metric from its own archive of the dataset (docs/sources.md section 1.1), under card nyc-311-requests@v2. Ranked reference: mean4, the mean of the four settled weeks starting 2026-11-16 to 2026-12-07, with sd the root-mean-square of its own errors over 13 settled weeks; its mean, sd and four weekly counts are published and hashed at lock. Mode: automated daily capture. Note: this is the Christmas week, the hardest week of the year for every simple reference: in 2025 mean4 missed the Christmas week by 34% (card v2, baseline).",
+      "unit": "service requests (rows) per Monday-to-Sunday week",
+      "lock_at": "2026-12-21T04:59:00Z",
+      "release_at": "2027-01-05T17:00:00Z",
+      "release_estimated": false,
+      "resolve": "sum over the seven target days of the first fresh snapshot archived under sources/nyc311/ (X-SODA2-Data-Out-Of-Date false) at or after Tuesday 12:00 America/New_York eight days after the week ends, whose X-SODA2-Truth-Last-Modified is after Monday 18:00 ET; a target day under 40% of the 28-day median or with no rows for NYPD, HPD, DSNY, DOT or DEP moves to the next fresh snapshot until Friday 12:00 ET, after which the round is cancelled (ssa/adapters/nyc311.py resolve, mode auto)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean4",
+        "family": "mean_k",
+        "period": "week",
+        "k": 4,
+        "lag": 1,
+        "step_back": 1,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-coe-a-2026-12-2",
+      "tracker": "sg_coe",
+      "series": "sg_coe_premium_cat_a",
+      "question": "What will the Category A Certificate of Entitlement quota premium (S$, the clearing price paid by every successful bidder) be at LTA's 2026-12 (2) COE open bidding exercise (Mon 21 Dec 12:00 to Wed 23 Dec 2026 16:00 Singapore time, LTA's published 2026 schedule), as first published in data.gov.sg dataset d_69b3380ad7e51aff3a7dcc84eba52b8a? Category A quota for this exercise: <QUOTA, from LTA's announcement before bidding opens; filled in at posting>.",
+      "unit": "Singapore dollars (S$)",
+      "release_at": "2026-12-23T08:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2026-12-21T03:00:00Z",
+      "resolve": "the first SSA capture of the data.gov.sg datastore API (dataset d_69b3380ad7e51aff3a7dcc84eba52b8a) at or after the exercise close + 2 h whose archived rows hold month 2026-12, bidding_no 2, Category A with a premium above 0, under sources/coe/; none by close + 48 h: cancelled. release_at is the exercise close; data.gov.sg posts about 1.5 h later. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_rms26",
+        "family": "mean_k",
+        "period": "index",
+        "k": 1,
+        "lag": 0,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "rms",
+          "n": 26,
+          "search": 26
+        }
+      },
+      "quota_category_a": null,
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-hdb-clementi-2026-12-26",
+      "tracker": "sg_hdb_carpark",
+      "series": "sg_hdb_occ_clementi_sat2000",
+      "question": "What share of car lots (lot type C) will be occupied, in percent, across the HDB carparks located in the Clementi planning area (URA Master Plan 2019 boundary) in the Carpark Availability snapshot for Saturday 2026-12-26 20:00 Singapore time? Occupied = total lots minus available lots, summed over carparks, divided by total lots. SSA sets and resolves this metric; no publisher releases it.",
+      "unit": "percent of car lots occupied",
+      "release_at": "2026-12-26T12:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2026-12-24T12:00:00Z",
+      "resolve": "SSA's archived snapshot of the keyless data.gov.sg Carpark Availability endpoint (api.data.gov.sg/v1/transport/carpark-availability?date_time=2026-12-26T20:00:00), captured Saturday 20:30 SGT under sources/lta-rt/carpark-hdb/, metric definition v1 of card sg-hdb-carpark-clementi-sat2000@v2: valid if items is non-empty, the timestamp is at most 120 s before the minute and at least 1,900 car rows; otherwise the minutes 20:01, 20:02, 20:05, 20:10 in turn; car rows updated within 60 minutes, over the 48 HDB carparks the pinned HDB Carpark Information table places in CLEMENTI. Fewer than 36 of them passing, or no valid snapshot: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_rms13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 1,
+        "lag": 0,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-hdb-clementi-2027-01-02",
+      "tracker": "sg_hdb_carpark",
+      "series": "sg_hdb_occ_clementi_sat2000",
+      "question": "What share of car lots (lot type C) will be occupied, in percent, across the HDB carparks located in the Clementi planning area (URA Master Plan 2019 boundary) in the Carpark Availability snapshot for Saturday 2027-01-02 20:00 Singapore time? Occupied = total lots minus available lots, summed over carparks, divided by total lots. SSA sets and resolves this metric; no publisher releases it.",
+      "unit": "percent of car lots occupied",
+      "release_at": "2027-01-02T12:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2026-12-31T12:00:00Z",
+      "resolve": "SSA's archived snapshot of the keyless data.gov.sg Carpark Availability endpoint (api.data.gov.sg/v1/transport/carpark-availability?date_time=2027-01-02T20:00:00), captured Saturday 20:30 SGT under sources/lta-rt/carpark-hdb/, metric definition v1 of card sg-hdb-carpark-clementi-sat2000@v2: valid if items is non-empty, the timestamp is at most 120 s before the minute and at least 1,900 car rows; otherwise the minutes 20:01, 20:02, 20:05, 20:10 in turn; car rows updated within 60 minutes, over the 48 HDB carparks the pinned HDB Carpark Information table places in CLEMENTI. Fewer than 36 of them passing, or no valid snapshot: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_rms13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 1,
+        "lag": 0,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-hdb-clementi-2027-01-09",
+      "tracker": "sg_hdb_carpark",
+      "series": "sg_hdb_occ_clementi_sat2000",
+      "question": "What share of car lots (lot type C) will be occupied, in percent, across the HDB carparks located in the Clementi planning area (URA Master Plan 2019 boundary) in the Carpark Availability snapshot for Saturday 2027-01-09 20:00 Singapore time? Occupied = total lots minus available lots, summed over carparks, divided by total lots. SSA sets and resolves this metric; no publisher releases it.",
+      "unit": "percent of car lots occupied",
+      "release_at": "2027-01-09T12:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-01-07T12:00:00Z",
+      "resolve": "SSA's archived snapshot of the keyless data.gov.sg Carpark Availability endpoint (api.data.gov.sg/v1/transport/carpark-availability?date_time=2027-01-09T20:00:00), captured Saturday 20:30 SGT under sources/lta-rt/carpark-hdb/, metric definition v1 of card sg-hdb-carpark-clementi-sat2000@v2: valid if items is non-empty, the timestamp is at most 120 s before the minute and at least 1,900 car rows; otherwise the minutes 20:01, 20:02, 20:05, 20:10 in turn; car rows updated within 60 minutes, over the 48 HDB carparks the pinned HDB Carpark Information table places in CLEMENTI. Fewer than 36 of them passing, or no valid snapshot: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_rms13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 1,
+        "lag": 0,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-pv-bus-bl-2027-01",
+      "tracker": "sg_lta_pv",
+      "series": "sg_pv_bus_22009_weekday_tapin",
+      "question": "What will the average daily number of bus boardings (tap-ins) at Boon Lay Interchange (bus stop code 22009) be on weekdays that are not public holidays in 2027-01, as given by LTA DataMall's Passenger Volume by Bus Stops file for that month? Weekdays counted: 20 (Monday to Friday, excluding the public holidays listed in this round).",
+      "unit": "boardings per weekday (average)",
+      "release_at": "2027-02-09T16:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2026-12-31T15:59:00Z",
+      "resolve": "the first DataMall PV/Bus zip for YEAR_MONTH 2027-01 archived under sources/lta-pv/bus/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE 22009 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_lag1_interim",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "lag": 1,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "relative_fixed",
+          "cv": 0.0666
+        }
+      },
+      "public_holidays": [
+        "2027-01-01"
+      ],
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-pv-bus-bl-2027-02",
+      "tracker": "sg_lta_pv",
+      "series": "sg_pv_bus_22009_weekday_tapin",
+      "question": "What will the average daily number of bus boardings (tap-ins) at Boon Lay Interchange (bus stop code 22009) be on weekdays that are not public holidays in 2027-02, as given by LTA DataMall's Passenger Volume by Bus Stops file for that month? Weekdays counted: 19 (Monday to Friday, excluding the public holidays listed in this round).",
+      "unit": "boardings per weekday (average)",
+      "release_at": "2027-03-09T16:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-31T15:59:00Z",
+      "resolve": "the first DataMall PV/Bus zip for YEAR_MONTH 2027-02 archived under sources/lta-pv/bus/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE 22009 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_lag1_interim",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "lag": 1,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "relative_fixed",
+          "cv": 0.0666
+        }
+      },
+      "public_holidays": [
+        "2027-02-06",
+        "2027-02-07",
+        "2027-02-08"
+      ],
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-pv-bus-bl-2027-03",
+      "tracker": "sg_lta_pv",
+      "series": "sg_pv_bus_22009_weekday_tapin",
+      "question": "What will the average daily number of bus boardings (tap-ins) at Boon Lay Interchange (bus stop code 22009) be on weekdays that are not public holidays in 2027-03, as given by LTA DataMall's Passenger Volume by Bus Stops file for that month? Weekdays counted: 21 (Monday to Friday, excluding the public holidays listed in this round).",
+      "unit": "boardings per weekday (average)",
+      "release_at": "2027-04-09T16:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-28T15:59:00Z",
+      "resolve": "the first DataMall PV/Bus zip for YEAR_MONTH 2027-03 archived under sources/lta-pv/bus/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE 22009 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_lag1_interim",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "lag": 1,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "relative_fixed",
+          "cv": 0.0666
+        }
+      },
+      "public_holidays": [
+        "2027-03-10",
+        "2027-03-26"
+      ],
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-pv-train-je-2027-01",
+      "tracker": "sg_lta_pv",
+      "series": "sg_pv_train_ew24ns1_weekday_tapin",
+      "question": "What will the average daily number of tap-ins at Jurong East MRT station (PT_CODE EW24/NS1) be on weekdays that are not public holidays in 2027-01, as given by LTA DataMall's Passenger Volume by Train Stations file for that month? Weekdays counted: 20 (Monday to Friday, excluding the public holidays listed in this round).",
+      "unit": "tap-ins per weekday (average)",
+      "release_at": "2027-02-09T16:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2026-12-31T15:59:00Z",
+      "resolve": "the first DataMall PV/Train zip for YEAR_MONTH 2027-01 archived under sources/lta-pv/train/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE EW24/NS1 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_lag1_interim",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "lag": 1,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "relative_fixed",
+          "cv": 0.0543
+        }
+      },
+      "public_holidays": [
+        "2027-01-01"
+      ],
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-pv-train-je-2027-02",
+      "tracker": "sg_lta_pv",
+      "series": "sg_pv_train_ew24ns1_weekday_tapin",
+      "question": "What will the average daily number of tap-ins at Jurong East MRT station (PT_CODE EW24/NS1) be on weekdays that are not public holidays in 2027-02, as given by LTA DataMall's Passenger Volume by Train Stations file for that month? Weekdays counted: 19 (Monday to Friday, excluding the public holidays listed in this round).",
+      "unit": "tap-ins per weekday (average)",
+      "release_at": "2027-03-09T16:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-31T15:59:00Z",
+      "resolve": "the first DataMall PV/Train zip for YEAR_MONTH 2027-02 archived under sources/lta-pv/train/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE EW24/NS1 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_lag1_interim",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "lag": 1,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "relative_fixed",
+          "cv": 0.0543
+        }
+      },
+      "public_holidays": [
+        "2027-02-06",
+        "2027-02-07",
+        "2027-02-08"
+      ],
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-pv-train-je-2027-03",
+      "tracker": "sg_lta_pv",
+      "series": "sg_pv_train_ew24ns1_weekday_tapin",
+      "question": "What will the average daily number of tap-ins at Jurong East MRT station (PT_CODE EW24/NS1) be on weekdays that are not public holidays in 2027-03, as given by LTA DataMall's Passenger Volume by Train Stations file for that month? Weekdays counted: 21 (Monday to Friday, excluding the public holidays listed in this round).",
+      "unit": "tap-ins per weekday (average)",
+      "release_at": "2027-04-09T16:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-28T15:59:00Z",
+      "resolve": "the first DataMall PV/Train zip for YEAR_MONTH 2027-03 archived under sources/lta-pv/train/ at or after 00:00 SGT on the 10th of the next month: sum of TOTAL_TAP_IN_VOLUME over WEEKDAY rows of PT_CODE EW24/NS1 divided by the weekdays counted; none archived by 23:59 SGT on the 17th: cancelled. Retrieved with a DataMall AccountKey. Contains information accessed from LTA DataMall under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean1_lag1_interim",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "lag": 1,
+        "search": 1,
+        "digits": 0,
+        "spread": {
+          "rule": "relative_fixed",
+          "cv": 0.0543
+        }
+      },
+      "public_holidays": [
+        "2027-03-10",
+        "2027-03-26"
+      ],
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-taxi-dtc-2026-12-25",
+      "tracker": "sg_lta_rt",
+      "series": "sg_taxi_free_downtown_fri2300",
+      "question": "How many taxis available for hire will SSA count inside the Downtown Core planning area (URA Master Plan 2019 boundary) in LTA's Taxi Availability snapshot for Friday 2026-12-25 23:00 Singapore time? Free taxis are those not hired and not busy, so a lower number means higher demand. SSA sets and resolves this metric; no publisher releases it. Christmas Day.",
+      "unit": "free taxis (count of points)",
+      "release_at": "2026-12-25T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2026-12-23T15:00:00Z",
+      "resolve": "SSA's archived snapshot of the keyless data.gov.sg Taxi Availability endpoint (api.data.gov.sg/v1/transport/taxi-availability?date_time=2026-12-25T23:00:00), captured Friday 23:30 SGT under sources/lta-rt/taxi/, metric definition v1 of card sg-taxi-downtown-fri2300@v2: valid if the timestamp is at most 120 s before the minute and the island count is at least 30% of the median of the last 4 valid Fridays, otherwise the minutes 23:01, 23:02, 23:05, 23:10 in turn; points counted in DOWNTOWN CORE of the pinned URA boundary (sha256 f23856251b46...). No valid snapshot among the five minutes: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean4_rms13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 4,
+        "lag": 0,
+        "search": 6,
+        "digits": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-taxi-dtc-2027-01-01",
+      "tracker": "sg_lta_rt",
+      "series": "sg_taxi_free_downtown_fri2300",
+      "question": "How many taxis available for hire will SSA count inside the Downtown Core planning area (URA Master Plan 2019 boundary) in LTA's Taxi Availability snapshot for Friday 2027-01-01 23:00 Singapore time? Free taxis are those not hired and not busy, so a lower number means higher demand. SSA sets and resolves this metric; no publisher releases it. New Year's Day.",
+      "unit": "free taxis (count of points)",
+      "release_at": "2027-01-01T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2026-12-30T15:00:00Z",
+      "resolve": "SSA's archived snapshot of the keyless data.gov.sg Taxi Availability endpoint (api.data.gov.sg/v1/transport/taxi-availability?date_time=2027-01-01T23:00:00), captured Friday 23:30 SGT under sources/lta-rt/taxi/, metric definition v1 of card sg-taxi-downtown-fri2300@v2: valid if the timestamp is at most 120 s before the minute and the island count is at least 30% of the median of the last 4 valid Fridays, otherwise the minutes 23:01, 23:02, 23:05, 23:10 in turn; points counted in DOWNTOWN CORE of the pinned URA boundary (sha256 f23856251b46...). No valid snapshot among the five minutes: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean4_rms13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 4,
+        "lag": 0,
+        "search": 6,
+        "digits": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "sg-taxi-dtc-2027-01-08",
+      "tracker": "sg_lta_rt",
+      "series": "sg_taxi_free_downtown_fri2300",
+      "question": "How many taxis available for hire will SSA count inside the Downtown Core planning area (URA Master Plan 2019 boundary) in LTA's Taxi Availability snapshot for Friday 2027-01-08 23:00 Singapore time? Free taxis are those not hired and not busy, so a lower number means higher demand. SSA sets and resolves this metric; no publisher releases it.",
+      "unit": "free taxis (count of points)",
+      "release_at": "2027-01-08T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-01-06T15:00:00Z",
+      "resolve": "SSA's archived snapshot of the keyless data.gov.sg Taxi Availability endpoint (api.data.gov.sg/v1/transport/taxi-availability?date_time=2027-01-08T23:00:00), captured Friday 23:30 SGT under sources/lta-rt/taxi/, metric definition v1 of card sg-taxi-downtown-fri2300@v2: valid if the timestamp is at most 120 s before the minute and the island count is at least 30% of the median of the last 4 valid Fridays, otherwise the minutes 23:01, 23:02, 23:05, 23:10 in turn; points counted in DOWNTOWN CORE of the pinned URA boundary (sha256 f23856251b46...). No valid snapshot among the five minutes: cancelled. Contains information accessed from data.gov.sg under the Singapore Open Data Licence version 1.0.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean4_rms13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 4,
+        "lag": 0,
+        "search": 6,
+        "digits": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "seattle-calls-2026-12-27",
+      "tracker": "seattle_cad",
+      "series": "seattle_calls_weekly",
+      "question": "Seattle Police Department: number of distinct community-initiated calls for service with original queue time from 2026-12-21 through 2026-12-27, inclusive, Seattle local time. Count only the community-initiated call types in card seattle-community-calls@v4; exclude officer-initiated and administrative activity.",
+      "unit": "calls per Monday-to-Sunday week",
+      "release_estimated": false,
+      "target_type": "continuous_normal",
+      "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
+      "lock_at": "2026-12-21T07:59:00Z",
+      "release_at": "2027-01-05T20:00:00Z",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "seattle-calls-2027-01-03",
+      "tracker": "seattle_cad",
+      "series": "seattle_calls_weekly",
+      "question": "Seattle Police Department: number of distinct community-initiated calls for service with original queue time from 2026-12-28 through 2027-01-03, inclusive, Seattle local time. Count only the community-initiated call types in card seattle-community-calls@v4; exclude officer-initiated and administrative activity.",
+      "unit": "calls per Monday-to-Sunday week",
+      "release_estimated": false,
+      "target_type": "continuous_normal",
+      "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
+      "lock_at": "2026-12-28T07:59:00Z",
+      "release_at": "2027-01-12T20:00:00Z",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "seattle-calls-2027-01-10",
+      "tracker": "seattle_cad",
+      "series": "seattle_calls_weekly",
+      "question": "Seattle Police Department: number of distinct community-initiated calls for service with original queue time from 2027-01-04 through 2027-01-10, inclusive, Seattle local time. Count only the community-initiated call types in card seattle-community-calls@v4; exclude officer-initiated and administrative activity.",
+      "unit": "calls per Monday-to-Sunday week",
+      "release_estimated": false,
+      "target_type": "continuous_normal",
+      "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
+      "lock_at": "2027-01-04T07:59:00Z",
+      "release_at": "2027-01-19T20:00:00Z",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "seattle-calls-2027-01-17",
+      "tracker": "seattle_cad",
+      "series": "seattle_calls_weekly",
+      "question": "Seattle Police Department: number of distinct community-initiated calls for service with original queue time from 2027-01-11 through 2027-01-17, inclusive, Seattle local time. Count only the community-initiated call types in card seattle-community-calls@v4; exclude officer-initiated and administrative activity.",
+      "unit": "calls per Monday-to-Sunday week",
+      "release_estimated": false,
+      "target_type": "continuous_normal",
+      "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
+      "lock_at": "2027-01-11T07:59:00Z",
+      "release_at": "2027-01-26T20:00:00Z",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "seattle-calls-2027-01-24",
+      "tracker": "seattle_cad",
+      "series": "seattle_calls_weekly",
+      "question": "Seattle Police Department: number of distinct community-initiated calls for service with original queue time from 2027-01-18 through 2027-01-24, inclusive, Seattle local time. Count only the community-initiated call types in card seattle-community-calls@v4; exclude officer-initiated and administrative activity.",
+      "unit": "calls per Monday-to-Sunday week",
+      "release_estimated": false,
+      "target_type": "continuous_normal",
+      "resolve": "First eligible archived City of Seattle Call Data capture under card seattle-community-calls@v4; use its outage, delay and cancellation rules.",
+      "lock_at": "2027-01-18T07:59:00Z",
+      "release_at": "2027-02-02T20:00:00Z",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "mta-subway-2026-12-27",
+      "tracker": "mta_daily",
+      "series": "mta_subway_weekly",
+      "question": "How many subway riders (MTA's 'Subway' mode in data.ny.gov dataset sayj-mze2, which includes the Staten Island Railway) will the MTA report in total for Monday 2026-12-21 to Sunday 2026-12-27, New York time? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the target week.",
+      "unit": "riders per Monday-to-Sunday week (MTA estimated subway ridership)",
+      "lock_at": "2026-12-21T04:59:00Z",
+      "release_at": "2027-01-02T05:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of the seven Subway counts 2026-12-21 to 2026-12-27 in the sayj-mze2 CSV download archived under sources/mta_daily/ in the window Sat 2027-01-02 00:00 to Sun 20:00 ET (the first archived capture with all seven days posted; a resolution-only download up to 2027-01-05T17:00:00Z may stand in; none by then and the round is cancelled); card mta-subway-weekly@v3",
+      "target_type": "continuous_normal",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "mta-subway-2027-01-03",
+      "tracker": "mta_daily",
+      "series": "mta_subway_weekly",
+      "question": "How many subway riders (MTA's 'Subway' mode in data.ny.gov dataset sayj-mze2, which includes the Staten Island Railway) will the MTA report in total for Monday 2026-12-28 to Sunday 2027-01-03, New York time? Holiday flag (364-day comparison misaligned): New Year's Day 2027-01-01 is compared with 2026-01-02 (the holiday fell on 2026-01-01) in the target week.",
+      "unit": "riders per Monday-to-Sunday week (MTA estimated subway ridership)",
+      "lock_at": "2026-12-28T04:59:00Z",
+      "release_at": "2027-01-09T05:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of the seven Subway counts 2026-12-28 to 2027-01-03 in the sayj-mze2 CSV download archived under sources/mta_daily/ in the window Sat 2027-01-09 00:00 to Sun 20:00 ET (the first archived capture with all seven days posted; a resolution-only download up to 2027-01-12T17:00:00Z may stand in; none by then and the round is cancelled); card mta-subway-weekly@v3",
+      "target_type": "continuous_normal",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "mta-subway-2027-01-10",
+      "tracker": "mta_daily",
+      "series": "mta_subway_weekly",
+      "question": "How many subway riders (MTA's 'Subway' mode in data.ny.gov dataset sayj-mze2, which includes the Staten Island Railway) will the MTA report in total for Monday 2027-01-04 to Sunday 2027-01-10, New York time? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the reference weeks.",
+      "unit": "riders per Monday-to-Sunday week (MTA estimated subway ridership)",
+      "lock_at": "2027-01-04T04:59:00Z",
+      "release_at": "2027-01-16T05:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of the seven Subway counts 2027-01-04 to 2027-01-10 in the sayj-mze2 CSV download archived under sources/mta_daily/ in the window Sat 2027-01-16 00:00 to Sun 20:00 ET (the first archived capture with all seven days posted; a resolution-only download up to 2027-01-19T17:00:00Z may stand in; none by then and the round is cancelled); card mta-subway-weekly@v3",
+      "target_type": "continuous_normal",
+      "zero_point": "yoy4",
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "tsa-weekly-2026-12-27",
+      "tracker": "tsa",
+      "series": "tsa_checkpoint_weekly",
+      "question": "How many travelers will TSA report as screened at its checkpoints nationwide, summed over Monday 2026-12-21 to Sunday 2026-12-27, on https://www.tsa.gov/travel/passenger-volumes? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the target week.",
+      "unit": "travelers screened per Monday-to-Sunday week",
+      "lock_at": "2026-12-21T04:59:00Z",
+      "release_at": "2026-12-29T17:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of the seven daily numbers 2026-12-21 to 2026-12-27 in the first capture archived under sources/tsa_volumes/ at or after 2026-12-29T17:00:00Z that holds all seven dates; none by 2027-01-01T17:00:00Z and the round is cancelled; later TSA revisions never change it; card tsa-checkpoint-weekly@v3",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "yoy_d35_d4",
+        "family": "yoy_k",
+        "period": "day",
+        "k": 32,
+        "lag": 3,
+        "end": "newest",
+        "max_lag": 34,
+        "keep": "start",
+        "target_len": 7,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26,
+          "end": "nominal"
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "tsa-weekly-2027-01-03",
+      "tracker": "tsa",
+      "series": "tsa_checkpoint_weekly",
+      "question": "How many travelers will TSA report as screened at its checkpoints nationwide, summed over Monday 2026-12-28 to Sunday 2027-01-03, on https://www.tsa.gov/travel/passenger-volumes? Holiday flag (364-day comparison misaligned): New Year's Day 2027-01-01 is compared with 2026-01-02 (the holiday fell on 2026-01-01) in the target week; Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the reference days.",
+      "unit": "travelers screened per Monday-to-Sunday week",
+      "lock_at": "2026-12-28T04:59:00Z",
+      "release_at": "2027-01-05T17:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of the seven daily numbers 2026-12-28 to 2027-01-03 in the first capture archived under sources/tsa_volumes/ at or after 2027-01-05T17:00:00Z that holds all seven dates; none by 2027-01-08T17:00:00Z and the round is cancelled; later TSA revisions never change it; card tsa-checkpoint-weekly@v3",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "yoy_d35_d4",
+        "family": "yoy_k",
+        "period": "day",
+        "k": 32,
+        "lag": 3,
+        "end": "newest",
+        "max_lag": 34,
+        "keep": "start",
+        "target_len": 7,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26,
+          "end": "nominal"
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "tsa-weekly-2027-01-10",
+      "tracker": "tsa",
+      "series": "tsa_checkpoint_weekly",
+      "question": "How many travelers will TSA report as screened at its checkpoints nationwide, summed over Monday 2027-01-04 to Sunday 2027-01-10, on https://www.tsa.gov/travel/passenger-volumes? Holiday flag (364-day comparison misaligned): Christmas Day 2026-12-25 is compared with 2025-12-26 (the holiday fell on 2025-12-25) in the reference days; New Year's Day 2027-01-01 is compared with 2026-01-02 (the holiday fell on 2026-01-01) in the reference days.",
+      "unit": "travelers screened per Monday-to-Sunday week",
+      "lock_at": "2027-01-04T04:59:00Z",
+      "release_at": "2027-01-12T17:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of the seven daily numbers 2027-01-04 to 2027-01-10 in the first capture archived under sources/tsa_volumes/ at or after 2027-01-12T17:00:00Z that holds all seven dates; none by 2027-01-15T17:00:00Z and the round is cancelled; later TSA revisions never change it; card tsa-checkpoint-weekly@v3",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "yoy_d35_d4",
+        "family": "yoy_k",
+        "period": "day",
+        "k": 32,
+        "lag": 3,
+        "end": "newest",
+        "max_lag": 34,
+        "keep": "start",
+        "target_len": 7,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26,
+          "end": "nominal"
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "ec-2027-01-cci-eu",
+      "tracker": "ec_consumer_survey",
+      "series": "ec_cci_eu",
+      "question": "What seasonally adjusted consumer confidence balance will the European Commission report for the European Union in its full January 2027 Business and Consumer Survey release?",
+      "unit": "balance, percentage points",
+      "target_type": "continuous_normal",
+      "lock_at": "2027-01-19T15:00:00Z",
+      "release_at": "2027-01-28T10:00:00Z",
+      "release_estimated": false,
+      "resolve": "First print of January 2027 EU.CONS in the full Business and Consumer Survey release on 28 January (11:00 Brussels time), archived as sources/ecbcs/2701.zip. Submissions lock 48 hours before the 21 January flash estimate, which does not settle this question.",
+      "scoring": "grid21",
+      "observation_date": "2027-01-01",
+      "first_public_at": "2027-01-21T15:00:00Z"
+    },
+    {
+      "round_id": "ec-2027-01-cci-ea",
+      "tracker": "ec_consumer_survey",
+      "series": "ec_cci_ea",
+      "question": "What seasonally adjusted consumer confidence balance will the European Commission report for the euro area in its full January 2027 Business and Consumer Survey release?",
+      "unit": "balance, percentage points",
+      "target_type": "continuous_normal",
+      "lock_at": "2027-01-19T15:00:00Z",
+      "release_at": "2027-01-28T10:00:00Z",
+      "release_estimated": false,
+      "resolve": "First print of January 2027 EA.CONS in the full Business and Consumer Survey release on 28 January (11:00 Brussels time), archived as sources/ecbcs/2701.zip. Submissions lock 48 hours before the 21 January flash estimate, which does not settle this question.",
+      "scoring": "grid21",
+      "observation_date": "2027-01-01",
+      "first_public_at": "2027-01-21T15:00:00Z"
+    },
+    {
+      "round_id": "aaii-2026-12-24",
+      "tracker": "aaii",
+      "series": "aaii_bull_bear_spread",
+      "question": "AAII Investor Sentiment Survey: percent of AAII members bullish about the stock market's direction over the next six months, minus percent bearish (the bull-bear spread)",
+      "unit": "percentage points (bullish minus bearish)",
+      "release_at": "2026-12-24T15:00:00Z",
+      "release_estimated": true,
+      "lock_at": "2026-12-22T15:00:00Z",
+      "resolve": "First published AAII sentiment results for the voting week ending 23 December 2026. Use that dated results-page row, archived by SSA, and subtract bearish from bullish. The release time is estimated; a missing holiday week is not filled with a neighboring result.",
+      "target_type": "continuous_normal",
+      "scoring": "grid21",
+      "observation_date": "2026-12-23"
+    },
+    {
+      "round_id": "austin-mixbev-2027-02",
+      "tracker": "tx_comptroller",
+      "series": "austin_mixbev_yoy",
+      "question": "What will Austin's mixed-beverage receipts index be for February 2027: 100 x (Austin's total reported mixed-beverage gross receipts for the reporting month ending 2027-02-28 / the same total for February 2026)? Austin means location_city AUSTIN in the Texas Comptroller's Mixed Beverage Gross Receipts (naix-2893, Texas Open Data Portal), all permits and receipt categories (liquor, wine, beer, cover charges), summed as published. The February 2026 total is read from SSA's capture archived at lock and published with the question. There is no publisher release calendar: SSA sets and resolves this metric from its own daily archive (docs/sources.md section 1.1), under card texas-mixed-beverage-austin@v3. Ranked reference: same as last year (index 100), with sd the root-mean-square of (index - 100) over the 12 newest months complete in the lock capture. Mode: automated daily capture.",
+      "unit": "index points (100 = same nominal receipts as the same month last year)",
+      "lock_at": "2027-02-01T05:59:00Z",
+      "release_at": "2027-03-31T17:00:00Z",
+      "release_estimated": false,
+      "resolve": "100 x Austin's summed total_receipts for 2027-02 in the first capture archived under sources/tx_mixbev/ at or after 2027-03-31T17:00:00Z whose Austin record count for 2027-02 is at least 97% of 2026-02's in the lock capture, over 2026-02's total in the lock capture; none within 24 hours and the round is void (ssa/adapters/tx_mixbev.py resolve)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "yoy_k0_rms12",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 0,
+        "lag": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 12
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "austin-mixbev-2027-03",
+      "tracker": "tx_comptroller",
+      "series": "austin_mixbev_yoy",
+      "question": "What will Austin's mixed-beverage receipts index be for March 2027: 100 x (Austin's total reported mixed-beverage gross receipts for the reporting month ending 2027-03-31 / the same total for March 2026)? Austin means location_city AUSTIN in the Texas Comptroller's Mixed Beverage Gross Receipts (naix-2893, Texas Open Data Portal), all permits and receipt categories (liquor, wine, beer, cover charges), summed as published. The March 2026 total is read from SSA's capture archived at lock and published with the question. There is no publisher release calendar: SSA sets and resolves this metric from its own daily archive (docs/sources.md section 1.1), under card texas-mixed-beverage-austin@v3. Ranked reference: same as last year (index 100), with sd the root-mean-square of (index - 100) over the 12 newest months complete in the lock capture. Mode: automated daily capture.",
+      "unit": "index points (100 = same nominal receipts as the same month last year)",
+      "lock_at": "2027-03-01T05:59:00Z",
+      "release_at": "2027-04-30T17:00:00Z",
+      "release_estimated": false,
+      "resolve": "100 x Austin's summed total_receipts for 2027-03 in the first capture archived under sources/tx_mixbev/ at or after 2027-04-30T17:00:00Z whose Austin record count for 2027-03 is at least 97% of 2026-03's in the lock capture, over 2026-03's total in the lock capture; none within 24 hours and the round is void (ssa/adapters/tx_mixbev.py resolve)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "yoy_k0_rms12",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 0,
+        "lag": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 12
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "austin-mixbev-2027-04",
+      "tracker": "tx_comptroller",
+      "series": "austin_mixbev_yoy",
+      "question": "What will Austin's mixed-beverage receipts index be for April 2027: 100 x (Austin's total reported mixed-beverage gross receipts for the reporting month ending 2027-04-30 / the same total for April 2026)? Austin means location_city AUSTIN in the Texas Comptroller's Mixed Beverage Gross Receipts (naix-2893, Texas Open Data Portal), all permits and receipt categories (liquor, wine, beer, cover charges), summed as published. The April 2026 total is read from SSA's capture archived at lock and published with the question. There is no publisher release calendar: SSA sets and resolves this metric from its own daily archive (docs/sources.md section 1.1), under card texas-mixed-beverage-austin@v3. Ranked reference: same as last year (index 100), with sd the root-mean-square of (index - 100) over the 12 newest months complete in the lock capture. Mode: automated daily capture.",
+      "unit": "index points (100 = same nominal receipts as the same month last year)",
+      "lock_at": "2027-04-01T04:59:00Z",
+      "release_at": "2027-05-31T17:00:00Z",
+      "release_estimated": false,
+      "resolve": "100 x Austin's summed total_receipts for 2027-04 in the first capture archived under sources/tx_mixbev/ at or after 2027-05-31T17:00:00Z whose Austin record count for 2027-04 is at least 97% of 2026-04's in the lock capture, over 2026-04's total in the lock capture; none within 24 hours and the round is void (ssa/adapters/tx_mixbev.py resolve)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "yoy_k0_rms12",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 0,
+        "lag": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 12
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "cta-rail-2027-02",
+      "tracker": "cta",
+      "series": "cta_rail_monthly",
+      "question": "How many rail boardings will CTA report for February 2027, summing rail_boardings over every service date of the month in the City of Chicago Data Portal dataset 6iiy-9s97 (CTA - Ridership - Daily Boarding Totals), read from the first daily snapshot SSA archived that holds every day of the month? CTA posts months 40 to 150 days after they end; a month still incomplete 100 days after it ends voids the round. There is no publisher release calendar: SSA sets and resolves this metric from its own daily archive (docs/sources.md section 1.1), under card chicago-cta-rail-monthly@v3. Ranked reference: the calendar-aware same month last year (days of each type times last year's mean per type) times the trend of the three newest complete months, sd the reference times the RMS relative error of the same rule over 12 months. CTA holidays in the month (coded as Sundays): none. Mode: automated daily capture.",
+      "unit": "rail boardings per calendar month",
+      "lock_at": "2027-02-01T05:59:00Z",
+      "release_at": "2027-04-09T14:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of rail_boardings over every service date of 2027-02 in the first capture archived under sources/cta_daily/ after 2027-02 ends that holds all of them; later re-publications never change it; an unexpected day type or bus + rail != total_rides holds it for maintainer review; incomplete at 2027-06-08T23:59:00Z (day 100) and the round is void (ssa/adapters/cta_daily.py resolve)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "cal_yoy3_rms12",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 3,
+        "lag": 1,
+        "end": "newest",
+        "max_lag": 5,
+        "base": "cta_day_type",
+        "spread": {
+          "rule": "rms_relative",
+          "n": 12
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "cta-rail-2027-03",
+      "tracker": "cta",
+      "series": "cta_rail_monthly",
+      "question": "How many rail boardings will CTA report for March 2027, summing rail_boardings over every service date of the month in the City of Chicago Data Portal dataset 6iiy-9s97 (CTA - Ridership - Daily Boarding Totals), read from the first daily snapshot SSA archived that holds every day of the month? CTA posts months 40 to 150 days after they end; a month still incomplete 100 days after it ends voids the round. There is no publisher release calendar: SSA sets and resolves this metric from its own daily archive (docs/sources.md section 1.1), under card chicago-cta-rail-monthly@v3. Ranked reference: the calendar-aware same month last year (days of each type times last year's mean per type) times the trend of the three newest complete months, sd the reference times the RMS relative error of the same rule over 12 months. CTA holidays in the month (coded as Sundays): none. Mode: automated daily capture.",
+      "unit": "rail boardings per calendar month",
+      "lock_at": "2027-03-01T05:59:00Z",
+      "release_at": "2027-05-10T14:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of rail_boardings over every service date of 2027-03 in the first capture archived under sources/cta_daily/ after 2027-03 ends that holds all of them; later re-publications never change it; an unexpected day type or bus + rail != total_rides holds it for maintainer review; incomplete at 2027-07-09T23:59:00Z (day 100) and the round is void (ssa/adapters/cta_daily.py resolve)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "cal_yoy3_rms12",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 3,
+        "lag": 1,
+        "end": "newest",
+        "max_lag": 5,
+        "base": "cta_day_type",
+        "spread": {
+          "rule": "rms_relative",
+          "n": 12
+        }
+      },
+      "scoring": "grid21"
+    },
+    {
+      "round_id": "cta-rail-2027-04",
+      "tracker": "cta",
+      "series": "cta_rail_monthly",
+      "question": "How many rail boardings will CTA report for April 2027, summing rail_boardings over every service date of the month in the City of Chicago Data Portal dataset 6iiy-9s97 (CTA - Ridership - Daily Boarding Totals), read from the first daily snapshot SSA archived that holds every day of the month? CTA posts months 40 to 150 days after they end; a month still incomplete 100 days after it ends voids the round. There is no publisher release calendar: SSA sets and resolves this metric from its own daily archive (docs/sources.md section 1.1), under card chicago-cta-rail-monthly@v3. Ranked reference: the calendar-aware same month last year (days of each type times last year's mean per type) times the trend of the three newest complete months, sd the reference times the RMS relative error of the same rule over 12 months. CTA holidays in the month (coded as Sundays): none. Mode: automated daily capture.",
+      "unit": "rail boardings per calendar month",
+      "lock_at": "2027-04-01T04:59:00Z",
+      "release_at": "2027-06-09T14:00:00Z",
+      "release_estimated": true,
+      "resolve": "the sum of rail_boardings over every service date of 2027-04 in the first capture archived under sources/cta_daily/ after 2027-04 ends that holds all of them; later re-publications never change it; an unexpected day type or bus + rail != total_rides holds it for maintainer review; incomplete at 2027-08-08T23:59:00Z (day 100) and the round is void (ssa/adapters/cta_daily.py resolve)",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "cal_yoy3_rms12",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 3,
+        "lag": 1,
+        "end": "newest",
+        "max_lag": 5,
+        "base": "cta_day_type",
+        "spread": {
+          "rule": "rms_relative",
+          "n": 12
+        }
+      },
+      "scoring": "grid21"
     }
   ]
 }
