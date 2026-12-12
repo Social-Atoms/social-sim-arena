@@ -1,16 +1,9 @@
 {
   "alerts": [
     {
-      "id": "civiqs",
-      "kind": "source",
-      "last_error": "approve_president_trump_2025: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025; approve_president_trump_2025.party-Republican: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025?party=Republican; economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us; approve_president_trump_2025.party-Democrat: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/app",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
-      "state": "stale"
-    },
-    {
       "id": "sb_generic",
       "kind": "source",
-      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 39 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 39 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 40 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 40 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
       "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "state": "stale"
     }
@@ -26,14 +19,14 @@
     },
     "sources": {
       "deadline_risk": 0,
-      "healthy": 11,
+      "healthy": 12,
       "retryable_failure": 0,
-      "stale": 2,
+      "stale": 1,
       "unresolvable": 0
     }
   },
   "entrant_round_states": [],
-  "generated_at": "2026-12-11T09:17:00Z",
+  "generated_at": "2026-12-12T05:55:43Z",
   "source_states": [
     {
       "alert": false,
@@ -41,7 +34,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-        "sources/aaii/2026-12-11.html sha256=0e8620bff8e5d067d0705cbfc4100a01012556258ba35e9de370c8e62332f5ed"
+        "sources/aaii/2026-12-12.html sha256=a558bf50939e39c4100133a621378c87468432d6819418b8b4d800bef8a32146"
       ],
       "last_error": null,
       "next_deadline": null,
@@ -53,22 +46,21 @@
       "state": "healthy"
     },
     {
-      "alert": true,
+      "alert": false,
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "civiqs/approve_president_trump_2025 (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.age-18-34 (89 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.age-35-49 (90 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.age-50-64 (91 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.age-65_ (90 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.education-College_Graduate (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.education-Non-College_Graduate (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.education-Postgraduate (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.gender-Female (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.gender-Male (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.party-Democrat (91 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.party-Independent (91 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.party-Republican (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.race-Black_or_African-American (92 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.race-Hispanic_Latino (93 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.race-Other (93 snapshots; newest 2026-12-10); civiqs/approve_president_trump_2025.race-White (91 snapshots; newest 2026-12-10); civiqs/describe_feeling_us (92 snapshots; newest 2026-12-10); civiqs/economy_family_retro (91 snapshots; newest 2026-12-10); civiqs/economy_us_direction (92 snapshots; newest 2026-12-10); civiqs/economy_us_now (91 snapshots; newest 2026-12-10); civiqs/inflation_impact (91 snapshots; newest 2026-12-10)",
-        "fetched_days=1.4; changed_days=6.4; fetch_budget=2; change_budget=4; stale_keys=describe_feeling_us,economy_us_direction,economy_us_now,inflation_impact",
-        "live attempt failed; same-source archive used"
+        "22 validated non-empty series",
+        "fetched_days=0.2; changed_days=2.2; fetch_budget=2; change_budget=4"
       ],
-      "last_error": "approve_president_trump_2025: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025; approve_president_trump_2025.party-Republican: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025?party=Republican; economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us; approve_president_trump_2025.party-Democrat: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/app",
+      "last_error": null,
       "next_deadline": null,
       "next_lock": null,
-      "next_retry": "2026-12-11T15:17:00Z",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+      "next_retry": null,
+      "required_action": "none",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
-      "state": "stale"
+      "state": "healthy"
     },
     {
       "alert": false,
@@ -108,7 +100,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-11.csv sha256=2e903087e8c86a7c42d9d379d91cdb89a46b120c55d4908283258af5470438af"
+        "sources/sb_approval/2026-12-12.csv sha256=472bd61264228490f70489d602f381bd3dba7f5dfd10d2de3d9bb24e131a82ad"
       ],
       "last_error": null,
       "next_deadline": null,
@@ -124,12 +116,12 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=17.4; changed_days=37.4; fetch_budget=2; change_budget=10"
+        "fetched_days=18.2; changed_days=38.3; fetch_budget=2; change_budget=10"
       ],
-      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 39 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 39 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 40 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 40 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
       "next_deadline": null,
       "next_lock": null,
-      "next_retry": "2026-12-11T15:17:00Z",
+      "next_retry": "2026-12-12T11:55:43Z",
       "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
       "source": "sb_generic",
@@ -188,8 +180,8 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=6.5; fetch_budget=3; change_budget=40",
-        "sources/umich/2026-12-11.json sha256=30da25f0e3e450468f34cff367e176af5e1e61a9bd89afe2c41f9c3d97309f76"
+        "fetched_days=-0.0; changed_days=7.4; fetch_budget=3; change_budget=40",
+        "sources/umich/2026-12-12.json sha256=30da25f0e3e450468f34cff367e176af5e1e61a9bd89afe2c41f9c3d97309f76"
       ],
       "last_error": null,
       "next_deadline": null,
