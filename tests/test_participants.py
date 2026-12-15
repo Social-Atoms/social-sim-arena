@@ -343,6 +343,13 @@ def test_a_forecast_is_stored_as_it_was_answered():
     jsonschema.validate({"round_id": "aaii-2026-09-10", "entrant": "acme-forecast",
                          "topline": got, "notes": "n"}, schema)
 
+    # Ridership-scale rounds (MTA ~2.8e7 riders a week) need an sd in the
+    # millions; both the harness and the forecast file schema must admit it.
+    big = harness.answer({"mean": 27674343.0, "sd": 4787394.6})
+    assert big == {"mean": 27674343.0, "sd": 4787394.6}, big
+    jsonschema.validate({"round_id": "aaii-2026-09-10", "entrant": "acme-forecast",
+                         "topline": big, "notes": "n"}, schema)
+
     # A real zero is still refused, and says so before anything is filed.
     for sd in (0.0, -1.0):
         try:
