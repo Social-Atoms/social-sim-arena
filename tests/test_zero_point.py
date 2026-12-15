@@ -572,6 +572,22 @@ def test_a_spec_round_is_computed_from_frozen_history_and_ranked_on_it():
     ok(test_a_spec_round_is_computed_from_frozen_history_and_ranked_on_it)
 
 
+def test_persistence_measured_sd_scales_with_the_series():
+    hist = [{"date": f"2026-0{i}-01", "value": v} for i, v in
+            enumerate([1.0e7, 1.1e7, 1.05e7, 1.2e7], start=1)]
+    p = baselines.persistence_measured(hist)
+    assert p["mean"] == 1.2e7 and p["method"] == "persistence"
+    steps = [1.0e6, -0.5e6, 1.5e6]
+    assert abs(p["sd"] - round((sum(x * x for x in steps) / 3) ** 0.5, 2)) < 1e-6
+    assert p["spread"] == "rms_step_3"
+    # A flat series keeps the floor rather than a zero sd.
+    flat = [{"date": "d", "value": 5.0}] * 4
+    assert baselines.persistence_measured(flat)["sd"] == 1.5
+    # The default persistence (every Season 0 and poll round) is unchanged.
+    assert baselines.persistence(hist)["sd"] == 1.5
+    ok(test_persistence_measured_sd_scales_with_the_series)
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_") and callable(fn):
