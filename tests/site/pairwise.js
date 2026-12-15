@@ -413,5 +413,50 @@ assert.deepEqual(leaks(els),[]);
   assert.deepEqual(seen,['s0','all']);
   document.querySelectorAll=query;setTab=oldTab;renderBoard=oldBoard;
 }
+// Tracks: a track board re-runs the pass over that track's questions only.
+{
+  const op=(id,sc_)=>({...round(id,sc_),domain:'public-opinion'});
+  const ur=(id,sc_)=>({...round(id,sc_),domain:'urban'});
+  // 'a' answers only opinion; 'b' and 'c' answer both tracks.
+  const rr=[op('o1',{a:sc(1),b:sc(2),c:sc(3)}),op('o2',{a:sc(1),b:sc(3),c:sc(2)}),
+    ur('u1',{b:sc(1),c:sc(2)}),ur('u2',{b:sc(1),c:sc(2)})];
+  const data={rounds:rr};
+  const all=byId(pw.build(data,{roster})), opn=pw.build(data,{roster,track:'public-opinion'});
+  // On All, the opinion-only method is dragged down by the urban questions it never answered.
+  near(all.a.pairwise,50); assert.equal(all.a.answered,'2/4');
+  // On its own track it is ranked on that track's questions alone.
+  const o=byId(opn); near(o.a.pairwise,100); assert.equal(o.a.answered,'2/2');
+  assert.equal(opn.scored_rounds,2); assert.deepEqual(opn.round_ids,['o1','o2']); assert.equal(opn.track,'public-opinion');
+  // Skill and CRPS views use the same filtered set.
+  near(o.b.mean_crps,2.5); near(byId(pw.build(data,{roster,track:'urban'})).b.mean_crps,1);
+  // Opponents are the methods with a scored answer in the track: 'a' is not on the urban board.
+  const reg={...data,entrants:['a','b','c'].map(id=>({entrant_id:id,type:'participant'}))};
+  assert.deepEqual(pw.rosterOf(reg,'mixed','all','urban').map(m=>m.id),['b','c']);
+  assert.deepEqual(pw.rosterOf(reg,'mixed','all').map(m=>m.id),['a','b','c']);
+  const urb=pw.build(reg,{field:'mixed',track:'urban'});
+  assert.equal(urb.methods,2); assert.equal(urb.round_ids.length,2);
+  // Missing answers inside a track still score zero.
+  const miss=byId(pw.build({rounds:[...rr,op('o3',{b:sc(1),c:sc(2)})]},{roster,track:'public-opinion'}));
+  near(miss.a.pairwise,200/3); assert.equal(miss.a.answered,'2/3');
+  // Default is All, unchanged, with no `track` key; unknown tracks are refused.
+  assert.deepEqual(pw.build(data,{roster}),pw.build(data,{roster,track:'all'}));
+  assert.equal('track' in pw.build(data,{roster}),false);
+  assert.throws(()=>pw.build(data,{roster,track:'sports'}),/Unknown track/);
+  // Rounds without a published domain belong to All only.
+  assert.equal(pw.build({rounds:[round('x',{a:sc(1),b:sc(2)})]},{roster,track:'urban'}).scored_rounds,0);
+  // A frozen S0 board is the all-track board; a track view is computed, never the frozen copy.
+  const frozen={entries:[{entrant:'frozen'}]};
+  const closed={rounds:rr.map(r=>({...r,lock_at:'2026-10-01T00:00:00Z'})),season0_main:{phase:'final',frozen_standings:frozen}};
+  assert.deepEqual(pw.build(closed,{scope:'s0'}),frozen);
+  assert.notDeepEqual(pw.build(closed,{scope:'s0',roster,track:'public-opinion'}).entries,frozen.entries);
+  assert.deepEqual(pw.tracks,['all','public-opinion','consumer','attention','elections','urban']);
+}
+// On the published payload, the track boards split the All board's questions exactly.
+{
+  const whole=pw.build(published,{field:'mixed',scope:'all'});
+  const parts=pw.tracks.filter(t=>t!=='all').flatMap(t=>pw.build(published,{field:'mixed',scope:'all',track:t}).round_ids);
+  assert(whole.round_ids.length>0);
+  assert.deepEqual([...parts].sort(),[...whole.round_ids].sort());
+}
 console.log('pairwise calculation, closeout boundaries, identity labels, scopes and rendering pass');
 process.exit(0);
