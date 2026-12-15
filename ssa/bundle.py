@@ -48,7 +48,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-from ssa import batches
+from ssa import batches, scoring
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA_DIR = os.path.join(ROOT, "schema")
@@ -242,6 +242,8 @@ def question_from_round(round_data):
     if round_data.get("scored") is False:
         question["scored"] = False
         question["pilot"] = _require(round_data, "pilot")
+    if scoring.round_rule(round_data) == scoring.GRID21:
+        question["scoring"] = scoring.GRID21
     if target == PROFILE_TARGET_TYPE:
         cells = round_data.get("cells")
         if not cells:
@@ -414,6 +416,8 @@ def _round_shim(question):
     """
     shim = {"round_id": question["round_id"],
             "target_type": question["target_type"]}
+    if "scoring" in question:
+        shim["scoring"] = question["scoring"]
     if question["target_type"] == PROFILE_TARGET_TYPE:
         shim["cells"] = list(question.get("cells") or [])
     if question["target_type"] == RANKING_TARGET_TYPE:

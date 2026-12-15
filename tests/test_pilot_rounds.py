@@ -87,7 +87,7 @@ def _pilot_of(r, rid, pilot=True):
 def test_the_validator_accepts_one_spelling_and_refuses_the_rest():
     with open(os.path.join(ROOT, "questions", "season0.json")) as f:
         base = json.load(f)["rounds"]
-    r = copy.deepcopy(base[-1])
+    r = copy.deepcopy(next(row for row in base if row['round_id'] == 'aaii-2026-09-24'))
     r["round_id"] = "pilot-check-" + r["round_id"][-20:].strip("-")
     r["release_at"] = "2031-01-03T12:00:00Z"
     r["lock_at"] = "2031-01-01T12:00:00Z"

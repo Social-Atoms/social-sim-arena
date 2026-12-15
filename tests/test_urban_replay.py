@@ -160,9 +160,8 @@ def run(r, source, *, lock_now, resolve_now, rights_pending=False,
         scored = dict(r, baselines=row["baselines"])
         board = refresh.build_leaderboard([scored], {r["round_id"]: res})
         got = scored["scores"]["stub"]
-        want = scoring.crps_normal(fc["topline"]["mean"], fc["topline"]["sd"],
-                                   res["value"])
-        ref_crps = scoring.crps_normal(ref["mean"], ref["sd"], res["value"])
+        want = scoring.crps_for_round(fc["topline"], res["value"], r)
+        ref_crps = scoring.crps_for_round(ref, res["value"], r)
         assert got["crps"] == round(want, 4)
         assert got["skill"] == round(scoring.skill(want, ref_crps), 4)
         assert board[0]["entrant"] == "stub"
@@ -263,7 +262,7 @@ def test_nyc311_end_to_end():
 
 
 def test_mta_subway_end_to_end():
-    """Card mta-subway-weekly@v2 on the committed real export (newest day
+    """Card mta-subway-weekly@v3 on the committed real export (newest day
     11-03): the week of 10-26, locked on the weekend download (posted
     through 10-18, the card's D-8), resolved on a download from Saturday
     11-07. MTA's rights are unresolved, so the validator's rights line is
@@ -294,7 +293,7 @@ def test_mta_subway_end_to_end():
 
 
 def test_tsa_checkpoint_end_to_end():
-    """Card tsa-checkpoint-weekly@v2 on the three committed real pages
+    """Card tsa-checkpoint-weekly@v3 on the three committed real pages
     (newest date 11-05): the week of 10-26, locked on a Saturday capture
     posted through 10-24, resolved after Tuesday 11-03 12:00 ET. TSA's
     rights are unresolved; only that validator line is allowed."""
