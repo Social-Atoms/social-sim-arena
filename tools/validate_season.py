@@ -34,6 +34,12 @@ def main(argv=None):
         print(f"FAIL read: {args.path}: {err}", file=sys.stderr)
         return 1
     problems = season.validate_document(document)
+    # Every reviewed round, and every round a candidate would add, names its
+    # season: participants filter on it.  Old rounds files elsewhere in the
+    # repository predate the field, so only this gate requires it.
+    for r in season.rounds_from(document) if isinstance(document, (dict, list)) else []:
+        if isinstance(r, dict) and "season" not in r:
+            problems.append(f"{r.get('round_id', '?')}: missing required field(s): season")
     # A candidate can be coherent by itself and still duplicate a reviewed
     # target under a new id.  Candidate validation therefore runs against the
     # frozen season by default; this is the same merge a human promotion would
