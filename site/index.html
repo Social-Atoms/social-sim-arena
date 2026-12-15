@@ -2655,11 +2655,10 @@ function renderPairwiseBoard(){
   common.setAttribute('aria-pressed',String(overall&&scope==='matched'));
   document.querySelectorAll('#range-seg [data-range]').forEach(b=>b.classList.toggle('on',!(overall&&scope==='matched')&&Number(b.dataset.range)===(window.__range||0)));
   document.querySelectorAll('[data-ranking]').forEach(b=>{const on=b.dataset.ranking===ranking;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
-  // A track button shows only when that track has a comparable question in this window.
+  // Every track button shows (owner decision 2026-12-15), even before the track has a resolved question.
   document.querySelectorAll('#track-seg [data-track]').forEach(b=>{
     const t=b.dataset.track,on=t===(window.__track||'all');
-    let n=1; if(t!=='all'&&overall){ try{ n=window.SSAPairwise.build(data,{field:'mixed',scope,track:t}).scored_rounds; }catch(e){ n=0; } }
-    b.hidden=!on&&!n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));
+    b.hidden=false; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));
   });
   if(!overall)return;
   const body=document.getElementById(pairwise?'pairwise-body':'lb-body');
@@ -2689,11 +2688,12 @@ function renderPairwiseBoard(){
       if(pairwise)return start+'<td class="num">'+entry.pairwise.toFixed(2)+'</td><td class="num">'+entry.answered+'</td></tr>';
       const score=value===null?'·':(value>0?'+':'')+(100*value).toFixed(0);
       return start+'<td class="num skill'+(value>0?' pos':'')+'">'+score+'</td><td class="num">'+(entry.mean_crps===null?'·':entry.mean_crps.toFixed(2))+'</td><td class="num">'+entry.rounds+'</td></tr>';
-    }).join('')||'<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+(board.scope==='matched'?'No resolved question has answers from every selected method yet.':'No resolved question has at least two selected methods yet.')+'</td></tr>';
+    }).join('')||'<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+(track!=='all'&&!board.scored_rounds?'No question in this track has resolved yet.':board.scope==='matched'?'No resolved question has answers from every selected method yet.':'No resolved question has at least two selected methods yet.')+'</td></tr>';
   }catch(error){
     window.__pairwiseBoard=null;window.__standingEntries=[];
-    summary.textContent='Standings unavailable';
-    body.innerHTML='<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+esc(error.message)+'</td></tr>';
+    const t=window.__track||'all';
+    summary.textContent=t!=='all'?(DOMAIN_LABEL[t]||t)+' track':'Standings unavailable';
+    body.innerHTML='<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+(t!=='all'?'No question in this track has resolved yet.':esc(error.message))+'</td></tr>';
   }
 }
 
