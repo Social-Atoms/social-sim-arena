@@ -1046,6 +1046,11 @@ SCE_RELEASES = {
     "2026-09": "2026-10-07",
     "2026-10": "2026-11-09",
     "2026-11": "2026-12-07",
+    # Copied from the NY Fed calendar CSV, "Survey of Consumer Expectations:
+    # Press release and data update" rows (fetched 2026-12-15):
+    # https://www.newyorkfed.org/medialibrary/research/interactives/data/cmdCalendar/cmdCalendar.csv
+    "2026-12": "2027-01-08",
+    "2027-01": "2027-02-08",
 }
 
 # The invariant sentence of the reviewed wording. Each reviewed round appends
