@@ -3,6 +3,10 @@
   PYTHONPATH=. python3 tools/validate_season.py
   PYTHONPATH=. python3 tools/validate_season.py questions/candidates/batch-X.json
 
+A round may be an unscored pilot (`"scored": false` plus a short `"pilot"`
+note, ssa/season.is_pilot): validated like any other round, counted on no
+board.
+
 The command is offline and read-only.  Exit status is non-zero for every
 problem, so the same gate can be used by a maintainer and by CI.
 """
@@ -30,6 +34,12 @@ def main(argv=None):
         print(f"FAIL read: {args.path}: {err}", file=sys.stderr)
         return 1
     problems = season.validate_document(document)
+    # Every reviewed round, and every round a candidate would add, names its
+    # season: participants filter on it.  Old rounds files elsewhere in the
+    # repository predate the field, so only this gate requires it.
+    for r in season.rounds_from(document) if isinstance(document, (dict, list)) else []:
+        if isinstance(r, dict) and "season" not in r:
+            problems.append(f"{r.get('round_id', '?')}: missing required field(s): season")
     # A candidate can be coherent by itself and still duplicate a reviewed
     # target under a new id.  Candidate validation therefore runs against the
     # frozen season by default; this is the same merge a human promotion would
@@ -59,6 +69,11 @@ def main(argv=None):
     print(f"OK semantic validation: {args.path}")
     print(f"  {len(rounds)} rounds; "
           + ", ".join(f"{n} {kind}" for kind, n in shapes.items()))
+    pilots = [r["round_id"] for r in rounds if season.is_pilot(r)]
+    if pilots:
+        # Said out loud: a pilot is a published round that no board counts.
+        print(f"  {len(pilots)} unscored pilot(s), on no board: "
+              + ", ".join(pilots))
     return 0
 
 

@@ -60,6 +60,8 @@ sys.path.insert(0, ROOT)
 
 from ssa import batches                                    # noqa: E402
 from ssa import inventory                                  # noqa: E402
+from ssa.season import CURRENT_SEASON                      # noqa: E402
+from ssa import scoring                                    # noqa: E402
 from ssa import profile_round                             # noqa: E402
 from ssa import ranking_round                              # noqa: E402
 from ssa.adapters import silverbulletin as sb              # noqa: E402
@@ -100,6 +102,24 @@ MIN_REAL_MOVEMENT = 0.0
 # explicit operator override for a reviewed season horizon; it is date-bounded
 # and still writes candidates only, never approved rounds.
 MAX_WEEKS_AHEAD = 8
+
+# The first batch opened under the fixed 21-point quantile grid
+# (ssa/scoring.py, GRID21_*). Every generated round in this batch or later
+# carries `"scoring": "grid21"`: entrants may answer with `quantile_grid`, and
+# every answer -- mean/sd included -- is scored on the same 21 levels. Earlier
+# batches keep the rules they were published under. A ranking round has no
+# distribution to grid and is never marked. Announce at least a week before
+# the batch is published (ssa/batches.published_at).
+GRID21_FIRST_BATCH = "batch-2026-12-14"
+
+
+def mark_scoring(r):
+    """Stamp the round with the scoring rule its batch opens under."""
+    if r.get("target_type") == "ranking_list":
+        return r
+    if batches.batch_of(r["lock_at"]) >= GRID21_FIRST_BATCH:
+        r["scoring"] = scoring.GRID21
+    return r
 
 # Rights state per source, read from the source inventory.
 #
@@ -577,6 +597,7 @@ def candidates(sid, meta, hist, weeks, now, through=None):
         tracker, _, _ = naming(sid)
         out.append({
             "round_id": round_id(sid, release),
+            "season": CURRENT_SEASON,
             "tracker": tracker,
             "series": sid,
             "question": meta.get("question") or meta.get("label") or sid,
@@ -741,6 +762,7 @@ def trends_candidates(rounds, weeks, now, through=None):
             break
         r = {
             "round_id": f"trends-basket-{wk_end.isoformat()}",
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "profile_noun": tpl.get("profile_noun", "brand"),
             "series": tpl["series"],
@@ -859,6 +881,7 @@ def civiqs_profile_candidates(rounds, weeks, now, through=None):
         year, week = rel.date().isocalendar()[:2]
         r = {
             "round_id": CIVIQS_PROFILE_ID.format(year=year, week=week),
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "series": tpl["series"],
             "cells": list(tpl["cells"]),
@@ -977,6 +1000,7 @@ def xtab_candidates(rounds, weeks, now, through=None):
         year, week = rel.date().isocalendar()[:2]
         r = {
             "round_id": XTAB_ID.format(year=year, week=week),
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "profile_noun": tpl.get("profile_noun", "subgroup"),
             "series": tpl["series"],
@@ -1022,6 +1046,11 @@ SCE_RELEASES = {
     "2026-09": "2026-10-07",
     "2026-10": "2026-11-09",
     "2026-11": "2026-12-07",
+    # Copied from the NY Fed calendar CSV, "Survey of Consumer Expectations:
+    # Press release and data update" rows (fetched 2026-12-15):
+    # https://www.newyorkfed.org/medialibrary/research/interactives/data/cmdCalendar/cmdCalendar.csv
+    "2026-12": "2027-01-08",
+    "2027-01": "2027-02-08",
 }
 
 # The invariant sentence of the reviewed wording. Each reviewed round appends
@@ -1131,6 +1160,7 @@ def sce_candidates(rounds, weeks, now, through=None):
         for sid, (suffix, horizon) in SCE_HORIZONS.items():
             out.append({
                 "round_id": f"sce-{this}-{suffix}",
+                "season": CURRENT_SEASON,
                 "tracker": tpl["tracker"],
                 "series": sid,
                 "question": SCE_QUESTION.format(
@@ -1241,6 +1271,7 @@ def wiki_candidates(rounds, weeks, now, through=None):
             break
         r = {
             "round_id": f"wiki-top10-{end.isoformat()}",
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "series": tpl.get("series") or WIKI_SERIES,
             "question": WIKI_QUESTION.format(week=week_phrase(wk_start, end)),
@@ -1420,6 +1451,8 @@ def main():
         refused.extend((sid, why) for sid in SCE_HORIZONS)
     refused.sort(key=lambda x: x[0])
 
+    for r in made:
+        mark_scoring(r)
     made.sort(key=lambda r: (r["lock_at"], r["round_id"]))
     by_batch = collections.defaultdict(list)
     for r in made:
