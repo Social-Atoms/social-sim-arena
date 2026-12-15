@@ -103,6 +103,27 @@ total if all other answers are unchanged. Common selects on observed
 participation, so its results describe that subset, not necessarily the full
 season. The page names the window, denominator, and field size explicitly.
 
+## Tracks
+
+The Overall board has a track selector: All tracks (the default, the board
+described above) or one round `domain` from `ssa/domains.py` — Public opinion,
+Sentiment & expectations, Collective attention, Elections, Urban life. A
+track board is the same pass with one extra filter, applied after the window:
+
+- `N` is the number of comparable questions in that track and window;
+- opponents are the methods with a scored answer in that track, so a method
+  that never answered the track is not on its board;
+- a missing answer inside the track still contributes zero;
+- answers in other tracks count neither for nor against.
+
+Original skill and CRPS use the same filtered questions. The frozen Season 0
+standings are the all-track board; a track view in S0 is computed from the
+published scores and is not part of the certified result. A round without a
+published `domain` belongs to All only. On the site a track button appears
+only when that track has a comparable question in the selected window, and the
+choice is kept in the link as `track=<domain>`. All of this lives in
+`site/pairwise.js` (`build(data, {track})`) and is deterministic.
+
 ## Reproduce without network or paid calls
 
 ```sh
