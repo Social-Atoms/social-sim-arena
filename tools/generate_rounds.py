@@ -60,6 +60,7 @@ sys.path.insert(0, ROOT)
 
 from ssa import batches                                    # noqa: E402
 from ssa import inventory                                  # noqa: E402
+from ssa.season import CURRENT_SEASON                      # noqa: E402
 from ssa import scoring                                    # noqa: E402
 from ssa import profile_round                             # noqa: E402
 from ssa import ranking_round                              # noqa: E402
@@ -596,6 +597,7 @@ def candidates(sid, meta, hist, weeks, now, through=None):
         tracker, _, _ = naming(sid)
         out.append({
             "round_id": round_id(sid, release),
+            "season": CURRENT_SEASON,
             "tracker": tracker,
             "series": sid,
             "question": meta.get("question") or meta.get("label") or sid,
@@ -760,6 +762,7 @@ def trends_candidates(rounds, weeks, now, through=None):
             break
         r = {
             "round_id": f"trends-basket-{wk_end.isoformat()}",
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "profile_noun": tpl.get("profile_noun", "brand"),
             "series": tpl["series"],
@@ -878,6 +881,7 @@ def civiqs_profile_candidates(rounds, weeks, now, through=None):
         year, week = rel.date().isocalendar()[:2]
         r = {
             "round_id": CIVIQS_PROFILE_ID.format(year=year, week=week),
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "series": tpl["series"],
             "cells": list(tpl["cells"]),
@@ -996,6 +1000,7 @@ def xtab_candidates(rounds, weeks, now, through=None):
         year, week = rel.date().isocalendar()[:2]
         r = {
             "round_id": XTAB_ID.format(year=year, week=week),
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "profile_noun": tpl.get("profile_noun", "subgroup"),
             "series": tpl["series"],
@@ -1150,6 +1155,7 @@ def sce_candidates(rounds, weeks, now, through=None):
         for sid, (suffix, horizon) in SCE_HORIZONS.items():
             out.append({
                 "round_id": f"sce-{this}-{suffix}",
+                "season": CURRENT_SEASON,
                 "tracker": tpl["tracker"],
                 "series": sid,
                 "question": SCE_QUESTION.format(
@@ -1260,6 +1266,7 @@ def wiki_candidates(rounds, weeks, now, through=None):
             break
         r = {
             "round_id": f"wiki-top10-{end.isoformat()}",
+            "season": CURRENT_SEASON,
             "tracker": tpl["tracker"],
             "series": tpl.get("series") or WIKI_SERIES,
             "question": WIKI_QUESTION.format(week=week_phrase(wk_start, end)),
