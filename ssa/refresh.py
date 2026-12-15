@@ -30,8 +30,8 @@ from . import ranking_round
 from . import season as season_rules
 from . import series as series_registry
 from . import task_registry
-from . import urban
 from . import season0
+from . import urban
 from . import entrant_status
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

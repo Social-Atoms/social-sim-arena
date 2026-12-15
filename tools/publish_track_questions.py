@@ -4,12 +4,14 @@ Uses the production round builder. No provider, participant or network call is
 made. Existing forecasts, scores and resolutions are retained.
 """
 import json
+from datetime import date
 from pathlib import Path
+import re
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from ssa import domains, refresh, season, series, task_registry, urban
-from ssa.adapters import bls_cpi, ecbcs, sce
+from ssa import domains, provenance, refresh, season, series, task_registry, urban
+from ssa.adapters import aaii, bls_cpi, ecbcs, sce
 
 
 def publish(path=ROOT / 'site/data.json'):
@@ -19,10 +21,20 @@ def publish(path=ROOT / 'site/data.json'):
     data = json.loads(original)
     lines = original.splitlines()
     indent = len(lines[1]) - len(lines[1].lstrip()) if len(lines) > 1 else 1
+    prior = {r['round_id']: r for r in data['rounds']}
     definitions = [r for r in document['rounds'] if 'consumer' in r or
                    domains.domain_of(r['series'], strict=False) == 'urban' or
-                   r['series'] in ('ec_cci_eu', 'ec_cci_ea')]
+                   r['series'] in ('ec_cci_eu', 'ec_cci_ea') or
+                   (r['series'] == 'aaii_bull_bear_spread' and r.get('observation_date'))]
     histories = dict(data.get('charts', {}))
+    if any(r['series'] == 'aaii_bull_bear_spread' for r in definitions):
+        body, evidence = provenance.current('aaii', expected_url=aaii.URL)
+        anchor = re.search(r'parsed against the response\'s own date (\d{4}-\d{2}-\d{2})',
+                           evidence.get('note', ''))
+        if anchor is None:
+            raise ValueError('AAII vintage has no response-date parsing anchor')
+        histories['aaii_bull_bear_spread'] = aaii.to_series(
+            aaii.parse(body.decode('utf-8'), date.fromisoformat(anchor[1])))
     for sid in series.URBAN_SERIES:
         spec = series.SERIES[sid]
         rule = urban.get(spec['source'])
@@ -36,7 +48,6 @@ def publish(path=ROOT / 'site/data.json'):
     european = ecbcs.history(fetch=False)
     for geo in ('EU', 'EA'):
         histories['ec_cci_' + geo.lower()] = ecbcs.to_series(european, geo)
-    prior = {r['round_id']: r for r in data['rounds']}
     resolved = {rid: row['resolution'] for rid,row in prior.items() if row.get('resolution')}
     rows, _ = refresh.build_rounds({'rounds':definitions}, histories, resolved, refresh.now_utc())
     for row in rows:

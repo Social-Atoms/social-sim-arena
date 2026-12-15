@@ -9,6 +9,7 @@ import glob
 import json
 import os
 import sys
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -59,24 +60,22 @@ def test_every_urban_entry_names_its_card_and_the_series_agree():
     ok(test_every_urban_entry_names_its_card_and_the_series_agree)
 
 
-def test_the_committed_archives_build_and_missing_ones_build_empty():
+def test_the_committed_archives_build():
     built = {}
     for sid in series.URBAN_SERIES:
         spec = series.SERIES[sid]
         built[sid] = urban.get(spec["source"]).history(dict(spec, sid=sid))
-    # Seattle, NYC 311 and TSA have a real capture committed under sources/.
     for sid in ("seattle_calls_weekly", "nyc311_requests_weekly",
-                "tsa_checkpoint_weekly"):
+                "tsa_checkpoint_weekly", "mta_subway_weekly"):
         h = built[sid]
         assert len(h) >= 30, (sid, len(h))
         assert all(h[i]["date"] < h[i + 1]["date"] for i in range(len(h) - 1))
         assert all(isinstance(p["value"], float) and p["value"] > 0 for p in h)
-    # Manual MTA has no capture; LTA's verified August–October 2026 files stay
-    # first, and the monthly fetch appends later months after them.
-    assert built["mta_subway_weekly"] == []
+    # LTA's verified August–October 2026 files stay first; the monthly
+    # fetch appends later months after them.
     assert [p["value"] for p in built["sg_pv_train_ew24ns1_weekday_tapin"]][:3] == [71875.0, 71040.0, 71262.0]
     assert [p["value"] for p in built["sg_pv_bus_22009_weekday_tapin"]][:3] == [66079.0, 64578.0, 63827.0]
-    ok(test_the_committed_archives_build_and_missing_ones_build_empty)
+    ok(test_the_committed_archives_build)
 
 
 def test_build_all_takes_injected_rows_and_never_fails_on_an_empty_archive():
@@ -84,8 +83,8 @@ def test_build_all_takes_injected_rows_and_never_fails_on_an_empty_archive():
     series.SERIES = {k: v for k, v in saved.items() if v.get("archive_pending")}
     try:
         given = [{"date": "2026-11-01", "value": 5.0}]
-        out = series.build_all({"seattle_cad": {"seattle_calls_weekly": given},
-                                "mta_daily": {}})
+        with patch("ssa.adapters.mta_daily.load_fetches", return_value={}):
+            out = series.build_all({"seattle_cad": {"seattle_calls_weekly": given}})
         assert out["seattle_calls_weekly"] == given
         assert out["mta_subway_weekly"] == []
         assert set(out) == set(series.SERIES)
@@ -233,10 +232,10 @@ def test_the_round_must_name_the_zero_point_the_card_computes():
     ok(test_the_round_must_name_the_zero_point_the_card_computes)
 
 
-def test_every_rounds_file_passes_the_real_validator_but_for_two_rights():
+def test_every_rounds_file_passes_the_real_validator():
     """With the series registered and the source schedules in place, every
-    proposed round is publishable against the reviewed season except MTA's
-    and TSA's, whose rights verdicts wait on a maintainer."""
+    proposed round is publishable against the reviewed season. MTA and TSA
+    were the two exceptions until their rights were granted on 2026-11-15."""
     with open(os.path.join(ROOT, "questions", "season0.json")) as f:
         reviewed = season.rounds_from(json.load(f))
     seen = {r["round_id"]: r for r in reviewed}
@@ -246,11 +245,8 @@ def test_every_rounds_file_passes_the_real_validator_but_for_two_rights():
         else:
             seen[r["round_id"]] = r
     problems = season.validate_document({"rounds": list(seen.values())})
-    left = {p.split(":")[0] for p in problems}
-    assert all("rights are 'unresolved'" in p for p in problems), problems
-    assert {rid.rsplit("-", 3)[0] for rid in left} == {"mta-subway", "tsa-weekly"}, left
-    assert len(left) == 12
-    ok(test_every_rounds_file_passes_the_real_validator_but_for_two_rights)
+    assert problems == [], problems
+    ok(test_every_rounds_file_passes_the_real_validator)
 
 
 if __name__ == "__main__":
