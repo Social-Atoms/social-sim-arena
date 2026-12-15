@@ -23,6 +23,11 @@ REQUIRED = (
     "round_id", "tracker", "series", "question", "unit", "release_at",
     "release_estimated", "lock_at", "resolve", "target_type",
 )
+# The season a newly added round belongs to.  Season 0 is the 186 rounds
+# published through the Season 0 close; every round added since (the #271
+# Market and Urban batch onward) is Season 1.  `season` is a label for
+# participants and leaderboards; it changes no lock, resolution or score.
+CURRENT_SEASON = 1
 STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 
 # These targets are not registry time series.  They still have an audited
@@ -365,6 +370,11 @@ def validate_document(document):
             continue
         if not isinstance(round_data["release_estimated"], bool):
             problems.append(f"{rid}: release_estimated must be true or false")
+        if "season" in round_data and (
+                not isinstance(round_data["season"], int)
+                or isinstance(round_data["season"], bool)
+                or not 0 <= round_data["season"] <= CURRENT_SEASON):
+            problems.append(f"{rid}: season must be an integer from 0 to {CURRENT_SEASON}")
         for key in ("round_id", "tracker", "series", "question", "unit", "resolve"):
             if not isinstance(round_data[key], str) or not round_data[key].strip():
                 problems.append(f"{rid}: `{key}` must be a non-empty string")
