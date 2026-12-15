@@ -653,6 +653,13 @@ def build_rounds(season, series, resolved, now, ranking_obs=None):
         if len(hist) >= 3:
             target = r["release_at"][:10]
             row["baselines"] = baselines.all_baselines(hist, target)
+            # Season 1+: where persistence is only a displayed null (the
+            # round ranks on its own reference), give it a measured sd
+            # instead of 1.5, which is a point forecast on a count.
+            if (r.get("season", 0) >= 1
+                    and baselines.zero_point_name(r) != "persistence"):
+                row["baselines"]["persistence"] = \
+                    baselines.persistence_measured(hist)
             row["scoreable"] = True
             attach_zero_point(row, r, hist, now)
         else:
