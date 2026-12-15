@@ -24,6 +24,19 @@ def persistence(history, sd=1.5):
     return {"mean": round(last, 2), "sd": sd, "method": "persistence"}
 
 
+def persistence_measured(history, n=13, min_sd=1.5):
+    """Persistence whose sd is measured, not assumed: the root mean square of
+    the series' own last n one-step changes (floor min_sd). The fixed 1.5
+    suits poll percentages; on a ridership count of ~1e7 it is a point
+    forecast. Used only on Season 1+ rounds whose zero point is another
+    reference, so no skill denominator changes (ssa/refresh.build_rounds)."""
+    vals = [p["value"] for p in history]
+    steps = [b - a for a, b in zip(vals, vals[1:])][-n:]
+    sd = max(rms(steps), min_sd) if steps else min_sd
+    return {"mean": round(vals[-1], 2), "sd": round(sd, 2),
+            "method": "persistence", "spread": f"rms_step_{len(steps)}"}
+
+
 def trend(history, target_date, lookback=8, min_sd=1.0, max_horizon_days=21):
     """OLS over the last `lookback` points, evaluated at target_date.
 
