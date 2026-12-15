@@ -206,7 +206,7 @@ def test_seattle_calls_end_to_end():
     exactly as v4 says, and the round resolves but is never scored. The first
     capture under the v4 window supports it (tests/test_seattle_cad.py)."""
     real = seattle_cad.load_fetches()
-    key = sorted(real)[-1]
+    key = "2026-11-08"   # the capture the docstring replays; newer ones land weekly
     template = {"tracker": "seattle_cad", "series": "seattle_calls_weekly",
                 "question": series.SERIES["seattle_calls_weekly"]["question"],
                 "unit": series.SERIES["seattle_calls_weekly"]["unit"],
@@ -239,7 +239,7 @@ def test_nyc311_end_to_end():
     10-24, resolved after Tuesday 11-10 12:00 ET on a fresh capture whose
     truth time is after Monday 18:00 ET."""
     real = nyc311.load_fetches()
-    key = sorted(real)[-1]
+    key = "2026-11-09"   # the capture the docstring replays; newer ones land weekly
     template = proposed("nyc-311-requests")[0]
     r = replay_round(template, "nyc311-2026-11-01", "nyc311")
     w = date(2026, 10, 26)
