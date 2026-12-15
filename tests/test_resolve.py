@@ -49,6 +49,17 @@ def test_refuses_when_no_new_release_has_landed():
     assert "has not published since the lock" in why, why
 
 
+def test_a_named_observation_never_uses_an_adjacent_release():
+    r = dict(_round(), observation_date="2026-08-13")
+    series = _series([("2026-08-06", 1), ("2026-08-20", 2)])
+    now = T("2026-08-21T00:00:00Z")
+    assert resolve.resolve_round(r, series, now) == (None, "no archived s result for 2026-08-13")
+    series["s"].insert(1, {"date": "2026-08-13", "value": 3})
+    result, why = resolve.resolve_round(r, series, now)
+    assert why is None
+    assert (result["observed_date"], result["value"]) == ("2026-08-13", 3)
+
+
 def test_monthly_label_dates_do_not_confuse_the_answer():
     """Michigan's August value is dated 2026-08-01 and published on the 14th,
     so it sorts before a 2026-08-12 lock while not existing at lock time.

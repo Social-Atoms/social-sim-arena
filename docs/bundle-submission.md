@@ -105,11 +105,11 @@ question, and the intake refuses it rather than reshaping it.
 
 Rules the schema enforces:
 
-- **A distribution, not a point.** `mean` plus a strictly positive `sd`, scored
-  with CRPS. Quantile sets are not accepted: with levels chosen by the entrant,
-  the score rewarded which levels were reported rather than the forecast. A point guess
-  is refused: CRPS on a spike is just absolute error, and a forecaster who never
-  states an uncertainty cannot be told apart from one who is always sure.
+- Use `mean` and a strictly positive `sd` for a distribution. A question with
+  `"scoring": "grid21"` also accepts `quantile_grid` in each distribution block.
+  Supply 21 finite, non-decreasing values for the fixed levels `(i - 0.5) / 21`,
+  with `i` from 1 to 21. The server scores both formats on those levels. A
+  point estimate or quantiles at custom levels will be rejected.
 - **A profile carries every declared cell and only those.** The energy score is
   a norm over the whole vector, so a profile with a hole has no score.
 - **A fixed-basket ranking is a permutation.** Exactly `ranking_length` items,
