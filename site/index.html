@@ -238,6 +238,7 @@ body.resizing-panels,body.resizing-panels *{cursor:col-resize!important;user-sel
 .lbcontrols[hidden],#pairwise-table[hidden],#legacy-leaderboard[hidden],#pairwise-summary[hidden]{display:none;}
 .lbcontrols .seg{flex-wrap:wrap;}
 .lbcontrols .seg button{font-size:11px;padding:4px 7px;}
+#track-seg button[hidden]{display:none;}
 #pairwise-summary{margin:0;padding:0 16px 8px;font-size:12px;color:var(--mut);}
 #pairwise-table{table-layout:fixed;}
 #pairwise-table col.pairwise-col{width:90px;}
@@ -739,7 +740,7 @@ table.ent td a.row{color:inherit;text-decoration:none;}
         <div class="panel-resizer" data-panel-resizer="tasks" role="separator" tabindex="0" aria-label="Resize tasks" aria-orientation="vertical" aria-controls="task-panel" title="Drag to resize · double-click to reset"></div>
         <section class="taskview" id="benchmark-panel">
           <div class="taskhead">
-            <aside class="season-closeout" aria-label="Season 0 closeout"><strong>Season 0 closes November 15 at 22:00 Beijing / 14:00 UTC.</strong> The last three YouGov questions close then. A preliminary ranking follows; remaining Season 0 questions continue to settle, including election results after official certification. Final rankings follow organizer review. Later questions and submissions remain in All. <span id="season0-settlement"></span></aside>
+            <aside class="season-closeout" aria-label="Season status"><strong>Season 1 runs December 16, 2026 to February 9, 2027.</strong> New this season: the Urban Track, quantile-grid answers and per-track ranking; see <a href="docs.html#season-1-changes">what changed</a>. Season 0 questions continue to settle, including election results after official certification; final Season 0 rankings follow organizer review. <span id="season0-settlement"></span></aside>
             <div class="eyebrow page-eyebrow" id="task-eyebrow">BENCHMARK OVERVIEW</div>
             <div class="task-picker" id="task-picker">
               <h2 class="page-title"><button type="button" class="task-trigger" id="task-trigger" aria-expanded="false" aria-controls="task-pop" aria-haspopup="listbox" title="Choose a task"><span id="task-title">Overall</span><span class="task-trigger-count" id="task-trigger-count"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg></button></h2>
@@ -780,6 +781,7 @@ table.ent td a.row{color:inherit;text-decoration:none;}
           <button type="button" data-ranking="pairwise" class="on" aria-label="Pairwise win rate" aria-describedby="pairwise-help" aria-pressed="true">Pairwise win rate<span class="th-help" id="pairwise-help" role="tooltip">For each question: wins + half of ties, divided by submitted opponents. Average equally across questions, on a 0–100 scale. Missing answers score zero; questions with fewer than two methods are excluded. Higher is better.</span></button>
           <button type="button" data-ranking="skill" aria-pressed="false">Original skill</button>
         </div>
+        <div class="seg mini" id="track-seg" role="group" aria-label="Leaderboard track"><button type="button" data-track="all" class="on" aria-pressed="true">All tracks<span class="th-help" role="tooltip">A track ranks only that track's questions: its own question count and its own opponents. Missing answers in the track still score zero; answers in other tracks do not count for or against.</span></button><button type="button" data-track="public-opinion" aria-pressed="false">Public opinion</button><button type="button" data-track="consumer" aria-pressed="false">Sentiment &amp; expectations</button><button type="button" data-track="attention" aria-pressed="false">Collective attention</button><button type="button" data-track="elections" aria-pressed="false">Elections</button><button type="button" data-track="urban" aria-pressed="false">Urban life</button></div>
       </div>
       <p id="pairwise-summary" aria-live="polite"></p>
       <div class="scroll">
@@ -2417,12 +2419,13 @@ function renderTaskChart(key){
     showUnits(false,true,true); rangeSeg.style.display='';
     const unit=window.__unitAgg||(window.__ranking==='skill'?'arena':'pairwise'); mark(unit);
     const scope=window.__pairwiseScope||(window.__board==='s0'?'s0':'all');
-    const board=window.SSAPairwise.build(data,{field:'mixed',scope}),traj=board.trajectory;
+    const track=window.__track||'all';
+    const board=window.SSAPairwise.build(data,{field:'mixed',scope,track}),traj=board.trajectory;
     if(traj.length){
       ensurePick(traj);
       const names={}; board.entries.forEach(e=>names[e.entrant]=e.name===e.entrant?forecasterName(e.entrant,data):e.name);
       window.__matched=board.scored_rounds+' questions resolved';
-      window.__caption='<span class="replay-tag">'+({all:'ALL',s0:'S0',matched:'COMMON'}[scope])+'</span> · '+(unit==='pairwise'?'Pairwise win rate · running mean across all selected questions; missing answers score zero':unit==='arena'?'Original skill · running mean across answered questions':'CRPS · running mean across answered number questions')+' · '+board.scored_rounds+' resolved questions';
+      window.__caption='<span class="replay-tag">'+({all:'ALL',s0:'S0',matched:'COMMON'}[scope])+'</span> · '+(track!=='all'?esc(DOMAIN_LABEL[track]||track)+' track · ':'')+(unit==='pairwise'?'Pairwise win rate · running mean across all selected questions; missing answers score zero':unit==='arena'?'Original skill · running mean across answered questions':'CRPS · running mean across answered number questions')+' · '+board.scored_rounds+' resolved questions';
       aggChart(traj,names,unit); renderLegend(trajIds(traj),names);
     } else if(scope==='all'&&unit!=='pairwise'&&!hasLive&&(bt.trajectory||[]).length>=2){
       scoreView(bt.trajectory,false,unit);
@@ -2652,6 +2655,11 @@ function renderPairwiseBoard(){
   common.setAttribute('aria-pressed',String(overall&&scope==='matched'));
   document.querySelectorAll('#range-seg [data-range]').forEach(b=>b.classList.toggle('on',!(overall&&scope==='matched')&&Number(b.dataset.range)===(window.__range||0)));
   document.querySelectorAll('[data-ranking]').forEach(b=>{const on=b.dataset.ranking===ranking;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});
+  // Every track button shows (owner decision 2026-12-15), even before the track has a resolved question.
+  document.querySelectorAll('#track-seg [data-track]').forEach(b=>{
+    const t=b.dataset.track,on=t===(window.__track||'all');
+    b.hidden=false; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));
+  });
   if(!overall)return;
   const body=document.getElementById(pairwise?'pairwise-body':'lb-body');
   const summary=document.getElementById('pairwise-summary');
@@ -2659,10 +2667,11 @@ function renderPairwiseBoard(){
   if(closeout) closeout.textContent=meta.phase ? ({ongoing:'Answering open',preliminary:'Preliminary rankings — settlement continues',final:'Final rankings approved'}[meta.phase]||'')+' · '+(meta.settled_rounds||0)+' settled · '+(meta.pending_count||0)+' pending.' : '';
   if(closeout) for(const [stage,url] of Object.entries(meta.snapshots||{})){ const link=document.createElement('a'); link.href=url; link.textContent=' '+stage+' snapshot'; closeout.appendChild(link); }
   try{
-    const board=window.SSAPairwise.build(data,{field:'mixed',scope});
+    const track=window.__track||'all';
+    const board=window.SSAPairwise.build(data,{field:'mixed',scope,track});
     window.__pairwiseBoard=board;
     const labels={all:'All history',s0:'S0 · '+board.since.slice(0,10)+' to '+board.until.slice(0,10),matched:'Common submissions'};
-    summary.textContent=labels[board.scope]+' · '+board.scored_rounds+' questions · '+board.methods+' methods';
+    summary.textContent=labels[board.scope]+(track!=='all'?' · '+(DOMAIN_LABEL[track]||track)+' track':'')+' · '+board.scored_rounds+' questions · '+board.methods+' methods';
     document.getElementById('lb-title').textContent=pairwise?'Pairwise win rate':'Original skill';
     document.getElementById('lb-note').textContent=pairwise
       ?'Pairwise win rate: the percentage of submitted opponents beaten per question, with ties worth half a win. Questions have equal weight; missing answers score zero; questions with fewer than two methods are excluded. Both metrics use the same methods and question window. All includes pre-registration gaps. S0 and Common use the fixed 24-method Season 0 cohort; later methods enter All only. Common uses only questions every active cohort method answered. Anonymous A1–A6 form one All-only team, using A1 first then A2 through A6. The chart retains its Skill/CRPS history.'
@@ -2679,11 +2688,12 @@ function renderPairwiseBoard(){
       if(pairwise)return start+'<td class="num">'+entry.pairwise.toFixed(2)+'</td><td class="num">'+entry.answered+'</td></tr>';
       const score=value===null?'·':(value>0?'+':'')+(100*value).toFixed(0);
       return start+'<td class="num skill'+(value>0?' pos':'')+'">'+score+'</td><td class="num">'+(entry.mean_crps===null?'·':entry.mean_crps.toFixed(2))+'</td><td class="num">'+entry.rounds+'</td></tr>';
-    }).join('')||'<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+(board.scope==='matched'?'No resolved question has answers from every selected method yet.':'No resolved question has at least two selected methods yet.')+'</td></tr>';
+    }).join('')||'<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+(track!=='all'&&!board.scored_rounds?'No question in this track has resolved yet.':board.scope==='matched'?'No resolved question has answers from every selected method yet.':'No resolved question has at least two selected methods yet.')+'</td></tr>';
   }catch(error){
     window.__pairwiseBoard=null;window.__standingEntries=[];
-    summary.textContent='Standings unavailable';
-    body.innerHTML='<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+esc(error.message)+'</td></tr>';
+    const t=window.__track||'all';
+    summary.textContent=t!=='all'?(DOMAIN_LABEL[t]||t)+' track':'Standings unavailable';
+    body.innerHTML='<tr><td colspan="'+(pairwise?4:5)+'" style="padding:18px;color:var(--mut);">'+(t!=='all'?'No question in this track has resolved yet.':esc(error.message))+'</td></tr>';
   }
 }
 
@@ -3222,6 +3232,7 @@ function chartUrlState(){
     if(window.__ranking==='skill') p.set('ranking','skill');
     const defaultScope=window.__board==='s0'?'s0':'all';
     if(window.__pairwiseScope&&window.__pairwiseScope!==defaultScope) p.set('pw',window.__pairwiseScope);
+    if(window.__track&&window.__track!=='all') p.set('track',window.__track);
   }
   if(window.__data && modelPicker.ids && modelPicker.ids.length){
     const hidden = window.__hidden || new Set(), keep = defaultKeep(window.__data);
@@ -3261,6 +3272,7 @@ function applyHash(){
     window.__board = span; if(typeof setRange==='function') setRange(SPAN_TO_RANGE[span]||0);
     window.__ranking=q.get('ranking')==='skill'?'skill':'pairwise';
     window.__pairwiseScope=['all','s0','matched'].includes(q.get('pw'))?q.get('pw'):(span==='s0'?'s0':'all');
+    window.__track=window.SSAPairwise&&window.SSAPairwise.tracks.includes(q.get('track'))?q.get('track'):'all';
     const unit = q.get('unit');
     window.__unitAgg=['pairwise','arena','crps'].includes(unit)?unit:(window.__ranking==='skill'?'arena':'pairwise');
     window.__unitSer=['arena','crps','level'].includes(unit)?unit:'arena';
@@ -3367,6 +3379,10 @@ function setRanking(ranking){
   if(window.__data){ setTab(window.__tab||'agg'); renderBoard(window.__board||'all'); }
 }
 document.querySelectorAll('[data-ranking]').forEach(b=>b.onclick=()=>setRanking(b.dataset.ranking));
+document.querySelectorAll('#track-seg [data-track]').forEach(b=>b.onclick=()=>{
+  window.__track=b.dataset.track;
+  if(window.__data){ setTab(window.__tab||'agg'); renderBoard(window.__board||'all'); }
+});
 document.getElementById('common-questions').onclick=()=>{window.__pairwiseScope='matched';if(window.__data){setTab(window.__tab||'agg');renderBoard(window.__board||'all');}};
 function setChartUnit(unit){
   const tab = window.__tab || 'agg';

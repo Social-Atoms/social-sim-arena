@@ -50,6 +50,13 @@
     return (meta.since || SEASON0_SINCE) <= (r.lock_at || '') &&
       (r.lock_at || '') <= (meta.until || SEASON0_UNTIL);
   }
+  // Tracks are the published `domain` of each round (ssa/domains.py). 'all'
+  // is today's board. A track board re-runs the same pass over that track's
+  // questions only: its own N, its own opponents, missing answers still zero.
+  const TRACKS = Object.freeze(['all', 'public-opinion', 'consumer', 'attention', 'elections', 'urban']);
+  function inTrack(r, track) {
+    return !track || track === 'all' || r.domain === track;
+  }
   function isFoundingEntrant(id) {
     return id === 'vac-combined' || FOUNDING_ENTRANTS.includes(id);
   }
@@ -63,11 +70,12 @@
     return Number.isFinite(value) && value >= 0 ? value : null;
   }
 
-  function rosterOf(data, field, scope = 'all') {
+  function rosterOf(data, field, scope = 'all', track = 'all') {
     const registered = new Map((data.entrants || []).map(e => [e.entrant_id, e]));
     const answered = new Set();
     for (const r of data.rounds || []) {
       if (scope === 's0' && !inSeason0(r, data)) continue;
+      if (!inTrack(r, track)) continue;
       if (r.status && r.status !== 'resolved') continue;
       for (const [id, score] of Object.entries(r.scores || {})) {
         if (lossOf(score) !== null) answered.add(id);
@@ -108,13 +116,16 @@
   function build(data, options) {
     options = options || {};
     const field = options.field || 'mixed', scope = options.scope || 'all';
+    const track = options.track || 'all';
     if (!['mixed', 'external'].includes(field) || !['all', 's0', 'matched'].includes(scope)) {
       throw new Error('Unknown pairwise field or question window');
     }
+    if (!TRACKS.includes(track)) throw new Error('Unknown track: ' + track);
     const closed = data.season0_main || {};
-    if(scope === 's0' && field === 'mixed' && closed.phase === 'final' && closed.frozen_standings)
+    // The frozen S0 standings are the all-track board; a track view is computed.
+    if(scope === 's0' && field === 'mixed' && track === 'all' && closed.phase === 'final' && closed.frozen_standings)
       return JSON.parse(JSON.stringify(closed.frozen_standings));
-    const roster = options.roster || rosterOf(data, field, scope);
+    const roster = options.roster || rosterOf(data, field, scope, track);
     const ids = roster.map(m => m.id), accounts = roster.flatMap(m => m.members || [m.id]);
     if (new Set(ids).size !== ids.length || new Set(accounts).size !== accounts.length) {
       throw new Error('An account cannot occupy two comparison slots');
@@ -131,6 +142,7 @@
     for (const r of rounds) {
       if (!r.scores || (r.status && r.status !== 'resolved')) continue;
       if (scope === 's0' && !inSeason0(r, data)) continue;
+      if (!inTrack(r, track)) continue;
       if (seen.has(r.round_id)) throw new Error('Duplicate scored question: ' + r.round_id);
       seen.add(r.round_id);
       const scores = new Map();
@@ -190,8 +202,11 @@
       if (rankValue - entries[i].pairwise > 1e-9) { rank = i + 1; rankValue = entries[i].pairwise; }
       entries[i].rank = rank;
     }
-    return {field, scope, since, until, entries, trajectory, scored_rounds: n, round_ids: roundIds,
+    const board = {field, scope, since, until, entries, trajectory, scored_rounds: n, round_ids: roundIds,
       comparable_rounds: candidates.length, excluded_rounds: excluded, methods: roster.length};
+    // `track` appears only off the default, so the All board is unchanged.
+    if (track !== 'all') board.track = track;
+    return board;
   }
-  return {build, lossOf, rosterOf, external: EXTERNAL, season0Methods: SEASON0_METHODS, inSeason0, isFoundingEntrant, foundingEntrants: FOUNDING_ENTRANTS};
+  return {build, lossOf, rosterOf, tracks: TRACKS, inTrack, external: EXTERNAL, season0Methods: SEASON0_METHODS, inSeason0, isFoundingEntrant, foundingEntrants: FOUNDING_ENTRANTS};
 });

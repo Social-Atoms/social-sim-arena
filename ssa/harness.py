@@ -2335,10 +2335,15 @@ def _distribution(mean, sd, where=""):
     # honest count forecast, which is exactly what happened when sd was
     # capped at 50: models answered the Trump pageview round sensibly and
     # the harness threw their answers away. Calibration is CRPS's job; an
-    # absurd sd punishes its own score, not the pipeline.
-    if not (0 < sd <= 1e6):
+    # absurd sd punishes its own score, not the pipeline. The ceilings match
+    # schema/agent-api-response.schema.json (sd <= 1e9): Urban rounds count
+    # riders per week (MTA ~2.8e7, TSA ~1.6e7, CTA ~1.4e7 a month), where an
+    # honest sd is in the millions. A 1e6 ceiling here and in
+    # forecast.schema.json refused the reference forecasts for those rounds
+    # and stopped every refresh commit (2026-12-15).
+    if not (0 < sd <= 1e9):
         raise ValueError(f"{at}sd out of schema range: {sd}")
-    if abs(mean) > 1e7:
+    if abs(mean) > 1e10:
         raise ValueError(f"{at}implausible mean: {mean}")
     # Stored as answered. Both values used to be rounded to two decimals, which
     # is a silent edit to somebody's forecast and, for `sd`, an edit that
@@ -2366,7 +2371,7 @@ def _grid(values, where=""):
         if isinstance(v, bool) or not isinstance(v, (int, float)):
             raise ValueError(f"{at}quantile_grid values must be numbers")
         v = float(v)
-        if not (v == v and abs(v) <= 1e7):
+        if not (v == v and abs(v) <= 1e10):
             raise ValueError(f"{at}quantile_grid value out of range: {v}")
         out.append(v)
     if any(b < a for a, b in zip(out, out[1:])):
