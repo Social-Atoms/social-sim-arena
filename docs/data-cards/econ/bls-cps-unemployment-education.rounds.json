@@ -1,0 +1,104 @@
+{
+  "note": "Proposed rounds for card bls-cps-unemployment-education@v1 (sha256 916ec51c417b4a275638d5bbf20db11751e2bf2e05260ec2bca0e442cd47c946), for a later question batch: not in any season file. Status in_review: open questions 1 (profile vs four scalar rounds) and 2 (first lock) must be settled first. First proposed lock 2027-02-03 (January 2027 data); the December 2026 round (release 2027-01-08, lock 2027-01-06T13:30:00Z) is left out because main is not expected before about 2027-01-05 (lesson 7). Release dates are release_estimated true until a person copies them from bls.gov (403 to scripts). Needs a per-cell zero_point in profile_round.py (card, Scoring).",
+  "rounds": [
+    {
+      "round_id": "cps-edu-2027-01",
+      "tracker": "bls_cps",
+      "profile_noun": "education group",
+      "series": "cps_unemp_edu_lt_hs",
+      "cells": [
+        "cps_unemp_edu_lt_hs",
+        "cps_unemp_edu_hs",
+        "cps_unemp_edu_some_college",
+        "cps_unemp_edu_ba_plus"
+      ],
+      "question": "US Bureau of Labor Statistics, Current Population Survey (Employment Situation, Table A-4): for January 2027, what seasonally adjusted unemployment rate will BLS first publish for US civilian adults aged 25 and over in each of four education groups: less than a high school diploma; high school graduates, no college; some college or associate degree; bachelor's degree and higher? Forecast all four; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-01 to 2025-09): less than HS 0.31/0.35, HS 0.19/0.09, some college 0.11/0.13, bachelor's+ 0.10/0.00. The reference, each group's previous month, has missed by 0.11 (bachelor's+) to 0.47 (less than HS) points on average since 2023. The release is expected 2027-02-05 at 08:30 ET (date from secondary copies of the BLS calendar; bls.gov was not readable here).",
+      "unit": "percent of the group's civilian labour force, seasonally adjusted",
+      "release_at": "2027-02-05T13:30:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-03T13:30:00Z",
+      "resolve": "for each of the four cells, the January 2027 value of LNS14027659, LNS14027660, LNS14027689, LNS14027662, as published (one decimal), in the first BLS Public Data API response archived under sources/bls_cps_edu/ at or after the 08:30 ET release whose newest period is 2027-01 for all four; later revisions, including the January seasonal re-estimation, never change it. A cell missing, '-' or outside 0-100 holds the round; no valid capture by release + 7 days, a cancelled month, or a release delayed past release + 45 days cancels it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persist_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 3,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 16
+        },
+        "target": "2027-01"
+      }
+    },
+    {
+      "round_id": "cps-edu-2027-02",
+      "tracker": "bls_cps",
+      "profile_noun": "education group",
+      "series": "cps_unemp_edu_lt_hs",
+      "cells": [
+        "cps_unemp_edu_lt_hs",
+        "cps_unemp_edu_hs",
+        "cps_unemp_edu_some_college",
+        "cps_unemp_edu_ba_plus"
+      ],
+      "question": "US Bureau of Labor Statistics, Current Population Survey (Employment Situation, Table A-4): for February 2027, what seasonally adjusted unemployment rate will BLS first publish for US civilian adults aged 25 and over in each of four education groups: less than a high school diploma; high school graduates, no college; some college or associate degree; bachelor's degree and higher? Forecast all four; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-01 to 2025-09): less than HS 0.31/0.35, HS 0.19/0.09, some college 0.11/0.13, bachelor's+ 0.10/0.00. The reference, each group's previous month, has missed by 0.11 (bachelor's+) to 0.47 (less than HS) points on average since 2023. The release is expected 2027-03-05 at 08:30 ET (date from secondary copies of the BLS calendar; bls.gov was not readable here).",
+      "unit": "percent of the group's civilian labour force, seasonally adjusted",
+      "release_at": "2027-03-05T13:30:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-03T13:30:00Z",
+      "resolve": "for each of the four cells, the February 2027 value of LNS14027659, LNS14027660, LNS14027689, LNS14027662, as published (one decimal), in the first BLS Public Data API response archived under sources/bls_cps_edu/ at or after the 08:30 ET release whose newest period is 2027-02 for all four; later revisions, including the January seasonal re-estimation, never change it. A cell missing, '-' or outside 0-100 holds the round; no valid capture by release + 7 days, a cancelled month, or a release delayed past release + 45 days cancels it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persist_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 3,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 16
+        },
+        "target": "2027-02"
+      }
+    },
+    {
+      "round_id": "cps-edu-2027-03",
+      "tracker": "bls_cps",
+      "profile_noun": "education group",
+      "series": "cps_unemp_edu_lt_hs",
+      "cells": [
+        "cps_unemp_edu_lt_hs",
+        "cps_unemp_edu_hs",
+        "cps_unemp_edu_some_college",
+        "cps_unemp_edu_ba_plus"
+      ],
+      "question": "US Bureau of Labor Statistics, Current Population Survey (Employment Situation, Table A-4): for March 2027, what seasonally adjusted unemployment rate will BLS first publish for US civilian adults aged 25 and over in each of four education groups: less than a high school diploma; high school graduates, no college; some college or associate degree; bachelor's degree and higher? Forecast all four; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-01 to 2025-09): less than HS 0.31/0.35, HS 0.19/0.09, some college 0.11/0.13, bachelor's+ 0.10/0.00. The reference, each group's previous month, has missed by 0.11 (bachelor's+) to 0.47 (less than HS) points on average since 2023. The release is expected 2027-04-02 at 08:30 ET (date from secondary copies of the BLS calendar; bls.gov was not readable here).",
+      "unit": "percent of the group's civilian labour force, seasonally adjusted",
+      "release_at": "2027-04-02T12:30:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-31T12:30:00Z",
+      "resolve": "for each of the four cells, the March 2027 value of LNS14027659, LNS14027660, LNS14027689, LNS14027662, as published (one decimal), in the first BLS Public Data API response archived under sources/bls_cps_edu/ at or after the 08:30 ET release whose newest period is 2027-03 for all four; later revisions, including the January seasonal re-estimation, never change it. A cell missing, '-' or outside 0-100 holds the round; no valid capture by release + 7 days, a cancelled month, or a release delayed past release + 45 days cancels it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persist_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 3,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 16
+        },
+        "target": "2027-03"
+      }
+    }
+  ]
+}
