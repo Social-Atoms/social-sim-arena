@@ -1,0 +1,785 @@
+{
+  "note": "Proposed, not admitted: card fed-h8-consumer-credit (draft). Three separate continuous rounds per H.8 week. Earliest realistic lock is Wed 2027-01-06 16:15 ET (dev -> main by about 2027-01-05), but the first proposed scored lock is Wed 2027-01-20 16:15 ET (target week 2027-01-13), so the first scored week is not one of the year-end weeks whose first-release changes the card measured as noisier. All 2027 release dates are estimated from the Board's Friday 16:15 ET practice; recheck against the Board calendar for January-March 2027 before admitting. A category whose week carries a footnoted structure break is cancelled, not scored.",
+  "rounds": [
+    {
+      "round_id": "h8-cards-2027-01-13",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-01-06 to Wednesday 2027-01-13, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-13? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-01-22 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-01-22T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-20T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-13, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-13"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-01-13",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-01-06 to Wednesday 2027-01-13, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-13? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-01-22 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-01-22T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-20T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-13, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-13"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-01-13",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-01-06 to Wednesday 2027-01-13, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-13? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-01-22 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-01-22T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-20T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-13, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-13"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-01-20",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-01-13 to Wednesday 2027-01-20, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-20? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-01-29 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-01-29T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-27T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-20, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-20"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-01-20",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-01-13 to Wednesday 2027-01-20, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-20? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-01-29 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-01-29T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-27T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-20, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-20"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-01-20",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-01-13 to Wednesday 2027-01-20, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-20? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-01-29 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-01-29T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-01-27T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-20, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-20"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-01-27",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-01-20 to Wednesday 2027-01-27, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-27? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-02-05 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-05T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-03T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-27, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-27"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-01-27",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-01-20 to Wednesday 2027-01-27, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-27? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-02-05 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-05T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-03T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-27, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-27"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-01-27",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-01-20 to Wednesday 2027-01-27, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-01-27? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-02-05 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-05T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-03T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-01-27, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-01-27"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-02-03",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-01-27 to Wednesday 2027-02-03, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-03? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-02-12 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-12T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-10T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-03, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-03"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-02-03",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-01-27 to Wednesday 2027-02-03, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-03? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-02-12 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-12T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-10T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-03, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-03"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-02-03",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-01-27 to Wednesday 2027-02-03, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-03? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-02-12 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-12T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-10T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-03, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-03"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-02-10",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-02-03 to Wednesday 2027-02-10, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-10? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-02-19 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-19T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-17T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-10, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-10"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-02-10",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-02-03 to Wednesday 2027-02-10, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-10? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-02-19 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-19T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-17T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-10, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-10"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-02-10",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-02-03 to Wednesday 2027-02-10, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-10? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-02-19 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-19T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-17T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-10, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-10"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-02-17",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-02-10 to Wednesday 2027-02-17, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-17? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-02-26 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-26T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-24T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-17, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-17"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-02-17",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-02-10 to Wednesday 2027-02-17, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-17? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-02-26 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-26T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-24T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-17, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-17"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-02-17",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-02-10 to Wednesday 2027-02-17, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-17? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-02-26 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-02-26T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-02-24T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-17, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-17"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-02-24",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-02-17 to Wednesday 2027-02-24, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-24? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-03-05 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-05T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-03T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-24, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-24"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-02-24",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-02-17 to Wednesday 2027-02-24, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-24? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-03-05 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-05T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-03T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-24, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-24"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-02-24",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-02-17 to Wednesday 2027-02-24, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-02-24? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-03-05 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-05T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-03T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-02-24, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-02-24"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-03-03",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-02-24 to Wednesday 2027-03-03, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-03? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-03-12 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-12T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-10T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-03, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-03"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-03-03",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-02-24 to Wednesday 2027-03-03, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-03? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-03-12 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-12T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-10T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-03, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-03"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-03-03",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-02-24 to Wednesday 2027-03-03, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-03? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-03-12 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-12T21:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-10T21:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-03, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-03"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-03-10",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-03-03 to Wednesday 2027-03-10, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-10? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-03-19 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-19T20:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-17T20:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-10, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-10"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-03-10",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-03-03 to Wednesday 2027-03-10, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-10? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-03-19 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-19T20:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-17T20:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-10, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-10"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-03-10",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-03-03 to Wednesday 2027-03-10, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-10? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-03-19 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-19T20:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-17T20:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-10, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-10"
+      }
+    },
+    {
+      "round_id": "h8-cards-2027-03-17",
+      "tracker": "fed_h8",
+      "series": "h8_cards_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding credit cards and other revolving plans (series B1247NCBA, Table 2 line 21) change from Wednesday 2027-03-10 to Wednesday 2027-03-17, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-17? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.22 points on average in first-release data. The release is expected Fri 2027-03-26 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-26T20:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-24T20:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-17, both B1247NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-17"
+      }
+    },
+    {
+      "round_id": "h8-auto-2027-03-17",
+      "tracker": "fed_h8",
+      "series": "h8_auto_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding automobile loans (series B1243NCBA, Table 2 line 23) change from Wednesday 2027-03-10 to Wednesday 2027-03-17, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-17? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.10 points on average in first-release data. The release is expected Fri 2027-03-26 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-26T20:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-24T20:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-17, both B1243NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-17"
+      }
+    },
+    {
+      "round_id": "h8-other-2027-03-17",
+      "tracker": "fed_h8",
+      "series": "h8_other_sa_wow",
+      "question": "Federal Reserve H.8, all commercial banks, seasonally adjusted: by how much will outstanding all other consumer loans (series B2245NCBA, Table 2 line 24) change from Wednesday 2027-03-10 to Wednesday 2027-03-17, in percent, computed from the two Wednesday levels in the first H.8 release that covers 2027-03-17? These are bank balance-sheet stocks, not household borrowing directly. The ranked reference, the mean of the 13 latest weekly changes known at lock, has missed by about 0.23 points on average in first-release data. The release is expected Fri 2027-03-26 at 16:15 ET (Board practice of Friday 16:15 ET; the 2027 calendar was not yet published).",
+      "unit": "percent, one-week change, seasonally adjusted",
+      "release_at": "2027-03-26T20:15:00Z",
+      "release_estimated": true,
+      "lock_at": "2027-03-24T20:15:00Z",
+      "resolve": "100 x (L_W / L_W-1 - 1) for W = 2027-03-17, both B2245NCBA weekly levels ($ millions) taken from the first FRB_h8_xml.zip archived under sources/fed_h8/ at or after the release whose newest week is W; never rounded. Later revisions never change it. Cancelled if the H.8 Notes on the Data published with that release list a nonbank structure or reclassification amount for this category in week W, if W or W-1 is missing, or if no such release arrives by release + 14 days.",
+      "target_type": "continuous_normal",
+      "zero_point": {
+        "name": "mean13",
+        "family": "mean_k",
+        "period": "week",
+        "k": 13,
+        "search": 19,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 13,
+          "search": 26
+        },
+        "target": "2027-03-17"
+      }
+    }
+  ]
+}
