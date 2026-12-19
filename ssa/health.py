@@ -29,7 +29,7 @@ against that.
 request with a body that has not changed in a month -- FRED does exactly this
 for a month at a time -- and only the second clock sees it.
 """
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 from . import provenance
 
@@ -63,8 +63,18 @@ BUDGETS = {
     "sg-ref/ura-mp2019-planning-area-nosea": (400, 400),
     "sg-ref/hdb-carpark-info": (400, 400),
 }
+# Trackers that are over, with the day their subject ended. The generic ballot
+# asked about the 2026-11-03 House election; no poll will ever follow it. From
+# that day the saved vintage is final: it is read from the archive, not fetched,
+# and not judged by the clocks above, which would call it broken forever.
+ENDED = {"sb_generic": date(2026, 11, 3)}
 DEFAULT_BUDGET = (3, 30)
 CIVIQS_WEEKLY_CHANGE_BUDGET_DAYS = 10
+
+
+def has_ended(name, today):
+    """True once a tracker's subject is over, so its archive is final."""
+    return name in ENDED and today > ENDED[name]
 
 
 def _age_days(stamp, now):
@@ -145,6 +155,8 @@ def check(now=None, manifest=None, budgets=None, civiqs_archive=None,
     budgets = budgets or BUDGETS
     rows = []
     for name in sorted(set(m) | set(budgets)):
+        if has_ended(name, now.date()):
+            continue
         row = m.get(name) or {}
         max_fetch, max_change = budgets.get(name, DEFAULT_BUDGET)
         fetched = _age_days(row.get("fetched_at"), now)
