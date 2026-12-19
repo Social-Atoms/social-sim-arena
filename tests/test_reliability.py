@@ -8,7 +8,7 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from unittest import mock
 
-from ssa import model_backtest, provenance, refresh, reliability
+from ssa import health, model_backtest, provenance, refresh, reliability
 from ssa import series as series_registry
 from ssa.adapters import civiqs, sce, silverbulletin
 
@@ -188,6 +188,34 @@ def test_silverbulletin_stale_200_is_rejected_before_archive_and_stays_red():
     })
     after_health = source_row(status.as_dict(), "sb_approval")
     assert after_health["state"] == "stale" and after_health["last_error"]
+
+
+def test_an_ended_tracker_passes_from_its_archive_and_a_truncated_one_fails():
+    """The generic ballot ended with the 2026-11-03 election. Its frozen sheet
+    turned every refresh red from 11-24 until it was declared ended."""
+    raw, _block = provenance.current("sb_generic")
+    rows = silverbulletin.parse(raw.decode("utf-8"))
+    ended = health.ENDED["sb_generic"]
+    later = ended + timedelta(days=400)
+    assert refresh.validate_silverbulletin_rows(
+        "sb_generic", rows, today=later) is rows
+    assert not health.has_ended("sb_generic", ended)
+    assert not health.has_ended("sb_approval", later)
+    newest = max(r["end_date"] for r in silverbulletin.generic_ballot_polls(rows=rows))
+    original = health.ENDED["sb_generic"]
+    health.ENDED["sb_generic"] = newest + timedelta(
+        days=refresh.SB_MAX_OBSERVATION_AGE_DAYS + 1)
+    try:
+        refresh.validate_silverbulletin_rows("sb_generic", rows, today=later)
+    except RuntimeError as error:
+        assert "newest observation" in str(error)
+    else:
+        raise AssertionError("an archive that stops short of the end passed")
+    finally:
+        health.ENDED["sb_generic"] = original
+    names = {r["source"] for r in health.check(
+        datetime(2026, 12, 18, tzinfo=timezone.utc))}
+    assert "sb_generic" not in names and "sb_approval" in names
 
 
 def test_malformed_extraction_never_becomes_a_valid_vintage():
