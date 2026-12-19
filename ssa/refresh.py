@@ -156,6 +156,10 @@ def validate_silverbulletin_rows(name, rows, *, today=None):
     clock = today or datetime.now(timezone.utc).date()
     if isinstance(clock, datetime):
         clock = clock.date()
+    if health.has_ended(name, clock):
+        # A final archive is judged against the day its subject ended, so a
+        # complete one passes for good and a truncated one still fails.
+        clock = health.ENDED[name]
     age = (clock - newest).days
     if age > SB_MAX_OBSERVATION_AGE_DAYS:
         raise RuntimeError(
@@ -3194,6 +3198,9 @@ def main():
     # computed from it today cannot be rechecked tomorrow. See ssa/provenance.py.
 
     def load_sb(name, url, note):
+        if health.has_ended(name, now.date()):
+            return archive_sb(name, url)       # final: nothing left to fetch
+
         def load():
             raw = silverbulletin.fetch_text(url)
             rows = validate_silverbulletin_rows(
