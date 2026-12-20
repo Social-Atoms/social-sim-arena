@@ -172,56 +172,56 @@
       "id": "sg-coe-a-2026-12-2/claude-sonnet-web",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/claude-sonnet-web-superfc",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/deepseek-pro-web",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/deepseek-pro-web-superfc",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/gemini-pro-web",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/gemini-pro-web-superfc",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/gpt-5.6-luna-web",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
       "id": "sg-coe-a-2026-12-2/gpt-5.6-luna-web-superfc",
       "kind": "entrant_round",
       "last_error": "provider call failed",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "state": "retryable_failure"
     },
     {
@@ -284,29 +284,29 @@
       "id": "civiqs",
       "kind": "source",
       "last_error": "approve_president_trump_2025: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025; approve_president_trump_2025.party-Republican: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025?party=Republican; economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us; approve_president_trump_2025.party-Democrat: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/app",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
-      "state": "stale"
+      "required_action": "restore live access now or hold affected rounds before the deadline; the same-source archive is not a new release",
+      "state": "deadline_risk"
     },
     {
       "id": "lta-pv/bus",
       "kind": "source",
       "last_error": "last successful fetch exceeded its freshness budget",
-      "required_action": "retry on the next refresh; preserve the last valid vintage",
-      "state": "retryable_failure"
+      "required_action": "retry now or hold affected rounds before the filing deadline",
+      "state": "deadline_risk"
     },
     {
       "id": "lta-pv/train",
       "kind": "source",
       "last_error": "last successful fetch exceeded its freshness budget",
-      "required_action": "retry on the next refresh; preserve the last valid vintage",
-      "state": "retryable_failure"
+      "required_action": "retry now or hold affected rounds before the filing deadline",
+      "state": "deadline_risk"
     },
     {
       "id": "sb_generic",
       "kind": "source",
       "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 48 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 48 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
-      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
-      "state": "stale"
+      "required_action": "retry now or hold affected rounds before the filing deadline; do not treat the unchanged body as a new release",
+      "state": "deadline_risk"
     }
   ],
   "counts": {
@@ -319,10 +319,10 @@
       "terminal_failure": 0
     },
     "sources": {
-      "deadline_risk": 0,
+      "deadline_risk": 4,
       "healthy": 29,
-      "retryable_failure": 2,
-      "stale": 2,
+      "retryable_failure": 0,
+      "stale": 0,
       "unresolvable": 0
     }
   },
@@ -336,7 +336,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -351,7 +351,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -366,7 +366,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -381,7 +381,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -396,7 +396,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -411,7 +411,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -426,7 +426,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -441,7 +441,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "mta-subway-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -507,7 +507,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -522,7 +522,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -537,7 +537,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -552,7 +552,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -567,7 +567,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -582,7 +582,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -597,7 +597,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -612,7 +612,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "nyc311-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -678,7 +678,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -693,7 +693,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -708,7 +708,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -723,7 +723,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -738,7 +738,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -753,7 +753,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -768,7 +768,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -783,7 +783,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T07:59:00Z",
       "next_lock": "2026-12-21T07:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "seattle-calls-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -849,8 +849,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -864,8 +864,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -879,8 +879,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -894,8 +894,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -909,8 +909,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -924,8 +924,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -939,8 +939,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -954,8 +954,8 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
-      "required_action": "retry on the next refresh; keep other entrants' successes",
+      "next_retry": "2026-12-21T03:32:29Z",
+      "required_action": "retry immediately before the deadline; the scheduled retry is too late",
       "round_id": "sg-coe-a-2026-12-2",
       "route": "ppapi:app.ppapi.ai",
       "state": "retryable_failure"
@@ -1020,7 +1020,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1035,7 +1035,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1050,7 +1050,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1065,7 +1065,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1080,7 +1080,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1095,7 +1095,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1110,7 +1110,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1125,7 +1125,7 @@
       "last_error": "provider call failed",
       "next_deadline": "2026-12-21T04:59:00Z",
       "next_lock": "2026-12-21T04:59:00Z",
-      "next_retry": "2026-12-20T23:17:47Z",
+      "next_retry": "2026-12-21T03:32:29Z",
       "required_action": "retry on the next refresh; keep other entrants' successes",
       "round_id": "tsa-weekly-2026-12-27",
       "route": "ppapi:app.ppapi.ai",
@@ -1183,7 +1183,7 @@
       "state": "succeeded"
     }
   ],
-  "generated_at": "2026-12-20T17:23:10Z",
+  "generated_at": "2026-12-20T21:39:05Z",
   "source_states": [
     {
       "alert": false,
@@ -1191,7 +1191,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-        "sources/aaii/2026-12-20.html sha256=bdbb363e60e9bb9adae6f4e7099875f872281278b1f4481a1381c619c525e3f8"
+        "sources/aaii/2026-12-20.html sha256=a756c1641f8c36a63f0bb7e08def6da30d4e97528b68af39ed650024294742f5"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1208,7 +1208,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=0.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1225,24 +1225,24 @@
       "estimated_spend": 0.0,
       "evidence": [
         "civiqs/approve_president_trump_2025 (99 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.age-18-34 (97 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.age-35-49 (98 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.age-50-64 (99 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.age-65_ (98 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.education-College_Graduate (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.education-Non-College_Graduate (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.education-Postgraduate (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.gender-Female (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.gender-Male (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.party-Democrat (99 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.party-Independent (99 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.party-Republican (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.race-Black_or_African-American (100 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.race-Hispanic_Latino (101 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.race-Other (101 snapshots; newest 2026-12-19); civiqs/approve_president_trump_2025.race-White (99 snapshots; newest 2026-12-19); civiqs/describe_feeling_us (100 snapshots; newest 2026-12-19); civiqs/economy_family_retro (99 snapshots; newest 2026-12-19); civiqs/economy_us_direction (100 snapshots; newest 2026-12-19); civiqs/economy_us_now (99 snapshots; newest 2026-12-19); civiqs/inflation_impact (99 snapshots; newest 2026-12-19)",
-        "fetched_days=1.7; changed_days=5.7; fetch_budget=2; change_budget=4; stale_keys=economy_us_direction",
+        "fetched_days=1.9; changed_days=5.9; fetch_budget=2; change_budget=4; stale_keys=economy_us_direction",
         "live attempt failed; same-source archive used"
       ],
       "last_error": "approve_president_trump_2025: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025; approve_president_trump_2025.party-Republican: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025?party=Republican; economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us; approve_president_trump_2025.party-Democrat: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/app",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:23:10Z",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+      "next_retry": "2026-12-21T03:39:05Z",
+      "required_action": "restore live access now or hold affected rounds before the deadline; the same-source archive is not a new release",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
-      "state": "stale"
+      "state": "deadline_risk"
     },
     {
       "alert": false,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=0.0; changed_days=0.0; fetch_budget=22; change_budget=22"
+        "fetched_days=0.2; changed_days=0.2; fetch_budget=22; change_budget=22"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1259,7 +1259,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=0.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1307,39 +1307,39 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=5.0; changed_days=5.0; fetch_budget=3; change_budget=30"
+        "fetched_days=5.2; changed_days=5.2; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:23:10Z",
-      "required_action": "retry on the next refresh; preserve the last valid vintage",
+      "next_retry": "2026-12-21T03:39:05Z",
+      "required_action": "retry now or hold affected rounds before the filing deadline",
       "route": null,
       "source": "lta-pv/bus",
-      "state": "retryable_failure"
+      "state": "deadline_risk"
     },
     {
       "alert": true,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=5.0; changed_days=5.0; fetch_budget=3; change_budget=30"
+        "fetched_days=5.2; changed_days=5.2; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:23:10Z",
-      "required_action": "retry on the next refresh; preserve the last valid vintage",
+      "next_retry": "2026-12-21T03:39:05Z",
+      "required_action": "retry now or hold affected rounds before the filing deadline",
       "route": null,
       "source": "lta-pv/train",
-      "state": "retryable_failure"
+      "state": "deadline_risk"
     },
     {
       "alert": false,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=1.0; changed_days=1.0; fetch_budget=8; change_budget=8"
+        "fetched_days=1.2; changed_days=1.2; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1355,7 +1355,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=1.9; changed_days=1.9; fetch_budget=8; change_budget=8"
+        "fetched_days=2.1; changed_days=2.1; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1372,7 +1372,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=1.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=1.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1389,7 +1389,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=0.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1422,7 +1422,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-20.csv sha256=43abf8e5c3be9f0b0e082d27b00ed401ef3f728cfc501a24f0deb0629a4b92fb"
+        "sources/sb_approval/2026-12-20.csv sha256=1a2e8f0ee0e45f45fd3252e87d0ebb1e9b2e2a3e82b617d3bf4256fa4e1ae7f7"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1438,16 +1438,16 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=26.7; changed_days=46.8; fetch_budget=2; change_budget=10"
+        "fetched_days=26.9; changed_days=46.9; fetch_budget=2; change_budget=10"
       ],
       "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 48 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 48 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
       "next_deadline": "2026-12-21T03:00:00Z",
       "next_lock": "2026-12-21T03:00:00Z",
-      "next_retry": "2026-12-20T23:23:10Z",
-      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
+      "next_retry": "2026-12-21T03:39:05Z",
+      "required_action": "retry now or hold affected rounds before the filing deadline; do not treat the unchanged body as a new release",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
       "source": "sb_generic",
-      "state": "stale"
+      "state": "deadline_risk"
     },
     {
       "alert": false,
@@ -1487,7 +1487,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=0.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1503,7 +1503,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=41.7; changed_days=41.7; fetch_budget=400; change_budget=400"
+        "fetched_days=41.9; changed_days=41.9; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1519,7 +1519,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=41.7; changed_days=41.7; fetch_budget=400; change_budget=400"
+        "fetched_days=41.9; changed_days=41.9; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1632,7 +1632,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=0.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1649,7 +1649,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.5; changed_days=0.5; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-21T03:00:00Z",
@@ -1665,7 +1665,7 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=1.8; fetch_budget=3; change_budget=40",
+        "fetched_days=-0.0; changed_days=2.0; fetch_budget=3; change_budget=40",
         "sources/umich/2026-12-20.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
       ],
       "last_error": null,
