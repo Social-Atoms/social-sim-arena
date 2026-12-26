@@ -4,29 +4,29 @@
       "id": "civiqs",
       "kind": "source",
       "last_error": "economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro",
-      "required_action": "restore live access now or hold affected rounds before the deadline; the same-source archive is not a new release",
-      "state": "deadline_risk"
+      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+      "state": "stale"
     },
     {
       "id": "lta-pv/bus",
       "kind": "source",
       "last_error": "last successful fetch exceeded its freshness budget",
-      "required_action": "retry now or hold affected rounds before the filing deadline",
-      "state": "deadline_risk"
+      "required_action": "retry on the next refresh; preserve the last valid vintage",
+      "state": "retryable_failure"
     },
     {
       "id": "lta-pv/train",
       "kind": "source",
       "last_error": "last successful fetch exceeded its freshness budget",
-      "required_action": "retry now or hold affected rounds before the filing deadline",
-      "state": "deadline_risk"
+      "required_action": "retry on the next refresh; preserve the last valid vintage",
+      "state": "retryable_failure"
     },
     {
       "id": "sb_generic",
       "kind": "source",
       "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 53 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 53 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
-      "required_action": "retry now or hold affected rounds before the filing deadline; do not treat the unchanged body as a new release",
-      "state": "deadline_risk"
+      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
+      "state": "stale"
     }
   ],
   "counts": {
@@ -39,15 +39,15 @@
       "terminal_failure": 0
     },
     "sources": {
-      "deadline_risk": 4,
+      "deadline_risk": 0,
       "healthy": 29,
-      "retryable_failure": 0,
-      "stale": 0,
+      "retryable_failure": 2,
+      "stale": 2,
       "unresolvable": 0
     }
   },
   "entrant_round_states": [],
-  "generated_at": "2026-12-25T13:44:34Z",
+  "generated_at": "2026-12-25T22:56:23Z",
   "source_states": [
     {
       "alert": false,
@@ -58,8 +58,8 @@
         "sources/aaii/2026-12-25.html sha256=1d232119732c09dca6dc688ed9872b80cfa6e98345035baef2299094cde33d8a"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "https://www.aaii.com/sentimentsurvey/sent_results",
@@ -72,11 +72,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:bls_cpi",
@@ -89,28 +89,28 @@
       "estimated_spend": 0.0,
       "evidence": [
         "civiqs/economy_family_retro (104 snapshots; newest 2026-12-25); civiqs/economy_us_now (104 snapshots; newest 2026-12-25)",
-        "fetched_days=0.6; changed_days=2.6; fetch_budget=2; change_budget=4",
+        "fetched_days=1.0; changed_days=3.0; fetch_budget=2; change_budget=4",
         "live attempt failed; same-source archive used"
       ],
       "last_error": "economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro",
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
-      "next_retry": "2026-12-25T19:44:34Z",
-      "required_action": "restore live access now or hold affected rounds before the deadline; the same-source archive is not a new release",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
+      "next_retry": "2026-12-26T04:56:23Z",
+      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
-      "state": "deadline_risk"
+      "state": "stale"
     },
     {
       "alert": false,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=2.0; changed_days=2.0; fetch_budget=22; change_budget=22"
+        "fetched_days=2.4; changed_days=2.4; fetch_budget=22; change_budget=22"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -123,11 +123,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:cta_daily",
@@ -142,8 +142,8 @@
         "12 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:ecbcs",
@@ -158,8 +158,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:hhpoll",
@@ -171,43 +171,43 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=9.9; changed_days=9.9; fetch_budget=3; change_budget=30"
+        "fetched_days=10.2; changed_days=10.2; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
-      "next_retry": "2026-12-25T19:44:34Z",
-      "required_action": "retry now or hold affected rounds before the filing deadline",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
+      "next_retry": "2026-12-26T04:56:23Z",
+      "required_action": "retry on the next refresh; preserve the last valid vintage",
       "route": null,
       "source": "lta-pv/bus",
-      "state": "deadline_risk"
+      "state": "retryable_failure"
     },
     {
       "alert": true,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=9.9; changed_days=9.9; fetch_budget=3; change_budget=30"
+        "fetched_days=10.2; changed_days=10.2; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
-      "next_retry": "2026-12-25T19:44:34Z",
-      "required_action": "retry now or hold affected rounds before the filing deadline",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
+      "next_retry": "2026-12-26T04:56:23Z",
+      "required_action": "retry on the next refresh; preserve the last valid vintage",
       "route": null,
       "source": "lta-pv/train",
-      "state": "deadline_risk"
+      "state": "retryable_failure"
     },
     {
       "alert": false,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=5.9; changed_days=5.9; fetch_budget=8; change_budget=8"
+        "fetched_days=6.2; changed_days=6.2; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -219,11 +219,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=6.7; changed_days=6.7; fetch_budget=8; change_budget=8"
+        "fetched_days=0.1; changed_days=0.1; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -236,11 +236,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:mta_daily",
@@ -253,11 +253,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:nyc311",
@@ -272,8 +272,8 @@
         "113 complete weekly observations across 19 round(s)"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.ranking:ranking_wikitop",
@@ -286,11 +286,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-25.csv sha256=6b7189741684d3e716ff28c0121ad85da42b2eac29c6f8310b616fc4fff665f0"
+        "sources/sb_approval/2026-12-25.csv sha256=8457462068b2c5dfc46ddb73481f4dd5acaf08ed478c1efb8fc3e44c34cbdcc9"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-FKWVTTFtJT6u56e0bqdfoMcXvDO1DUChsJ3jQAMB2lZk2SMqVfmg7dGjclTYkYWz-Pm5lfcLPjp4/pub?output=csv",
@@ -302,16 +302,16 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=31.6; changed_days=51.6; fetch_budget=2; change_budget=10"
+        "fetched_days=32.0; changed_days=52.0; fetch_budget=2; change_budget=10"
       ],
       "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 53 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 53 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
-      "next_retry": "2026-12-25T19:44:34Z",
-      "required_action": "retry now or hold affected rounds before the filing deadline; do not treat the unchanged body as a new release",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
+      "next_retry": "2026-12-26T04:56:23Z",
+      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
       "source": "sb_generic",
-      "state": "deadline_risk"
+      "state": "stale"
     },
     {
       "alert": false,
@@ -321,8 +321,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sce",
@@ -337,8 +337,8 @@
         "11 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sce_moving",
@@ -351,11 +351,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:seattle_cad",
@@ -367,11 +367,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=46.5; changed_days=46.5; fetch_budget=400; change_budget=400"
+        "fetched_days=46.9; changed_days=46.9; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -383,11 +383,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=46.5; changed_days=46.5; fetch_budget=400; change_budget=400"
+        "fetched_days=46.9; changed_days=46.9; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -402,8 +402,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_carpark_hdb",
@@ -418,8 +418,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_coe",
@@ -434,8 +434,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_lta_pv",
@@ -450,8 +450,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_taxi",
@@ -466,8 +466,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:trends",
@@ -482,8 +482,8 @@
         "5 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:trends_basket",
@@ -496,11 +496,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:tsa_volumes",
@@ -513,11 +513,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=30"
+        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:tx_mixbev",
@@ -529,12 +529,12 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=6.7; fetch_budget=3; change_budget=40",
+        "fetched_days=-0.0; changed_days=7.0; fetch_budget=3; change_budget=40",
         "sources/umich/2026-12-25.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "http://www.sca.isr.umich.edu/files/tbmics.csv",
@@ -549,8 +549,8 @@
         "3 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:umichparty",
@@ -565,8 +565,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:wikipedia",
@@ -581,8 +581,8 @@
         "16 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-25T14:00:00Z",
-      "next_lock": "2026-12-25T14:00:00Z",
+      "next_deadline": "2026-12-27T14:00:00Z",
+      "next_lock": "2026-12-27T14:00:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:yougov_xtab",
