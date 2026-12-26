@@ -1,19 +1,19 @@
 {
   "aaii": {
     "bytes": 46255,
-    "changed_at": "2026-12-25T22:56:25Z",
-    "fetched_at": "2026-12-25T22:56:25Z",
-    "file": "sources/aaii/2026-12-25.html",
-    "note": "AAII sentiment survey results page, a ~22-week rolling window parsed against the response's own date 2026-12-25; the full 1987-present .xls is OLE2 and unreadable without a dependency",
+    "changed_at": "2026-12-26T05:56:37Z",
+    "fetched_at": "2026-12-26T05:56:37Z",
+    "file": "sources/aaii/2026-12-26.html",
+    "note": "AAII sentiment survey results page, a ~22-week rolling window parsed against the response's own date 2026-12-26; the full 1987-present .xls is OLE2 and unreadable without a dependency",
     "sha256": "1d232119732c09dca6dc688ed9872b80cfa6e98345035baef2299094cde33d8a",
     "url": "https://www.aaii.com/sentimentsurvey/sent_results"
   },
   "bls_cpi": {
     "bytes": 4352,
-    "changed_at": "2026-12-25T05:55:24Z",
-    "fetched_at": "2026-12-25T05:55:24Z",
-    "file": "sources/bls_cpi/2026-12-25T0555Z.json",
-    "sha256": "9fab5ce11dbec110e8a47107fabb888f60462f9c038be0fd09b164a064695d00",
+    "changed_at": "2026-12-26T05:48:06Z",
+    "fetched_at": "2026-12-26T05:48:06Z",
+    "file": "sources/bls_cpi/2026-12-26T0548Z.json",
+    "sha256": "eceb13c4e3e703e9d6c861bf8c5baf686f2cf97f518ed8d5b7e41c44f6987e8f",
     "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/"
   },
   "coe": {
@@ -73,20 +73,20 @@
     "url": "https://data.ny.gov/api/v3/views/sayj-mze2/export.csv"
   },
   "nyc311": {
-    "bytes": 220817,
-    "changed_at": "2026-12-25T05:55:14Z",
-    "fetched_at": "2026-12-25T05:55:14Z",
-    "file": "sources/nyc311/2026-12-25.json",
-    "sha256": "d8711b70f4aa26af658f801c13b8560fadea27f0713a2d82fb9a19c854fb2260",
-    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=date_trunc_ymd%28created_date%29+as+d%2C+agency%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272026-03-20T00%3A00%3A00%27&%24group=d%2C+agency&%24order=d%2C+agency&%24limit=50000"
+    "bytes": 220750,
+    "changed_at": "2026-12-26T05:48:00Z",
+    "fetched_at": "2026-12-26T05:48:00Z",
+    "file": "sources/nyc311/2026-12-26.json",
+    "sha256": "705df58c356a7f156b984e0e49bf812095673aaab3f0e0efcc935c4750375773",
+    "url": "https://data.cityofnewyork.us/resource/erm2-nwe9.json?%24select=date_trunc_ymd%28created_date%29+as+d%2C+agency%2C+count%28%2A%29+as+n&%24where=created_date+%3E%3D+%272026-03-21T00%3A00%3A00%27&%24group=d%2C+agency&%24order=d%2C+agency&%24limit=50000"
   },
   "sb_approval": {
     "bytes": 1871826,
-    "changed_at": "2026-12-25T22:49:59Z",
-    "fetched_at": "2026-12-25T22:56:24Z",
-    "file": "sources/sb_approval/2026-12-25.csv",
+    "changed_at": "2026-12-26T05:48:07Z",
+    "fetched_at": "2026-12-26T05:56:36Z",
+    "file": "sources/sb_approval/2026-12-26.csv",
     "note": "Silver Bulletin poll database, published as a Google Sheet",
-    "sha256": "8457462068b2c5dfc46ddb73481f4dd5acaf08ed478c1efb8fc3e44c34cbdcc9",
+    "sha256": "205e47e2716614b284ef6b8a8373adcf5efc739c77d520a82e6e14ad1e72de02",
     "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-FKWVTTFtJT6u56e0bqdfoMcXvDO1DUChsJ3jQAMB2lZk2SMqVfmg7dGjclTYkYWz-Pm5lfcLPjp4/pub?output=csv"
   },
   "sb_generic": {
@@ -99,12 +99,12 @@
     "url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv"
   },
   "seattle_cad": {
-    "bytes": 207438,
-    "changed_at": "2026-12-25T05:55:07Z",
-    "fetched_at": "2026-12-25T05:55:07Z",
-    "file": "sources/seattle_cad/2026-12-25.json",
-    "sha256": "85648b408ba61f5d2d966489d3245c1ceaa2238ce72556edfd0d03802d4bcfa4",
-    "url": "https://cos-data.seattle.gov/resource/33kz-ixgy.json?%24select=date_trunc_ymd%28cad_event_original_time_queued%29+as+d%2C+call_type%2C+count%28distinct+cad_event_number%29+as+n&%24where=cad_event_original_time_queued+%3E%3D+%272025-04-04T00%3A00%3A00%27&%24group=d%2C+call_type&%24order=d%2C+call_type&%24limit=50000"
+    "bytes": 207146,
+    "changed_at": "2026-12-26T05:47:49Z",
+    "fetched_at": "2026-12-26T05:47:49Z",
+    "file": "sources/seattle_cad/2026-12-26.json",
+    "sha256": "30083f520383b3e47545f83794ba4f150318c19330f8e8517f3d3400371a189e",
+    "url": "https://cos-data.seattle.gov/resource/33kz-ixgy.json?%24select=date_trunc_ymd%28cad_event_original_time_queued%29+as+d%2C+call_type%2C+count%28distinct+cad_event_number%29+as+n&%24where=cad_event_original_time_queued+%3E%3D+%272025-04-05T00%3A00%3A00%27&%24group=d%2C+call_type&%24order=d%2C+call_type&%24limit=50000"
   },
   "sg-ref/hdb-carpark-info": {
     "bytes": 100143,
@@ -143,8 +143,8 @@
   "umich": {
     "bytes": 14460,
     "changed_at": "2026-12-18T21:55:39Z",
-    "fetched_at": "2026-12-25T22:56:25Z",
-    "file": "sources/umich/2026-12-25.json",
+    "fetched_at": "2026-12-26T05:56:37Z",
+    "file": "sources/umich/2026-12-26.json",
     "note": "Surveys of Consumers, University of Michigan (sca.isr.umich.edu): tbmics.csv for finals and tbcics.csv for the current preliminary, newest reading 2026-12-01; hash-covered canonical raw composite of http://www.sca.isr.umich.edu/files/tbmics.csv and http://www.sca.isr.umich.edu/files/tbcics.csv",
     "sha256": "fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2",
     "url": "http://www.sca.isr.umich.edu/files/tbmics.csv"
