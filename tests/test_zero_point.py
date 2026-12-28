@@ -88,6 +88,9 @@ def test_legacy_rounds_keep_persistence_and_new_references_are_valid():
 
 def test_every_published_round_scores_exactly_as_before():
     rounds, resolved = _published()
+    # The prior formula is exact CRPS. A round opened under the 21-point grid is
+    # meant to score differently; the next test recomputes those.
+    rounds = [r for r in rounds if scoring.round_rule(r) != scoring.GRID21]
     scored = [r for r in rounds if r.get("baselines") and r["round_id"] in resolved]
     assert len(scored) > 30, f"only {len(scored)} scored rounds; vacuous"
     before, after = copy.deepcopy(rounds), copy.deepcopy(rounds)
@@ -99,6 +102,41 @@ def test_every_published_round_scores_exactly_as_before():
     assert not any("zero_point" in r or "zero_point_crps" in r for r in after
                    if r.get("lock_at", "") < "2026-11-10T00:00:00Z")
     ok(test_every_published_round_scores_exactly_as_before)
+
+
+def test_every_published_grid_round_matches_a_separate_calculation():
+    """Season 1 rounds, recomputed here without ssa.scoring: 2/21 of the summed
+    pinball loss at levels (k + 0.5) / 21, skill against the round's zero point."""
+    from statistics import NormalDist
+    levels = [(k + 0.5) / 21 for k in range(21)]
+
+    def grid_score(dist, outcome):
+        values = dist.get("quantile_grid") or [
+            NormalDist(dist["mean"], dist["sd"]).inv_cdf(lv) for lv in levels]
+        return 2 / 21 * sum(max(lv * (outcome - v), (lv - 1) * (outcome - v))
+                            for lv, v in zip(levels, values))
+
+    rounds, resolved = _published()
+    checked = 0
+    for r in rounds:
+        if (scoring.round_rule(r) != scoring.GRID21 or not r.get("baselines")
+                or r["round_id"] not in resolved):
+            continue
+        outcome = resolved[r["round_id"]]["value"]
+        zero = grid_score(baselines.zero_point(r), outcome)
+        for entrant, got in (r.get("scores") or {}).items():
+            path = os.path.join(refresh.FORECASTS, r["round_id"], entrant + ".json")
+            with open(path) as f:
+                topline = json.load(f)["topline"]
+            if topline.get("quantiles"):
+                continue            # the crowd's pooled file; test_quantile_grid has it
+            score = grid_score(topline, outcome)
+            where = f"{r['round_id']}/{entrant}"
+            assert abs(got["crps"] - score) <= 1e-4 * max(1, abs(score)), where
+            assert abs(got["skill"] - (1 - score / zero)) <= 1e-4, where
+            checked += 1
+    print(f"   {checked} published grid scores recomputed")
+    ok(test_every_published_grid_round_matches_a_separate_calculation)
 
 
 def test_the_payload_of_an_existing_round_has_no_new_key():
