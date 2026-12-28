@@ -252,6 +252,7 @@ def test_a_participant_endpoint_is_never_followed_to_another_host():
         seen["allow_redirects"] = kw.get("allow_redirects")
         return Redirect()
 
+    saved_key = os.environ.get(signing.LIVE_KEY_ENV)
     os.environ[signing.LIVE_KEY_ENV] = signing.generate()[0]
     real = h.requests.post
     h.requests.post = fake_post
@@ -263,6 +264,10 @@ def test_a_participant_endpoint_is_never_followed_to_another_host():
         assert "elsewhere.test" in str(err), err
     finally:
         h.requests.post = real
+        if saved_key is None:
+            os.environ.pop(signing.LIVE_KEY_ENV, None)
+        else:
+            os.environ[signing.LIVE_KEY_ENV] = saved_key
     assert seen["allow_redirects"] is False, seen
     print("ok test_a_participant_endpoint_is_never_followed_to_another_host")
 

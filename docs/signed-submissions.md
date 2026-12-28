@@ -71,9 +71,11 @@ python tools/submit_signed_forecast.py \
 ```
 
 Five arguments, all of them yours. Where to send it and what the signature is
-scoped to are ours, so `ssa/signed_forecasts.py` carries them as `ORIGIN` and
-`AUDIENCE` and the client fills them in; `--url` and `--audience` override them,
-which only the isolated rehearsal fork needs to do.
+scoped to are ours, so `ssa/signed_forecasts.py` carries them as `ORIGIN`
+(`https://social-simulation-arena.com`) and `AUDIENCE` (`ssa-production-v1`)
+and the client fills them in; `--url` and `--audience` override them, which
+only the isolated rehearsal fork needs to do. Pass `--dry-run` to validate the
+answer JSON and verify the Ed25519 signature locally without sending a POST.
 
 `AUDIENCE` is not a secret. It is domain separation: it goes into the signed
 bytes, so a request captured against the rehearsal fork cannot be replayed here,

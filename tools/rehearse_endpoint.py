@@ -80,41 +80,48 @@ def main(argv=None):
                     help="only these shapes (default: all three)")
     args = ap.parse_args(argv)
 
-    if args.signing_key_env:
-        private = os.environ.get(args.signing_key_env)
-        if not private:
-            ap.error(f"{args.signing_key_env} is not set")
-        os.environ[signing.LIVE_KEY_ENV] = private
-        os.environ[signing.LIVE_KEY_ID_ENV] = args.key_id
-    else:
-        os.environ[signing.LIVE_KEY_ENV] = signing.TEST_PRIVATE_KEY
-        os.environ[signing.LIVE_KEY_ID_ENV] = signing.TEST_KEY_ID
-
-    url = args.url
-    if not url:
-        reg = participants.registration(args.entrant)
-        if not reg or not reg.get("route"):
-            ap.error(f"no --url and entrants/{args.entrant}.json has no route")
-        url = reg["route"]["url"]
-
-    if not url.startswith("https://"):
-        # The arena only ever calls https, so a local fixture cannot be
-        # rehearsed through this path at all -- and failing once with the
-        # alternative named beats failing once per shape with the rule quoted.
-        print(f"{url} is not https, and the arena calls https only.\n"
-              f"For a local fixture use the contract probe instead:\n"
-              f"  python tools/probe_agent_api.py --url {url}")
-        return 2
-
-    tmp_entrants = tempfile.mkdtemp(prefix="ssa-rehearse-entrants-")
-    tmp_replies = tempfile.mkdtemp(prefix="ssa-rehearse-replies-")
-    with open(os.path.join(tmp_entrants, args.entrant + ".json"), "w") as fh:
-        json.dump({"entrant_id": args.entrant, "name": "rehearsal",
-                   "type": "participant", "route": {"kind": "agent_api", "url": url}}, fh)
-    participants.ENTRANTS = tmp_entrants
-    os.environ["SSA_REPLIES_DIR"] = tmp_replies
-
+    saved_env = {
+        k: os.environ.get(k)
+        for k in (signing.LIVE_KEY_ENV, signing.LIVE_KEY_ID_ENV, "SSA_REPLIES_DIR")
+    }
+    saved_entrants = participants.ENTRANTS
+    tmp_entrants = None
+    tmp_replies = None
     try:
+        if args.signing_key_env:
+            private = os.environ.get(args.signing_key_env)
+            if not private:
+                ap.error(f"{args.signing_key_env} is not set")
+            os.environ[signing.LIVE_KEY_ENV] = private
+            os.environ[signing.LIVE_KEY_ID_ENV] = args.key_id
+        else:
+            os.environ[signing.LIVE_KEY_ENV] = signing.TEST_PRIVATE_KEY
+            os.environ[signing.LIVE_KEY_ID_ENV] = signing.TEST_KEY_ID
+
+        url = args.url
+        if not url:
+            reg = participants.registration(args.entrant)
+            if not reg or not reg.get("route"):
+                ap.error(f"no --url and entrants/{args.entrant}.json has no route")
+            url = reg["route"]["url"]
+
+        if not url.startswith("https://"):
+            # The arena only ever calls https, so a local fixture cannot be
+            # rehearsed through this path at all -- and failing once with the
+            # alternative named beats failing once per shape with the rule quoted.
+            print(f"{url} is not https, and the arena calls https only.\n"
+                  f"For a local fixture use the contract probe instead:\n"
+                  f"  python tools/probe_agent_api.py --url {url}")
+            return 2
+
+        tmp_entrants = tempfile.mkdtemp(prefix="ssa-rehearse-entrants-")
+        tmp_replies = tempfile.mkdtemp(prefix="ssa-rehearse-replies-")
+        with open(os.path.join(tmp_entrants, args.entrant + ".json"), "w") as fh:
+            json.dump({"entrant_id": args.entrant, "name": "rehearsal",
+                       "type": "participant", "route": {"kind": "agent_api", "url": url}}, fh)
+        participants.ENTRANTS = tmp_entrants
+        os.environ["SSA_REPLIES_DIR"] = tmp_replies
+
         import jsonschema
         with open(os.path.join(ROOT, "schema", "forecast.schema.json")) as fh:
             schema = json.load(fh)
@@ -153,8 +160,16 @@ def main(argv=None):
         print(f"\n{len(shapes) - failures} of {len(shapes)} shapes filed and validated")
         return 1 if failures else 0
     finally:
-        shutil.rmtree(tmp_entrants, ignore_errors=True)
-        shutil.rmtree(tmp_replies, ignore_errors=True)
+        participants.ENTRANTS = saved_entrants
+        for k, prev in saved_env.items():
+            if prev is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = prev
+        if tmp_entrants:
+            shutil.rmtree(tmp_entrants, ignore_errors=True)
+        if tmp_replies:
+            shutil.rmtree(tmp_replies, ignore_errors=True)
 
 
 if __name__ == "__main__":

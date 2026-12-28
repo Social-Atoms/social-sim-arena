@@ -15,7 +15,17 @@ import requests
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from cryptography.hazmat.primitives import serialization
 from cryptography.exceptions import UnsupportedAlgorithm
-from ssa.signed_forecasts import AUDIENCE, ORIGIN, PATH, signing_bytes, stamp
+from ssa.signed_forecasts import (
+    AUDIENCE,
+    ORIGIN,
+    PATH,
+    IntakeError,
+    digest,
+    parse_body,
+    signing_bytes,
+    stamp,
+    verify,
+)
 
 
 def load_private_key(path):
@@ -46,7 +56,41 @@ def unlock(load, data, secret):
                          'pip install bcrypt, or generate the key with -N ""') from None
 
 
-def main():
+def _local_dry_run(raw, meta, audience, key, now):
+    """Validate answer JSON, self-verify the signature, and check local registration."""
+    body = parse_body(raw)
+    if body.get('entrant') != meta['entrant']:
+        raise IntakeError('entrant_mismatch')
+    round_id = body.get('round_id')
+    if not isinstance(round_id, str) or not round_id.strip():
+        raise IntakeError('missing_round_id')
+    pub_b64 = base64.b64encode(
+        key.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    ).decode()
+    synthetic_reg = {
+        'entrant_id': meta['entrant'],
+        'status': 'active',
+        'keys': [{'id': meta['key-id'], 'alg': 'ed25519', 'public': pub_b64, 'revoked': False}],
+    }
+    verify(meta, raw, synthetic_reg, audience, now, fresh=True)
+    reg_path = Path(__file__).resolve().parents[1] / 'entrants' / f"{meta['entrant']}.json"
+    registry_checked = False
+    if reg_path.is_file():
+        reg = json.loads(reg_path.read_text(encoding='utf-8'))
+        verify(meta, raw, reg, audience, now, fresh=True)
+        registry_checked = True
+    return {
+        'status': 'dry_run_ok',
+        'entrant': meta['entrant'],
+        'key_id': meta['key-id'],
+        'round_id': round_id,
+        'audience': audience,
+        'body_sha256': digest(raw),
+        'registry_checked': registry_checked,
+    }
+
+
+def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument('--generate-key')
     p.add_argument('--key')
@@ -57,7 +101,9 @@ def main():
     p.add_argument('--url', default=ORIGIN)
     p.add_argument('--answer')
     p.add_argument('--request-file', help='Saved signed request for safe retries; contains plaintext, keep private')
-    args = p.parse_args()
+    p.add_argument('--dry-run', action='store_true',
+                   help='Validate answer JSON and Ed25519 signature locally without sending a POST')
+    args = p.parse_args(argv)
     if args.generate_key:
         key = Ed25519PrivateKey.generate()
         fd = os.open(args.generate_key, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -66,6 +112,23 @@ def main():
                                         serialization.NoEncryption()))
         print(base64.b64encode(key.public_key().public_bytes(serialization.Encoding.Raw,
                                                             serialization.PublicFormat.Raw)).decode())
+        return
+    if args.dry_run:
+        if not all((args.key, args.entrant, args.answer)):
+            p.error('--dry-run requires --key --entrant --answer')
+        raw = Path(args.answer).read_bytes()
+        now = datetime.now(timezone.utc)
+        meta = {'entrant': args.entrant, 'key-id': args.key_id, 'request-id': str(uuid.uuid4()),
+                'timestamp': stamp(now)}
+        key = load_private_key(args.key)
+        meta['signature'] = base64.b64encode(key.sign(signing_bytes(meta, raw, args.audience))).decode()
+        try:
+            summary = _local_dry_run(raw, meta, args.audience, key, now)
+        except IntakeError as err:
+            print(json.dumps({'status': 'dry_run_failed', 'error': err.code}))
+            raise SystemExit(1) from None
+        summary['url'] = args.url.rstrip('/') + PATH
+        print(json.dumps(summary))
         return
     if not args.url or not args.url.startswith('https://') or not args.request_file:
         p.error('--url HTTPS and --request-file are required')
