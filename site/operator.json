@@ -20,13 +20,6 @@
       "last_error": "last successful fetch exceeded its freshness budget",
       "required_action": "retry on the next refresh; preserve the last valid vintage",
       "state": "retryable_failure"
-    },
-    {
-      "id": "sb_generic",
-      "kind": "source",
-      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 56 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 56 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
-      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
-      "state": "stale"
     }
   ],
   "counts": {
@@ -40,20 +33,20 @@
     },
     "sources": {
       "deadline_risk": 0,
-      "healthy": 29,
+      "healthy": 30,
       "retryable_failure": 2,
-      "stale": 2,
+      "stale": 1,
       "unresolvable": 0
     }
   },
   "entrant_round_states": [
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "claude-sonnet-web",
-      "estimated_spend": 0.07065,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/claude-sonnet-web.json"
+        "forecast=forecasts/aaii-2026-12-31/claude-sonnet-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -66,11 +59,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "claude-sonnet-web-superfc",
-      "estimated_spend": 0.07065,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/claude-sonnet-web-superfc.json"
+        "forecast=forecasts/aaii-2026-12-31/claude-sonnet-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -83,11 +76,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "deepseek-pro-web",
-      "estimated_spend": 0.010348,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/deepseek-pro-web.json"
+        "forecast=forecasts/aaii-2026-12-31/deepseek-pro-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -100,11 +93,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "deepseek-pro-web-superfc",
-      "estimated_spend": 0.010348,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/deepseek-pro-web-superfc.json"
+        "forecast=forecasts/aaii-2026-12-31/deepseek-pro-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -117,11 +110,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gemini-pro-web",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/gemini-pro-web.json"
+        "forecast=forecasts/aaii-2026-12-31/gemini-pro-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -134,11 +127,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gemini-pro-web-superfc",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/gemini-pro-web-superfc.json"
+        "forecast=forecasts/aaii-2026-12-31/gemini-pro-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -151,11 +144,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gpt-5.6-luna-web",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/gpt-5.6-luna-web.json"
+        "forecast=forecasts/aaii-2026-12-31/gpt-5.6-luna-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -168,11 +161,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gpt-5.6-luna-web-superfc",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/gpt-5.6-luna-web-superfc.json"
+        "forecast=forecasts/aaii-2026-12-31/gpt-5.6-luna-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -185,11 +178,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "test-jay",
       "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/test-jay.json"
+        "forecast=forecasts/aaii-2026-12-31/test-jay.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -202,11 +195,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "worldvac-base",
       "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/worldvac-base.json"
+        "forecast=forecasts/aaii-2026-12-31/worldvac-base.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -219,11 +212,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "zhengzheng-agent",
       "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/aaii-2026-12-31/zhengzheng-agent.json"
+        "forecast=forecasts/aaii-2026-12-31/zhengzheng-agent.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -235,7 +228,7 @@
       "state": "succeeded"
     }
   ],
-  "generated_at": "2026-12-28T16:57:03Z",
+  "generated_at": "2026-12-29T01:58:49Z",
   "source_states": [
     {
       "alert": false,
@@ -243,7 +236,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-        "sources/aaii/2026-12-28.html sha256=1d232119732c09dca6dc688ed9872b80cfa6e98345035baef2299094cde33d8a"
+        "sources/aaii/2026-12-29.html sha256=1d232119732c09dca6dc688ed9872b80cfa6e98345035baef2299094cde33d8a"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -260,7 +253,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -277,13 +270,13 @@
       "estimated_spend": 0.0,
       "evidence": [
         "civiqs/approve_president_trump_2025 (107 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.age-18-34 (105 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.age-35-49 (106 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.age-50-64 (107 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.age-65_ (106 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.education-College_Graduate (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.education-Non-College_Graduate (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.education-Postgraduate (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.gender-Female (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.gender-Male (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.party-Democrat (107 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.party-Independent (107 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.party-Republican (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.race-Black_or_African-American (108 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.race-Hispanic_Latino (109 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.race-Other (109 snapshots; newest 2026-12-28); civiqs/approve_president_trump_2025.race-White (107 snapshots; newest 2026-12-28); civiqs/describe_feeling_us (108 snapshots; newest 2026-12-28); civiqs/economy_family_retro (107 snapshots; newest 2026-12-28); civiqs/economy_us_direction (108 snapshots; newest 2026-12-28); civiqs/economy_us_now (107 snapshots; newest 2026-12-28); civiqs/inflation_impact (107 snapshots; newest 2026-12-28)",
-        "fetched_days=0.7; changed_days=4.7; fetch_budget=2; change_budget=4; stale_keys=inflation_impact",
+        "fetched_days=1.1; changed_days=5.1; fetch_budget=2; change_budget=4; stale_keys=economy_family_retro,inflation_impact",
         "live attempt failed; same-source archive used"
       ],
       "last_error": "approve_president_trump_2025: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025; approve_president_trump_2025.party-Republican: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/approve_president_trump_2025?party=Republican; economy_us_now: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_now; economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; economy_family_retro: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_family_retro; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us; approve_president_trump_2025.party-Democrat: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/app",
       "next_deadline": "2026-12-29T15:00:00Z",
       "next_lock": "2026-12-29T15:00:00Z",
-      "next_retry": "2026-12-28T22:57:03Z",
+      "next_retry": "2026-12-29T07:58:49Z",
       "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
@@ -294,7 +287,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=5.1; changed_days=5.1; fetch_budget=22; change_budget=22"
+        "fetched_days=5.5; changed_days=5.5; fetch_budget=22; change_budget=22"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -311,7 +304,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.8; changed_days=0.8; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -359,12 +352,12 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=13.0; changed_days=13.0; fetch_budget=3; change_budget=30"
+        "fetched_days=13.4; changed_days=13.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
       "next_deadline": "2026-12-29T15:00:00Z",
       "next_lock": "2026-12-29T15:00:00Z",
-      "next_retry": "2026-12-28T22:57:03Z",
+      "next_retry": "2026-12-29T07:58:49Z",
       "required_action": "retry on the next refresh; preserve the last valid vintage",
       "route": null,
       "source": "lta-pv/bus",
@@ -375,12 +368,12 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=13.0; changed_days=13.0; fetch_budget=3; change_budget=30"
+        "fetched_days=13.4; changed_days=13.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
       "next_deadline": "2026-12-29T15:00:00Z",
       "next_lock": "2026-12-29T15:00:00Z",
-      "next_retry": "2026-12-28T22:57:03Z",
+      "next_retry": "2026-12-29T07:58:49Z",
       "required_action": "retry on the next refresh; preserve the last valid vintage",
       "route": null,
       "source": "lta-pv/train",
@@ -391,7 +384,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=2.0; changed_days=2.0; fetch_budget=8; change_budget=8"
+        "fetched_days=2.3; changed_days=2.3; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -407,7 +400,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=2.8; changed_days=2.8; fetch_budget=8; change_budget=8"
+        "fetched_days=3.2; changed_days=3.2; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -424,7 +417,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=2.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.8; changed_days=2.8; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -441,7 +434,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -457,7 +450,7 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "113 complete weekly observations across 19 round(s)"
+        "119 complete weekly observations across 20 round(s)"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -473,8 +466,8 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-28.csv sha256=4cc6efe18ce193393f755566a29cb085564618c60a0099b0391dd988f2542ad9"
+        "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
+        "sources/sb_approval/2026-12-29.csv sha256=f6f1a8404fc06c30f140d1f56fd7e8ca96bb694038d90facb621d7c9e846beac"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -486,20 +479,20 @@
       "state": "healthy"
     },
     {
-      "alert": true,
+      "alert": false,
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=34.7; changed_days=54.7; fetch_budget=2; change_budget=10"
+        "same-source sources/sb_generic/2026-11-23.csv sha256=5a0ff534563f708376cf8ad6f79d6ef199cf5d965427d25b30c9e2d8387dca9d fetched_at=2026-11-23T23:56:56Z"
       ],
-      "last_error": "live attempt failed (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 56 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release); no valid same-source archive was usable (RuntimeError: sb_generic HTTP 200 but newest observation is 2026-11-02, 56 days old: frozen page exceeds the 21-day freshness limit; refusing to archive changing wrapper bytes as a new release)",
+      "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
       "next_lock": "2026-12-29T15:00:00Z",
-      "next_retry": "2026-12-28T22:57:03Z",
-      "required_action": "inspect upstream freshness; do not resolve a new round until the source moves",
+      "next_retry": null,
+      "required_action": "none",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
       "source": "sb_generic",
-      "state": "stale"
+      "state": "healthy"
     },
     {
       "alert": false,
@@ -539,7 +532,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.8; changed_days=0.8; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -555,7 +548,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=49.7; changed_days=49.7; fetch_budget=400; change_budget=400"
+        "fetched_days=50.0; changed_days=50.0; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -571,7 +564,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=49.7; changed_days=49.7; fetch_budget=400; change_budget=400"
+        "fetched_days=50.0; changed_days=50.0; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -684,7 +677,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.8; changed_days=0.8; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -701,7 +694,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.4; changed_days=3.4; fetch_budget=3; change_budget=30"
+        "fetched_days=0.8; changed_days=3.8; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
@@ -717,8 +710,8 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=9.8; fetch_budget=3; change_budget=40",
-        "sources/umich/2026-12-28.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
+        "fetched_days=-0.0; changed_days=10.2; fetch_budget=3; change_budget=40",
+        "sources/umich/2026-12-29.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
       ],
       "last_error": null,
       "next_deadline": "2026-12-29T15:00:00Z",
