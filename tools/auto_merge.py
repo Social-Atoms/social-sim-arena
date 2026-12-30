@@ -107,10 +107,11 @@ def unchanged(pr):
     return api(f"pulls/{pr['number']}", PULL) == [pr]
 
 
-def changed_files(number):
-    """The first page is enough: anything but one file is not accepted."""
-    return api(f"pulls/{number}/files?per_page=100", 
-               ".[] | {filename, status, sha, previous: .previous_filename}")
+def changed_files(base, sha):
+    """What `sha` changes since it left `base`. Two fixed commits, so a push
+    while this runs cannot change the answer. GitHub lists up to 300 files."""
+    return api(f"compare/{base}...{sha}?per_page=1",
+               ".files[] | {filename, status, sha, previous: .previous_filename}")
 
 
 def blob(sha):
@@ -248,7 +249,11 @@ def judge(files, author, read, base):
     # A short first segment is matched whole, so that nobody can register
     # `the-x` and send everyone whose name starts with "the" to a person.
     teams = {family(d["entrant_id"]) for d in others if d["type"] == "participant"}
-    if family(entrant) in teams or any(
+    # Rows the site combines from several entrants (`vac-combined`) show the
+    # first segment as their name.
+    with open(validate_submission.RESERVED_FILE, encoding="utf-8") as f:
+        rows = {family(x) for x in json.load(f)["exact"]}
+    if family(entrant) in teams or shown in teams | rows or any(
             x.startswith(f) for f in teams if len(f) >= 5 for x in (entrant, shown)):
         return no(MAINTAINER, "its id or name starts like another team's")
     if len(mine) >= MAX_PER_LOGIN:
@@ -266,8 +271,8 @@ def quote(text):
 def reply_body(state, author, sha, detail=""):
     """The one reply a pull request carries. Pure, so it is tested directly."""
     if state == ACCEPTED:
-        text = (f"Thanks @{author}. Your registration passed every check and is "
-                "now on `main`. The bot adds the file itself, so this pull "
+        text = (f"Thanks @{author}. Your registration, as of commit {sha[:12]}, "
+                "passed every check and is now on `main`. The bot adds the file itself, so this pull "
                 "request is closed rather than merged; nothing more is needed "
                 "here.\n\n"
                 "Next: send signed forecasts with the private key that matches the "
@@ -312,8 +317,9 @@ def answer(number, state, author, sha, detail, old):
         print(f"#{number}: label not set ({quote(err)})")      # the reply is what counts
 
 
-def add_to_main(number, name, text, received, base):
-    """Commit the file on top of `base`, the commit it was judged against."""
+def add_to_main(pr, name, text, received, base):
+    """Commit the file on top of `base`, the commit it was judged against.
+    Returns the new commit, or None if the pull request changed meanwhile."""
     tree = send("POST", "git/trees", {
         "base_tree": git("rev-parse", f"{base}^{{tree}}").strip(),
         "tree": [{"path": name, "mode": "100644", "type": "blob", "content": text}]})
@@ -321,12 +327,15 @@ def add_to_main(number, name, text, received, base):
     commit = send("POST", "git/commits", {
         # No contributor's words here, not even the id: commit messages are
         # scanned (hygiene.yml) and act on issues.
-        "message": f"Accept a registration (from #{number})\n\nReceived-At: {received}",
+        "message": f"Accept a registration (from #{pr['number']})\n\nReceived-At: {received}",
         "tree": tree["sha"], "parents": [base], "author": who, "committer": who})
+    if not unchanged(pr):                 # the last moment it can still stop
+        return None
     try:
         send("PATCH", "git/refs/heads/main", {"sha": commit["sha"], "force": False})
     except Exception as err:              # noqa: BLE001 - refused, or done and not heard
         raise Stop(f"main was not confirmed updated: {err}") from err
+    return commit["sha"]
 
 
 def close(number):
@@ -347,7 +356,8 @@ def added_today(base=MAIN):
 
 def process(pr, room, received, base, wrote, dry_run=False):
     """Handle one pull request; returns its state, or None if left alone.
-    `wrote` is called as soon as a file is on main, whatever happens next."""
+    `wrote` gets the new commit as soon as a file is on main, whatever happens
+    next."""
     number, sha, author = pr["number"], pr["head"], pr["author"]
     if pr["draft"] or author.lower() in validate_submission.MAINTAINERS:
         return None
@@ -356,7 +366,7 @@ def process(pr, room, received, base, wrote, dry_run=False):
     before = said.group(2) if said and said.group(1) == sha else None
     if before in (FIX, MAINTAINER):
         return None                       # answered at this commit already
-    files = changed_files(number)
+    files = changed_files(base, sha)
     if not any((path or "").startswith("entrants/")
                for f in files for path in (f["filename"], f.get("previous"))):
         return None
@@ -366,13 +376,16 @@ def process(pr, room, received, base, wrote, dry_run=False):
     print(f"#{number} @{author}: {state} {quote(detail)}")
     if dry_run or state == before == WAITING:
         return state
-    if not unchanged(pr):
+    # First the file, then the reply: "is on main" must be true when said.
+    if state == ACCEPTED and text is not None:
+        commit = add_to_main(pr, name, text, received, base)
+        if commit:
+            wrote(commit)
+    else:
+        commit = unchanged(pr)
+    if not commit:
         print(f"#{number}: changed while it was being read; left for the next run")
         return None
-    if state == ACCEPTED and text is not None:
-        # First the file, then the reply: "is on main" must be true when said.
-        add_to_main(number, name, text, received, base)
-        wrote()
     answer(number, state, author, sha, detail, old)
     if state == ACCEPTED and unchanged(pr):
         close(number)
@@ -384,28 +397,36 @@ def sweep(dry_run=False, only=None):
     received = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     stop = time.monotonic() + SWEEP_SECONDS
     base = fetch_main()
+    if not dry_run and base != git("rev-parse", "HEAD").strip():
+        # The rules in this checkout are older than main's; use main's.
+        print("main moved since checkout; the next run starts from it")
+        return 0
     room = min(MAX_PER_RUN, MAX_PER_DAY - added_today())
     prs = sorted((p for p in open_pull_requests() if only in (None, p["number"])),
                  key=lambda p: p["number"])
     # Start one further along each run, so that with n pull requests open each
     # is read first within n runs, whatever the ones around it do.
     turn = int(os.environ.get("GITHUB_RUN_NUMBER", 0)) % max(1, len(prs))
-    failed, stale = 0, False
+    failed, mine = 0, None                # `mine`: our commit, not yet read back
 
-    def wrote():
-        nonlocal room, stale
-        room, stale = room - 1, True
+    def wrote(commit):
+        nonlocal room, mine
+        room, mine = room - 1, commit
 
     for pr in prs[turn:] + prs[:turn]:
         if time.monotonic() > stop:
             print("time is up; the rest wait for the next run")
             break
         try:
-            if stale:                     # judge against what was just written
+            if mine:                      # judge against what was just written
                 try:
-                    base, stale = fetch_main(), False
+                    base = fetch_main()
                 except Exception as err:  # noqa: BLE001
                     raise Stop(f"main could not be read again: {err}") from err
+                if base != mine:
+                    print("someone else changed main; the rest wait for the next run")
+                    break
+                mine = None
             process(pr, room, received, base, wrote, dry_run)
         except Stop as err:
             print(f"#{pr['number']}: STOPPED {quote(err)}")

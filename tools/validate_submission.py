@@ -144,6 +144,18 @@ def canonical_sha256(obj):
     return hashlib.sha256(blob).hexdigest()
 
 
+def _unique(pairs):
+    """Python keeps the last of two equal keys and would hide the first."""
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("a key appears twice in one object")
+    return out
+
+
+def _no_constant(name):
+    raise ValueError(f"{name} is not JSON")
+
+
 def _strings(value):
     """Every string inside a JSON value."""
     if isinstance(value, str):
@@ -159,8 +171,8 @@ def validate_entrant(path, author=None, base_ref=None):
         fail(f"{rel}: is a symbolic link; a registration must be a plain JSON file")
     with open(path) as f:
         try:
-            e = json.load(f)
-        except json.JSONDecodeError as err:
+            e = json.load(f, object_pairs_hook=_unique, parse_constant=_no_constant)
+        except ValueError as err:
             fail(f"{rel}: not valid JSON: {err}")
     try:
         import jsonschema
