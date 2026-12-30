@@ -884,8 +884,9 @@ const VENDORS = [
   [/^grok/, 'grok', 'xAI'], [/^deepseek/, 'deepseek', 'DeepSeek'], [/^qwen/, 'qwen', 'Qwen'], [/^glm/, 'zhipu', 'Zhipu'],
   [/^kimi/, 'kimi', 'Moonshot'],
   // External entrants: one row per team, matched on the ids the team registered.
-  [/^vac-|^worldvac/, 'astraculum', 'Astraculum'], [/^h2oai/, 'h2oai', 'H2O.ai'], [/^apodex/, 'apodex', 'Apodex'],
-  [/^yulan/, 'yulan', 'Renmin University of China'], [/^zhengzheng/, 'ucsd', 'UC San Diego'], [/^xumi/, 'renlab', 'Renlab']
+  // A whole first segment, as tools/auto_merge.py reserves it, so another team's id cannot match.
+  [/^(vac|worldvac)(-|$)/, 'astraculum', 'Astraculum'], [/^h2oai(-|$)/, 'h2oai', 'H2O.ai'], [/^apodex(-|$)/, 'apodex', 'Apodex'],
+  [/^yulan(-|$)/, 'yulan', 'Renmin University of China'], [/^zhengzheng(-|$)/, 'ucsd', 'UC San Diego'], [/^xumi(-|$)/, 'renlab', 'Renlab']
 ];
 const VCOLOR_MODEL_VENDORS = new Set(['claude','openai','gemini','grok','deepseek','qwen','zhipu','kimi']);
 const vendorOf = id => { for(const [re,key] of VENDORS) if(re.test(id)) return key; return null; };

@@ -70,8 +70,10 @@ A registration is accepted only if all of this holds:
    registrations in this run and 15 in the last 24 hours. Past those last two
    limits, the reply says the registration is waiting for a later run.
 
-The bot does not merge the pull request. It writes the text it checked to `main`
-as a new file, with its own commit message, and closes the pull request. So
+The bot does not merge the pull request. It commits the text it checked to `main`
+as a new file, with its own commit message, on top of the exact `main` commit it
+checked against, and closes the pull request. If `main` or the pull request
+changed meanwhile, it writes nothing and looks again on the next run. So
 nothing else in the branch, its history or its description can take effect.
 
 These wait for a maintainer, with the `needs-maintainer` label: an endpoint
