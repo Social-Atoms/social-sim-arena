@@ -1,36 +1,31 @@
-"""Merge new registrations into main, on a schedule, with nobody online.
+"""Accept new registrations into main, on a schedule, with nobody online.
 
 `.github/workflows/registration-intake.yml` runs `--sweep` every 15 minutes.
-Each open pull request against main that touches `entrants/` is read, answered
-once per head commit, and merged only if all of this holds:
-
-  - exactly one file changes, and it is a new `entrants/<id>.json`;
-  - that file is a plain file (mode 100644) of at most MAX_BYTES;
-  - `tools/validate_submission.py --author <PR author>` passes, so its `github`
-    field names the pull request's author and its id is not one of ours;
-  - it is a `participant` with signing keys and no endpoint for us to call;
-  - its key and display name are not already another entrant's;
-  - the account, the day and the run are under their limits.
-
-Everything else gets a reply: a failed check says what to fix, and anything
-that needs judgement (an endpoint, an edit, a second file) waits for a person.
+Each open pull request against main that touches `entrants/` is read and
+answered once per head commit. One that adds a single valid
+`entrants/<id>.json` is accepted; `judge` holds the rules, and
+docs/registration.md states them. A failed check gets a reply saying what to
+fix. Anything that needs judgement waits for a person.
 
 Why this is safe to run with write access:
 
-  - it is started by a clock on main, never by the pull request, and runs main's
-    own code. Nothing from a pull request is checked out or executed;
-  - the change is read from git at one pinned commit, not from GitHub's file
-    list, which describes whatever the head is at that moment. The merge names
-    the same commit, so swapping the content back and forth cannot help;
-  - no text a contributor wrote reaches the commit message, where
-    "Closes #12" would act, or an unescaped comment.
+  - A clock on main starts it, never the pull request, and it runs main's code.
+  - It never merges a pull request. It reads one file's text, checks that text,
+    writes exactly that text to main as a new plain file, and closes the pull
+    request. The branch's history, file modes, other files, description and
+    push timing therefore cannot reach main: a crafted history can make a
+    three-way merge change files that no diff of the pull request shows.
+  - Creating the file fails if the path exists, so it cannot replace anything.
+  - The commit message is ours, and replies quote contributor text inertly.
 """
 import argparse
+import base64
 import json
 import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 from datetime import datetime, timezone
 
@@ -38,32 +33,34 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import validate_submission  # noqa: E402
 
+MAIN = "origin/main"
 REGISTRATION = re.compile(r"entrants/([a-z0-9][a-z0-9_.-]{1,47})\.json")
 MAX_BYTES = 8192
 MAX_PER_LOGIN = 3     # entrants one account may add without a person looking
 MAX_PER_RUN = 5
 MAX_PER_DAY = 15
+COMMAND_SECONDS = 60
+SWEEP_SECONDS = 600   # the job itself stops at 15 minutes
 
-ACCEPTED, FIX, MAINTAINER = "accepted", "fix", "maintainer"
+ACCEPTED, FIX, MAINTAINER, WAITING = "accepted", "fix", "maintainer", "waiting"
 MARKER = "<!-- ssa-registration-intake -->"
 LABELS = {
     ACCEPTED: ("registration-accepted", "0e8a16",
-               "Registration passed the checks and was merged"),
+               "Registration passed the checks and is on main"),
     FIX: ("registration-needs-fix", "d93f0b",
           "Registration failed a check; the bot reply says what to change"),
     MAINTAINER: ("needs-maintainer", "fbca04",
-                 "Not a registration the bot merges; a maintainer will look"),
+                 "Not a registration the bot accepts; a maintainer will look"),
+    WAITING: ("registration-waiting", "c5def5",
+              "Registration passed; the bot's limit is reached for now"),
 }
 
 
-class Skip(Exception):
-    """Say nothing and look again on the next run."""
-
-
-def run(*args, check=True):
-    proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
-    if check and proc.returncode != 0:
-        raise RuntimeError(f"{' '.join(args[:4])}: {proc.stderr.strip()[:500]}")
+def run(*args):
+    proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
+                          timeout=COMMAND_SECONDS)
+    if proc.returncode != 0:
+        raise RuntimeError(f"{' '.join(args[:3])}: {proc.stderr.strip()[:300]}")
     return proc.stdout
 
 
@@ -75,50 +72,53 @@ def git(*args):
     return run("git", *args)
 
 
-def repo():
-    return os.environ["GITHUB_REPOSITORY"]
+def api(path, jq, *flags):
+    """JSON lines from the GitHub API. Split on \\n only: `splitlines` also
+    breaks on characters a contributor can put inside a string."""
+    out = gh("api", *flags, f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}", "--jq", jq)
+    return [json.loads(line) for line in out.split("\n") if line.strip()]
 
+
+# --- reading GitHub ----------------------------------------------------------
 
 def open_pull_requests():
-    out = gh("api", "--paginate",
-             f"repos/{repo()}/pulls?state=open&base=main&sort=created&direction=asc&per_page=100",
-             "--jq", ".[] | {number, draft, base: .base.ref, head: .head.sha, "
-                     "author: .user.login}")
-    return [json.loads(line) for line in out.splitlines() if line.strip()]
+    return api("pulls?state=open&base=main&per_page=100",
+               ".[] | {number, draft, head: .head.sha, author: .user.login}",
+               "--paginate")
 
 
-def fetch(number, sha):
-    """Fetch main and the pull request; its head must still be `sha`."""
-    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main",
-        f"+refs/pull/{number}/head:refs/pr/{number}")
-    if git("rev-parse", f"refs/pr/{number}").strip() != sha:
-        raise Skip("the head moved while it was being read")
+def changed_files(number):
+    """The first page is enough: anything but one file is not accepted."""
+    return api(f"pulls/{number}/files?per_page=100", ".[] | {filename, status, sha}")
 
 
-def changes(sha, base="origin/main"):
-    """[(status, mode, path)] of what merging `sha` would change, from git."""
-    fork = git("merge-base", base, sha).strip()
-    fields = git("diff", "--raw", "-z", "--no-renames", "--no-abbrev", fork, sha).split("\0")
-    out = []
-    for meta, path in zip(fields[0::2], fields[1::2]):
-        _old, mode, _a, _b, status = meta.lstrip(":").split()
-        out.append((status, mode, path))
-    return out
+def blob(sha):
+    """A file's bytes, or None when it is too large to be a registration."""
+    row, = api(f"git/blobs/{sha}",
+               f"if .size > {MAX_BYTES} then {{size}} else {{size, content}} end")
+    return base64.b64decode(row["content"]) if "content" in row else None
 
 
-def fold(name):
-    """A display name reduced to what a reader would confuse."""
-    text = unicodedata.normalize("NFKC", str(name)).casefold()
-    return "".join(c for c in text if c.isalnum())
+def our_reply(number):
+    """The bot's reply on this pull request, {id, body}, or None."""
+    rows = api(f"issues/{number}/comments?per_page=100",
+               '.[] | select(.user.login == "github-actions[bot]") | {id, body}',
+               "--paginate")
+    return next((r for r in rows if MARKER in r["body"]), None)
 
 
-def existing_entrants(base="origin/main"):
+# --- the rules ---------------------------------------------------------------
+
+def existing_entrants(base):
     paths = [p for p in git("ls-tree", "--name-only", base, "entrants/").split()
              if REGISTRATION.fullmatch(p)]
     text = git("show", *(f"{base}:{p}" for p in paths)) if paths else ""
-    docs, at, decoder = [], 0, json.JSONDecoder()
-    while text[at:].strip():              # one JSON document after another
-        at += len(text[at:]) - len(text[at:].lstrip())
+    docs, decoder, at = [], json.JSONDecoder(), 0
+    while True:                           # one JSON document after another
+        while at < len(text) and text[at].isspace():
+            at += 1
+        if at == len(text):
+            break
         doc, at = decoder.raw_decode(text, at)
         docs.append(doc)
     if len(docs) != len(paths):
@@ -126,80 +126,98 @@ def existing_entrants(base="origin/main"):
     return docs
 
 
-def validate(name, text, author, base="origin/main"):
-    """Main's validator on the file's text, written to its own path as a new
-    plain file and removed again. The path is known not to exist on `base`."""
+def validate(name, text, author, base):
+    """Main's validator on the text, at its own path, then removed again."""
     path = os.path.join(ROOT, name)
-    with open(path, "x", encoding="utf-8") as f:
+    with open(path, "x", encoding="utf-8", newline="") as f:
         f.write(text)
     try:
         proc = subprocess.run(
             [sys.executable, os.path.join(ROOT, "tools", "validate_submission.py"),
              "--author", author, "--base", base, name],
-            cwd=ROOT, capture_output=True, text=True)
+            cwd=ROOT, capture_output=True, text=True, timeout=COMMAND_SECONDS)
     finally:
         os.remove(path)
-    report = (proc.stdout + proc.stderr).strip()
-    if "SCHEMA NOT CHECKED" in report or "NOT checked" in report:
-        raise RuntimeError("jsonschema is missing; refusing to judge without the schema")
-    return proc.returncode == 0, report
+    return proc.returncode == 0, (proc.stdout + proc.stderr).strip()
 
 
-def judge(changed, sha, author, base="origin/main"):
-    """(state, detail, entrant_id) for one pull request's change."""
-    if len(changed) != 1:
-        return MAINTAINER, f"it changes {len(changed)} files, not one new registration", None
-    status, mode, name = changed[0]
+def fold(name):
+    """A display name as the boards cut it, reduced to letters and digits."""
+    shown = re.split(r" \(| \u00b7 ", str(name))[0]
+    return "".join(c for c in unicodedata.normalize("NFKC", shown).casefold()
+                   if c.isalnum())
+
+
+def family(entrant_id):
+    """`claude` for claude-opus-news: the part a team's ids share, and the part
+    the site picks a logo by."""
+    return re.split(r"[-_.]", entrant_id)[0]
+
+
+def judge(files, author, read=blob, base=MAIN):
+    """(state, detail, name, text) for one pull request's files."""
+    def no(state, detail):
+        return state, detail, None, None
+
+    if len(files) != 1:
+        return no(MAINTAINER, "it changes more than one file")
+    name = files[0]["filename"]
     match = REGISTRATION.fullmatch(name)
     if not match:
-        return MAINTAINER, "the changed file is not entrants/<id>.json", None
-    if status != "A":
-        return MAINTAINER, "it edits or removes an existing registration", None
-    if mode != "100644":
-        return MAINTAINER, f"the file is not a plain file (mode {mode})", None
-    if git("ls-tree", "--name-only", base, "--", name).strip():
-        return FIX, f"{name} is already taken on main; pick another entrant_id", None
-    if int(git("cat-file", "-s", f"{sha}:{name}")) > MAX_BYTES:
-        return FIX, f"the file is larger than {MAX_BYTES} bytes", None
+        return no(MAINTAINER, "the changed file is not entrants/<id>.json")
+    if files[0]["status"] != "added":
+        return no(MAINTAINER, "it changes an existing registration")
+    data = read(files[0]["sha"])
+    if data is None:
+        return no(FIX, f"the file is larger than {MAX_BYTES} bytes")
     try:
-        text = git("show", f"{sha}:{name}")
+        text = data.decode("utf-8")
     except UnicodeDecodeError:
-        return FIX, "the file is not UTF-8 text", None
+        return no(FIX, "the file is not UTF-8 text")
+    if git("ls-tree", "--name-only", base, "--", name).strip():
+        if git("show", f"{base}:{name}") == text:     # an earlier run stopped half way
+            return no(MAINTAINER, "this exact file is already on main")
+        return no(FIX, f"{name} already exists on main; pick another entrant_id")
 
     valid, report = validate(name, text, author, base)
     if not valid:
-        return FIX, report, None
+        return no(FIX, report)
     doc = json.loads(text)
+    # The validator forgives spaces around the login; the count below cannot.
+    if doc["github"].lower() != author.lower():
+        return no(FIX, "the github line has extra characters around the account name")
     if doc["type"] != "participant":
-        return FIX, 'an outside entrant registers with "type": "participant"', None
+        return no(FIX, 'an outside entrant registers with "type": "participant"')
     if doc.get("route"):
-        return MAINTAINER, "it asks the arena to call an endpoint", None
+        return no(MAINTAINER, "it asks the arena to call an endpoint")
     if doc.get("status", "active") != "active":
-        return MAINTAINER, "a new registration is not marked active", None
+        return no(MAINTAINER, "a new registration is not marked active")
     if not any(not k.get("revoked") for k in doc.get("keys", [])):
-        return FIX, 'it has no usable signing key in "keys"', None
+        return no(FIX, 'it has no usable signing key in "keys"')
 
-    others = existing_entrants(base)
-    keys = {k["public"] for k in doc["keys"]}
-    if any(k["public"] in keys for o in others for k in o.get("keys", [])):
-        return MAINTAINER, "its public key already belongs to another entrant", None
+    def public(d):
+        return {base64.b64decode(k["public"]) for k in d.get("keys", [])}
+
+    everyone = existing_entrants(base)
+    mine = [d for d in everyone if (d.get("github") or "").lower() == author.lower()]
+    others = [d for d in everyone if d not in mine]
+    if any(public(doc) & public(d) for d in everyone):
+        return no(MAINTAINER, "its public key is already registered")
     shown = fold(doc["name"])
-    if not shown or shown in {fold(x) for o in others for x in (o["name"], o["entrant_id"])}:
-        return MAINTAINER, "its display name matches an existing entrant", None
-    slug = re.sub(r"[^a-z0-9.]+", "-", unicodedata.normalize("NFKC", doc["name"]).lower())
-    if validate_submission._reserved(slug.strip("-")):
-        return MAINTAINER, "its display name is one the arena uses", None
-    mine = sum((o.get("github") or "").lower() == author.lower() for o in others)
-    if mine >= MAX_PER_LOGIN:
-        return MAINTAINER, f"this account already has {mine} entrants", None
-    return ACCEPTED, "", match.group(1)
+    if not doc["name"].isascii() or not shown:
+        return no(MAINTAINER, "a person checks display names outside plain "
+                              "Latin letters, because look-alikes are easy to miss")
+    if shown in {fold(x) for d in everyone for x in (d["name"], d["entrant_id"])}:
+        return no(MAINTAINER, "its display name matches an existing entrant")
+    taken = {f for f in (family(d["entrant_id"]) for d in others) if len(f) >= 3}
+    if any(x.startswith(f) for f in taken for x in (match.group(1), shown)):
+        return no(MAINTAINER, "its id or name starts like an existing entrant's")
+    if len(mine) >= MAX_PER_LOGIN:
+        return no(MAINTAINER, f"this account already has {len(mine)} entrants")
+    return ACCEPTED, "", name, text
 
 
-def added_today(base="origin/main"):
-    out = git("log", base, "--since=24 hours ago", "--diff-filter=A",
-              "--name-only", "--format=", "--", "entrants/")
-    return len(set(out.split()))
-
+# --- acting ------------------------------------------------------------------
 
 def quote(text):
     """Contributor-influenced text, made inert inside a code block."""
@@ -210,16 +228,22 @@ def reply_body(state, author, sha, detail=""):
     """The one reply a pull request carries. Pure, so it is tested directly."""
     if state == ACCEPTED:
         text = (f"Thanks @{author}. Your registration passed every check and is "
-                "merged into `main` automatically.\n\n"
+                "now on `main`. The bot adds the file itself, so this pull "
+                "request is closed rather than merged; nothing more is needed "
+                "here.\n\n"
                 "Next: send signed forecasts with the private key that matches the "
                 "public key in your file. The intake accepts your key after the "
                 "next site update, usually within a few hours. Guide: "
                 "https://social-simulation-arena.com/docs.html\n\n"
                 "Your entrant appears on the board after its first scored question.")
+    elif state == WAITING:
+        text = (f"Thanks @{author}. Your registration passed every check. The bot "
+                "has reached its limit for now and will add it on a later run; "
+                "you do not need to do anything.")
     elif state == FIX:
-        text = (f"Thanks @{author}. The registration did not pass yet, so it is "
-                "not merged. Push a fix to this same pull request; it is checked "
-                "again within about 15 minutes.\n\nWhat the check said:\n\n```\n"
+        text = (f"Thanks @{author}. The registration did not pass yet. Push a fix "
+                "to this same pull request; it is checked again within about 15 "
+                "minutes.\n\nWhat the check said:\n\n```\n"
                 f"{quote(detail)}\n```\n\nCommon fixes:\n\n"
                 f"- The `github` line must read `\"github\": \"{author}\"`, the "
                 "account that opened this pull request. The form leaves it empty; "
@@ -228,81 +252,99 @@ def reply_body(state, author, sha, detail=""):
                 "- Each key needs a unique `id`, `\"alg\": \"ed25519\"` and the "
                 "44-character base64 public key ending in `=`.")
     else:
-        text = (f"Thanks @{author}. The bot does not merge this pull request by "
+        text = (f"Thanks @{author}. The bot does not accept this pull request by "
                 f"itself: {quote(detail)}. A maintainer will look at it.")
     return f"{MARKER}\n<!-- head:{sha} state:{state} -->\n{text}"
 
 
-def our_reply(number):
-    """(comment id, body) of the bot's reply on this pull request, or None."""
-    out = gh("api", "--paginate", f"repos/{repo()}/issues/{number}/comments",
-             "--jq", ".[] | {id, login: .user.login, body}")
-    for line in out.splitlines():
-        c = json.loads(line) if line.strip() else {}
-        if c.get("login") == "github-actions[bot]" and MARKER in (c.get("body") or ""):
-            return c["id"], c["body"]
-    return None
-
-
 def answer(number, state, author, sha, detail, old):
     body = reply_body(state, author, sha, detail)
+    where = f"repos/{os.environ['GITHUB_REPOSITORY']}/issues"
     if old:
-        gh("api", "-X", "PATCH", f"repos/{repo()}/issues/comments/{old[0]}",
-           "-f", f"body={body}")
+        gh("api", "-X", "PATCH", f"{where}/comments/{old['id']}", "-f", f"body={body}")
     else:
-        gh("pr", "comment", str(number), "--body", body)
-    name, color, desc = LABELS[state]
-    gh("label", "create", name, "--color", color, "--description", desc, "--force")
-    gh("pr", "edit", str(number), "--add-label", name,
+        gh("api", "-X", "POST", f"{where}/{number}/comments", "-f", f"body={body}")
+    label, color, desc = LABELS[state]
+    gh("label", "create", label, "--color", color, "--description", desc, "--force")
+    gh("pr", "edit", str(number), "--add-label", label,
        *sum((["--remove-label", LABELS[k][0]] for k in LABELS if k != state), []))
 
 
-def merge(number, sha, entrant, author, received):
-    # The subject is ours: a pull request title could carry "Closes #12".
-    gh("pr", "merge", str(number), "--squash", "--match-head-commit", sha,
-       "--subject", f"Register entrant {entrant} (#{number})",
-       "--body", f"Received-At: {received}\nValidated at {sha[:12]}, by {author}")
+def add_to_main(number, name, text, author, received):
+    """Create the file. No `sha` is sent, so GitHub refuses an existing path."""
+    who = ("name=ssa-bot", "email=actions@github.com")
+    gh("api", "-X", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{name}",
+       "-f", "branch=main",
+       "-f", f"message=Register entrant {REGISTRATION.fullmatch(name).group(1)} "
+             f"(from #{number})\n\nOpened by {author}\nReceived-At: {received}",
+       "-f", "content=" + base64.b64encode(text.encode("utf-8")).decode(),
+       *sum((["-f", f"{role}[{x.split('=')[0]}]={x.split('=')[1]}"]
+             for role in ("author", "committer") for x in who), []))
 
 
-def process(pr, received, dry_run=False, may_merge=True):
+def close(number):
+    gh("api", "-X", "PATCH", f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{number}",
+       "-f", "state=closed")
+
+
+def fetch_main():
+    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+
+
+def added_today(base=MAIN):
+    out = git("log", base, "--since=24 hours ago", "--diff-filter=A",
+              "--name-only", "--format=", "--", "entrants/")
+    return len(set(out.split()))
+
+
+def process(pr, room, received, dry_run=False):
     """Handle one pull request; returns its state, or None if left alone."""
     number, sha, author = pr["number"], pr["head"], pr["author"]
-    if pr["draft"] or pr["base"] != "main":
-        return None
-    fetch(number, sha)
-    changed = changes(sha)
-    if not any(path.startswith("entrants/") for _s, _m, path in changed):
-        return None
-    if author.lower() in validate_submission.MAINTAINERS:
+    if pr["draft"] or author.lower() in validate_submission.MAINTAINERS:
         return None
     old = our_reply(number)
-    if old and f"head:{sha} state:" in old[1] and f"state:{ACCEPTED} " not in old[1]:
+    said = re.search(r"head:(\w+) state:(\w+)", old["body"]) if old else None
+    before = said.group(2) if said and said.group(1) == sha else None
+    if before in (FIX, MAINTAINER):
         return None                       # answered at this commit already
-    state, detail, entrant = judge(changed, sha, author)
+    files = changed_files(number)
+    if not any(f["filename"].startswith("entrants/") for f in files):
+        return None
+    state, detail, name, text = judge(files, author)
+    if state == ACCEPTED and room <= 0:
+        state = WAITING
     print(f"#{number} @{author}: {state} {quote(detail)}")
-    if state == ACCEPTED and not may_merge:
-        raise Skip("a merge limit is reached")
-    if dry_run:
+    if dry_run or state == before == WAITING:
         return state
     if state == ACCEPTED:
-        # Merge first: a reply that says "merged" must be true.
-        merge(number, sha, entrant, author, received)
+        # First the file, then the reply: "is on main" must be true when said.
+        add_to_main(number, name, text, author, received)
     answer(number, state, author, sha, detail, old)
+    if state == ACCEPTED:
+        close(number)
+        fetch_main()                      # the next one is judged against it
     return state
 
 
 def sweep(dry_run=False, only=None):
+    import jsonschema  # noqa: F401  without it the validator checks far less
     received = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    stop = time.monotonic() + SWEEP_SECONDS
+    fetch_main()
     room = min(MAX_PER_RUN, MAX_PER_DAY - added_today())
+    prs = sorted((p for p in open_pull_requests() if only in (None, p["number"])),
+                 key=lambda p: p["number"])
+    # Start somewhere else each run, so a pile of pull requests at the front
+    # cannot keep the rest from ever being read.
+    turn = int(os.environ.get("GITHUB_RUN_NUMBER", 0)) * 25 % max(1, len(prs))
     failed = 0
-    for pr in open_pull_requests():
-        if only and pr["number"] != only:
-            continue
+    for pr in prs[turn:] + prs[:turn]:
+        if time.monotonic() > stop:
+            print("time is up; the rest wait for the next run")
+            break
         try:
-            if process(pr, received, dry_run, may_merge=room > 0) == ACCEPTED:
+            if process(pr, room, received, dry_run) == ACCEPTED:
                 room -= 1
-        except Skip as why:
-            print(f"#{pr['number']}: left for the next run ({why})")
         except Exception as err:          # noqa: BLE001 - one bad PR must not stop the rest
             failed += 1
             print(f"#{pr['number']}: ERROR {quote(err)}")
@@ -315,7 +357,7 @@ def main(argv=None):
                     help="read every open pull request against main")
     ap.add_argument("--pr", type=int, help="only this pull request")
     ap.add_argument("--dry-run", action="store_true",
-                    help="judge and print; no reply, label or merge")
+                    help="judge and print; change nothing on GitHub")
     args = ap.parse_args(argv)
     return sweep(args.dry_run, args.pr)
 

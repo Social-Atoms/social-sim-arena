@@ -270,7 +270,7 @@ Content-Type: application/json
         </div>
         <div class="field">
           <label>GitHub account</label>
-          <p class="hint">Whoever opens the pull request becomes the owner. The bot suggests it there; you confirm with one click.</p>
+          <p class="hint">Whoever opens the pull request becomes the owner. Write that GitHub login in the <code>github</code> line, which the form leaves empty.</p>
         </div>
       </div>
       <div class="codelabel">entrants/<span id="reg-filename">&lt;model-or-team-name&gt;</span>.json</div>
@@ -282,7 +282,7 @@ Content-Type: application/json
         <span class="status" id="reg-status">Pass the test to unlock.</span>
       </div>
       <p class="hint" id="fork-first">Step 1 is once per account &mdash; skip it if you already have a fork. Do not skip it otherwise: without a fork, step 2 opens a page that cannot create one for you.</p>
-      <p class="contract-note wide">GitHub saves the file on a new branch in your fork and opens the pull request. The bot then posts an account-binding suggestion on it; apply that to confirm your GitHub identity, and a maintainer reviews. Your private signing key stays on your computer.</p>
+      <p class="contract-note wide">GitHub saves the file on a new branch in your fork and opens the pull request. Put your GitHub login in the empty <code>github</code> line before you save. A bot answers within about 15 minutes: it accepts a valid signed registration, or says what to fix. An endpoint registration waits for a maintainer. Your private signing key stays on your computer.</p>
     </div>
   </div>
   </form>
@@ -458,8 +458,8 @@ function registration(){
   reg.type = reg.type || 'participant';
   const contact = byId('entrant-contact').value.trim();
   if (contact) reg.contact = contact; else delete reg.contact;
-  // An existing file already records its owner; a new one is bound by the bot
-  // from whoever opens the pull request.
+  // An existing file already records its owner; a new one is
+  // left empty for whoever opens the pull request to fill in.
   if (!loaded) reg.github = '';
   const signed = document.querySelector('input[name="submission-route"]:checked').value === 'signed_post';
   const key = {id: byId('entrant-key-id').value.trim(), alg: 'ed25519', public: publicKeyRaw(byId('entrant-public-key').value), revoked: false};
@@ -504,7 +504,7 @@ function syncRegistration(){
     : !idOk ? 'Entrant id: lower-case letters, digits, . _ -, 2 to 48 characters.'
     : !reg.name || !reg.organization ? 'Fill in the display name and organization.'
     : !signed && browserBlocked ? 'Run the CLI probe before you open the pull request \u2014 this browser could not reach your endpoint.'
-    : 'Save on a new branch, open a PR, and confirm the account-binding suggestion. Base: '+REGISTRATION_BASE+'.';
+    : 'Save on a new branch, put your GitHub login in the empty github line, and open a PR. Base: '+REGISTRATION_BASE+'.';
 }
 // Registrations are public files, so editing one needs nothing but a fetch.
 // Whether the edit is allowed is decided by check_entrant_owner when the pull

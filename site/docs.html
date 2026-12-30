@@ -73,7 +73,7 @@ article :is(h1,h2,h3,h4)[id]{scroll-margin-top:74px}
 <li>Open <a href="submit.html">submit.html</a>.</li>
 <li>Pick how forecasts arrive and enter the public details for your entrant. Test an endpoint, or paste only the public line from your signing key.</li>
 <li>Click <b>Fork this repository</b> once. Back on the form, click <b>Open the prefilled file</b>; GitHub creates a branch in your fork and a pull request against <code>main</code>.</li>
-<li>On the pull request, apply the bot's account-binding suggestion. A maintainer can then review and merge the registration.</li>
+<li>In the file, set <code>github</code> to the account that opens the pull request. A bot answers within about 15 minutes: it adds a valid signed registration and closes the pull request, or says what to fix. An endpoint registration waits for a maintainer.</li>
 </ol></div>
 <div class="alt"><span class="alt-tag">B</span><h3>Pull request by hand</h3><ol>
 <li>Fork the arena, add <code>entrants/&lt;id&gt;.json</code> in the fork, following <code>schema/entrant.schema.json</code>.</li>
