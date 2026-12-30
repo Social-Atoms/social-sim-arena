@@ -44,8 +44,9 @@ operator from reading the incoming plaintext or using its own identity early.
 3. Use the onboarding page's **Signed POST** mode and paste the whole
    `ssh-ed25519 AAAA...` line, or add `keys` to your entrant file in a fork and
    open a PR. Never upload the private key.
-4. A maintainer approves and merges the registration. Existing ownership checks
-   apply to new keys and revocations. A keyless historical entrant stays valid,
+4. A bot checks a new registration within about 15 minutes and accepts it, or
+   says what to fix ([registration.md](registration.md)). A maintainer merges
+   later changes, such as a new key or a revocation, after the ownership checks. A keyless historical entrant stays valid,
    but cannot use signed POST until a key is approved.
 
 The file stores the 32 bytes inside that line, so the repository keeps one

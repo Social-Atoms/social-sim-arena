@@ -62,7 +62,7 @@ def test_a_valid_registration_is_accepted_and_leaves_no_file_behind():
 def test_what_the_author_can_fix_is_explained():
     for bad, says in ((doc(github="someone-else"), "github"),
                       (doc(github=""), "github"),
-                      (doc(github="newcomer\n"), "github"),
+                      (doc(github="newcomer\n"), "control character"),
                       (doc(entrant_id="zz-other"), "does not match file name"),
                       (doc(keys=None), "signing key"),
                       (doc(keys=[{"id": "k1", "alg": "ed25519", "public": public(),
@@ -74,6 +74,10 @@ def test_what_the_author_can_fix_is_explained():
                       (doc(homepage='https://x.org/" onmouseover="alert(1)'), "schema"),
                       (doc(name="<img src=x onerror=alert(1)>"), "schema"),
                       (doc(organization="a\u202eb"), "schema"),
+                      (doc(organization="x\ud800"), "half of a character"),
+                      (doc(name="Zz Intake\n"), "control character"),
+                      (doc(keys=[{"id": "k1\n", "alg": "ed25519",
+                                  "public": public()}]), "control character"),
                       (b"../.git/config", "JSON"),        # what a symlink reads as
                       (b"\xff\xfe", "UTF-8"),
                       (None, "larger")):
@@ -82,8 +86,8 @@ def test_what_the_author_can_fix_is_explained():
     path, _d = entrants()[0]
     state, detail, *_ = judge(doc(), [added(path)])
     assert state == am.FIX and "already exists" in detail
-    with open(os.path.join(ROOT, path), "rb") as f:
-        assert judge(f.read(), [added(path)])[0] == am.FIX      # not its owner
+    same = [dict(added(path), sha=am.git("rev-parse", f"HEAD:{path}").strip())]
+    assert judge(doc(), same)[0] == am.FIX                      # not its owner
 
 
 def test_what_needs_a_person_waits_for_one():
@@ -170,53 +174,63 @@ def test_an_account_adds_variants_of_its_own_up_to_the_limit():
 class Hub:
     """GitHub, stubbed at `gh`. `prs` is [(pull request, files)]."""
 
-    def __init__(self, *prs, comments=(), refuse=(), data=None, break_on=None):
-        self.break_on = break_on
-        self.prs, self.comments, self.refuse = prs, list(comments), refuse
-        self.data, self.calls = data or doc(), []
+    def __init__(self, *prs, comments=(), break_on=None, now=None, unread=False):
+        self.prs, self.comments, self.break_on = prs, list(comments), break_on
+        self.now, self.unread = now or {}, unread
+        self.calls, self.fetches = [], 0
 
-    def gh(self, *a):
-        self.calls.append(a)
-        line = " ".join(a)
-        if "PUT" in a and any(f"(from #{n})" in line for n in self.refuse):
-            raise RuntimeError("sha wasn't supplied")
+    def fetch_main(self):
+        self.fetches += 1
+        if self.unread and self.fetches > 1:
+            raise RuntimeError("no network")
+        return am.git("rev-parse", "HEAD").strip()
+
+    def gh(self, *a, stdin=None):
+        line = " ".join(a) + " " + (stdin or "")
+        self.calls.append(line)
         if self.break_on and self.break_on in line:
             raise RuntimeError("broken")
-        if a[0] != "api" or "-X" in a:
+        if a[0] != "api":
             return ""
+        if "-X" in a:
+            return json.dumps({"sha": "c" * 40})
         path = next(x for x in a if x.startswith("repos/"))
         if "/pulls?" in path:
             rows = [p for p, _f in self.prs]
         elif path.endswith("/files?per_page=100"):
             rows = next(f for p, f in self.prs if f"/pulls/{p['number']}/" in path)
+        elif "/pulls/" in path:
+            rows = [{**p, **self.now} for p, _f in self.prs
+                    if path.endswith(f"/pulls/{p['number']}")]
         elif "/comments" in path:
             assert 'select(.user.login == "github-actions[bot]")' in line
             rows = self.comments
         else:
             eid = path.split("/entrants/")[1][:-5]
-            body = json.dumps(dict(json.loads(self.data), entrant_id=eid,
-                                   name=eid, keys=[{"id": "k", "alg": "ed25519",
-                                                    "public": public(eid)}]))
-            rows = [{"size": 9, "content": base64.b64encode(body.encode()).decode()}]
+            body = doc(entrant_id=eid, name=eid, keys=[
+                {"id": "k", "alg": "ed25519", "public": public(eid)}])
+            rows = [{"size": 9, "content": base64.b64encode(body).decode()}]
         # raw, as gh prints it: U+0085 inside a string must not split a line
         return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows)
 
-    def did(self, method, part):
-        return [c for c in self.calls if method in c and part in " ".join(c)]
+    def did(self, what):
+        return [c for c in self.calls if what in c]
+
+    def moved_main(self):
+        return self.did("-X PATCH repos/arena/test/git/refs/heads/main")
 
     def wrote(self):
-        return [c for c in self.calls if c[0] != "api" or "-X" in c]
+        return [c for c in self.calls if not c.startswith("api") or "-X" in c]
 
 
 def pull(number=9, name=PATH, **kw):
-    return ({"number": number, "draft": False, "head": SHA, "author": "newcomer", **kw},
-            [added(name)])
+    return ({"number": number, "draft": False, "state": "open", "base": "main",
+             "head": SHA, "author": "newcomer", **kw}, [added(name)])
 
 
 def sweep(hub, today=0, **kw):
-    saved = {n: getattr(am, n) for n in ("gh", "fetch_main", "added_today", "judge")}
-    am.gh, am.fetch_main, am.added_today = hub.gh, lambda: None, lambda: today
-    am.judge = lambda files, author: saved["judge"](files, author, read=am.blob, base="HEAD")
+    saved = {n: getattr(am, n) for n in ("gh", "fetch_main", "added_today")}
+    am.gh, am.fetch_main, am.added_today = hub.gh, hub.fetch_main, lambda: today
     try:
         return am.sweep(**kw)
     finally:
@@ -224,35 +238,64 @@ def sweep(hub, today=0, **kw):
             setattr(am, n, v)
 
 
-def test_a_sweep_writes_the_checked_text_then_replies_then_closes():
+def body_of(call):
+    return json.loads(call[call.index("{"):])
+
+
+CLOSE = "-X PATCH repos/arena/test/pulls/"
+REPLY = "-X POST repos/arena/test/issues/"
+
+
+def test_a_sweep_commits_the_checked_text_then_replies_then_closes():
     hub = Hub(pull())
     assert sweep(hub) == 0
-    put, = hub.did("PUT", f"/contents/{PATH}")
-    sent = next(x for x in put if x.startswith("content="))[8:]
-    assert json.loads(base64.b64decode(sent))["entrant_id"] == ID
-    assert "branch=main" in put and not any(x.startswith("sha=") for x in put)
-    assert "author[name]=ssa-bot" in put and "committer[email]=actions@github.com" in put
-    message = next(x for x in put if x.startswith("message="))
-    assert message.startswith("message=Accept a registration (from #9)\n\n")
-    assert ID not in message
-    assert "\nReceived-At: " in message
-    reply, = hub.did("POST", "/issues/9/comments")
-    shut, = hub.did("PATCH", "/pulls/9")
-    order = [hub.calls.index(c) for c in (put, reply, shut)]
-    assert order == sorted(order) and "state=closed" in shut
+    head = am.git("rev-parse", "HEAD").strip()
+    tree, = hub.did("/git/trees ")
+    entry, = body_of(tree)["tree"]
+    assert (entry["path"], entry["mode"]) == (PATH, "100644")
+    assert json.loads(entry["content"])["entrant_id"] == ID
+    assert body_of(tree)["base_tree"] == am.git("rev-parse", "HEAD^{tree}").strip()
+    made, = hub.did("/git/commits ")
+    commit = body_of(made)
+    assert commit["parents"] == [head], "it must sit on the commit it was judged against"
+    assert commit["author"] == commit["committer"] == {
+        "name": "ssa-bot", "email": "actions@github.com"}
+    assert commit["message"].startswith("Accept a registration (from #9)\n\nReceived-At: ")
+    assert ID not in commit["message"]
+    moved, = hub.moved_main()
+    assert body_of(moved) == {"sha": "c" * 40, "force": False}
+    reply, = hub.did(REPLY + "9/comments")
+    shut, = hub.did(CLOSE + "9 ")
+    order = [hub.calls.index(c) for c in (moved, reply, shut)]
+    assert order == sorted(order) and body_of(shut) == {"state": "closed"}
 
 
 def test_the_bot_never_merges_a_pull_request():
     with open(os.path.join(ROOT, "tools", "auto_merge.py")) as f:
         src = f.read()
     assert '"merge"' not in src and "/merge" not in src and "refs/pull" not in src
+    assert '"force": True' not in src
 
 
-def test_a_refused_write_claims_nothing_and_does_not_stop_the_sweep():
-    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), refuse=(9,))
-    assert sweep(hub) == 1
-    assert not hub.did("POST", "/issues/9/") and not hub.did("PATCH", "/pulls/9")
-    assert hub.did("PATCH", "/pulls/10")
+def test_an_unconfirmed_write_or_unread_main_stops_the_run():
+    two = (pull(), pull(10, "entrants/zz-ten.json"))
+    hub = Hub(*two, break_on="git/refs/heads/main")
+    assert sweep(hub) == 1 and len(hub.moved_main()) == 1
+    assert not hub.did(REPLY) and not hub.did(CLOSE)
+    hub = Hub(*two, unread=True)
+    assert sweep(hub) == 1 and len(hub.moved_main()) == 1
+    assert hub.did(CLOSE + "9 ") and not hub.did(CLOSE + "10 ")
+
+
+def test_an_error_on_one_pull_request_does_not_stop_the_sweep():
+    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), break_on="pulls/9/files")
+    assert sweep(hub) == 1 and hub.did(CLOSE + "10 ") and len(hub.moved_main()) == 1
+
+
+def test_a_pull_request_that_changed_while_it_was_read_is_left_alone():
+    for now in ({"head": "b" * 40}, {"draft": True}, {"state": "closed"}, {"base": "dev"}):
+        hub = Hub(pull(), now=now)
+        assert sweep(hub) == 0 and not hub.wrote(), now
 
 
 def test_a_failure_after_the_write_keeps_the_limit_and_is_finished_later():
@@ -260,24 +303,21 @@ def test_a_failure_after_the_write_keeps_the_limit_and_is_finished_later():
     # labels are decoration: the registration is still answered and closed
     hub = Hub(*many, break_on="pr edit")
     assert sweep(hub) == 0
-    assert len(hub.did("PUT", "/contents/")) == len(hub.did("PATCH", "/pulls/")) == am.MAX_PER_RUN
+    assert len(hub.moved_main()) == len(hub.did(CLOSE)) == am.MAX_PER_RUN
     # a reply that fails must not free the slot its file used
-    hub = Hub(*many, break_on="/comments -f")
-    assert sweep(hub) == 1 and len(hub.did("PUT", "/contents/")) == am.MAX_PER_RUN
+    hub = Hub(*many, break_on=REPLY)
+    assert sweep(hub) == 1 and len(hub.moved_main()) == am.MAX_PER_RUN
     # next run: the file is on main, so only the reply and the closing are left
     path, d = next((p, d) for p, d in entrants() if d.get("github") and d.get("keys"))
-    with open(os.path.join(ROOT, path), "rb") as f:
-        raw = f.read()
-    state, _detail, name, text = judge(raw, [added(path)], author=d["github"])
-    assert (state, name, text) == (am.ACCEPTED, path, None)
+    same = dict(added(path), sha=am.git("rev-parse", f"HEAD:{path}").strip())
     saved = am.blob
-    am.blob = lambda sha: raw
-    hub = Hub(pull(name=path, author=d["github"]))
+    am.blob = lambda sha: json.dumps(d).encode()
+    hub = Hub((pull(author=d["github"])[0], [same]))
     try:
         assert sweep(hub, today=am.MAX_PER_DAY) == 0
     finally:
         am.blob = saved
-    assert not hub.did("PUT", "") and hub.did("PATCH", "/pulls/9")
+    assert not hub.moved_main() and hub.did(CLOSE + "9 ")
 
 
 def test_each_commit_is_answered_once_and_a_new_one_edits_the_reply():
@@ -285,20 +325,26 @@ def test_each_commit_is_answered_once_and_a_new_one_edits_the_reply():
     hub = Hub(pull(), comments=[old])
     assert sweep(hub) == 0 and not hub.wrote()
     hub = Hub(pull(head="b" * 40), comments=[old])
-    assert sweep(hub) == 0 and hub.did("PUT", PATH)
-    assert hub.did("PATCH", "/issues/comments/77") and not hub.did("POST", "/comments")
+    assert sweep(hub) == 0 and hub.moved_main()
+    assert hub.did("PATCH repos/arena/test/issues/comments/77") and not hub.did(REPLY)
 
 
 def test_a_full_day_says_so_once_and_finishes_later():
     hub = Hub(pull())
     assert sweep(hub, today=am.MAX_PER_DAY) == 0
-    reply, = hub.did("POST", "/issues/9/comments")
-    assert "later run" in reply[-1] and not hub.did("PUT", "")
+    reply, = hub.did(REPLY + "9/comments")
+    assert "later run" in reply and not hub.moved_main()
     old = {"id": 7, "body": am.reply_body(am.WAITING, "newcomer", SHA)}
     hub = Hub(pull(), comments=[old])
     assert sweep(hub, today=am.MAX_PER_DAY) == 0 and not hub.wrote()
     hub = Hub(pull(), comments=[old])
-    assert sweep(hub) == 0 and hub.did("PUT", PATH)
+    assert sweep(hub) == 0 and hub.moved_main()
+
+
+def test_moving_an_entrant_file_away_is_answered():
+    out = {"filename": "x.json", "status": "renamed", "sha": "x", "previous": PATH}
+    hub = Hub((pull()[0], [out]))
+    assert sweep(hub) == 0 and "maintainer" in hub.did(REPLY)[0] and not hub.moved_main()
 
 
 def test_drafts_dry_runs_maintainers_and_other_changes_are_left_alone():
@@ -311,7 +357,7 @@ def test_drafts_dry_runs_maintainers_and_other_changes_are_left_alone():
 
 def test_one_run_accepts_a_limited_number():
     hub = Hub(*(pull(i + 1, f"entrants/zz-n{i}.json") for i in range(am.MAX_PER_RUN + 1)))
-    assert sweep(hub) == 0 and len(hub.did("PUT", "/contents/")) == am.MAX_PER_RUN
+    assert sweep(hub) == 0 and len(hub.moved_main()) == am.MAX_PER_RUN
 
 
 def test_a_later_run_starts_further_along():
@@ -319,11 +365,11 @@ def test_a_later_run_starts_further_along():
     am.process = lambda pr, *a: seen.append(pr["number"])
     os.environ["GITHUB_RUN_NUMBER"] = "1"
     try:
-        sweep(Hub(*(pull(i) for i in range(40))))
+        sweep(Hub(*(pull(i) for i in range(25))))
     finally:
         am.process = saved
         del os.environ["GITHUB_RUN_NUMBER"]
-    assert seen[0] == 25 and sorted(seen) == list(range(40))
+    assert seen[0] == 1 and sorted(seen) == list(range(25))
 
 
 def test_a_reply_cannot_carry_mentions_or_escape_its_block():
@@ -351,6 +397,16 @@ def test_only_the_clock_starts_it_and_no_other_workflow_uses_it():
             text = "\n".join(x for x in f.read().splitlines() if not x.strip().startswith("#"))
         assert "pull_request_target:" not in text, name
         assert name == "registration-intake.yml" or "auto_merge.py" not in text, name
+
+
+def test_the_site_gives_a_team_logo_only_to_a_whole_first_segment():
+    with open(os.path.join(ROOT, "site", "index.html")) as f:
+        block = f.read().split("const VENDORS = [", 1)[1].split("];", 1)[0]
+    script = ("const V=[" + block + "];const of=i=>(V.find(([r])=>r.test(i))||[])[1]||null;"
+              "console.log(JSON.stringify(process.argv.slice(1).map(of)))")
+    ids = ["xumi", "h2oai-marina", "worldvac-base", "xumix", "h2oaix", "yulans"]
+    out = subprocess.run(["node", "-e", script, *ids], capture_output=True, text=True, check=True)
+    assert json.loads(out.stdout) == ["renlab", "h2oai", "astraculum", None, None, None]
 
 
 def test_a_registrations_words_cannot_fail_the_hygiene_check():
