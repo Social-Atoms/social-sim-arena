@@ -50,7 +50,9 @@ script. Existing entrants are never rebound automatically.
 ## Automatic acceptance
 
 `registration-intake.yml` runs `tools/auto_merge.py --sweep` from `main` every
-15 minutes. A clock starts it, not the pull request. That matters twice: GitHub
+15 minutes. A clock starts it, not the pull request: Vercel calls
+`api/registration_tick.py`, which asks GitHub to run the workflow. GitHub's own
+schedule is only a spare, because it runs hours late here. That matters twice: GitHub
 holds a first-time contributor's `pull_request` run until someone approves it,
 and since 2026-12-02 it blocks `pull_request_target` in public repositories by
 default.

@@ -9,6 +9,10 @@ name: registration-intake
 #   - the code that runs is always main's. A contributor's file is read as text
 #     and its pull request is never merged.
 on:
+  # The clock that keeps time: Vercel, through api/registration_tick.py.
+  repository_dispatch:
+    types: [registration-tick]
+  # A spare. GitHub runs this repository's schedules hours late.
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
