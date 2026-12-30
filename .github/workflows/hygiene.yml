@@ -37,7 +37,8 @@ jobs:
           # everywhere it matters.
           #
           # `entrants` is the same case: participants write those files, a bot
-          # accepts them, and `data.json` repeats their text. One ordinary word
+          # accepts them, and `data.json` and the season snapshots repeat their
+          # text. One ordinary word
           # in a method line must not turn this red for everyone.
           #
           # Everything we write is still scanned at full strength: docs, site,
@@ -50,7 +51,7 @@ jobs:
             --exclude-dir=search --exclude-dir=news --exclude-dir=replies \
             --exclude-dir=sources --exclude-dir=civiqs --exclude-dir=trends \
             --exclude-dir=wikitop --exclude-dir=cache \
-            --exclude-dir=entrants --exclude=data.json \
+            --exclude-dir=entrants --exclude-dir=seasons --exclude=data.json \
             . || true)
           if [ -n "$hits" ]; then
             echo "$hits"
