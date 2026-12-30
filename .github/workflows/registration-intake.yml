@@ -1,19 +1,20 @@
 name: registration-intake
 # Every 15 minutes: read the open registration pull requests, answer each one,
-# and merge the ones that pass. The rules are in tools/auto_merge.py.
+# and add the ones that pass to main. The rules are in tools/auto_merge.py.
 #
 # A clock starts this, never a pull request, so:
 #   - a first-time contributor's fork needs nobody to approve a run;
 #   - GitHub's default block on `pull_request_target` (2026-12-02) does not
 #     apply, and neither do the risks that event is blocked for;
-#   - the code that runs is always main's. Contributor files are read as data.
+#   - the code that runs is always main's. A contributor's file is read as text
+#     and its pull request is never merged.
 on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Judge and print only; no reply, label or merge
+        description: Judge and print only; change nothing
         type: boolean
         default: true
 
@@ -41,7 +42,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: read, answer and merge
+      - name: read, answer and accept
         env:
           GH_TOKEN: ${{ github.token }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
