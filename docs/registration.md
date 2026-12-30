@@ -73,7 +73,10 @@ A registration is accepted only if all of this holds:
 The bot does not merge the pull request. It commits the text it checked to `main`
 as a new file, with its own commit message, on top of the exact `main` commit it
 checked against, and closes the pull request. If `main` or the pull request
-changed meanwhile, it writes nothing and looks again on the next run. So
+changed meanwhile, it writes nothing and looks again on the next run. The last
+check of the pull request is one request before the write, so a change in that
+instant can be missed. What lands is still a version its author had pushed, and
+the reply names the commit. So
 nothing else in the branch, its history or its description can take effect.
 
 These wait for a maintainer, with the `needs-maintainer` label: an endpoint
