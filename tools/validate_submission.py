@@ -144,12 +144,35 @@ def canonical_sha256(obj):
     return hashlib.sha256(blob).hexdigest()
 
 
+def _unique(pairs):
+    """Python keeps the last of two equal keys and would hide the first."""
+    out = dict(pairs)
+    if len(out) != len(pairs):
+        raise ValueError("a key appears twice in one object")
+    return out
+
+
+def _no_constant(name):
+    raise ValueError(f"{name} is not JSON")
+
+
+def _strings(value):
+    """Every string inside a JSON value."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, (list, dict)):
+        for item in (value.values() if isinstance(value, dict) else value):
+            yield from _strings(item)
+
+
 def validate_entrant(path, author=None, base_ref=None):
     rel = os.path.relpath(os.path.abspath(path), ROOT)
+    if os.path.islink(path):
+        fail(f"{rel}: is a symbolic link; a registration must be a plain JSON file")
     with open(path) as f:
         try:
-            e = json.load(f)
-        except json.JSONDecodeError as err:
+            e = json.load(f, object_pairs_hook=_unique, parse_constant=_no_constant)
+        except ValueError as err:
             fail(f"{rel}: not valid JSON: {err}")
     try:
         import jsonschema
@@ -163,6 +186,13 @@ def validate_entrant(path, author=None, base_ref=None):
                 fail(f"{rel}: missing required field '{key}'")
     except Exception as err:
         fail(f"{rel}: schema violation: {err}")
+    # What the schema's patterns let through: Python's `$` allows a newline at
+    # the end, and JSON can spell half of a surrogate pair, which no UTF-8 file
+    # can hold. Either one breaks a later reader rather than this one.
+    for text in _strings(e):
+        if any(ord(c) < 32 or 0xD800 <= ord(c) <= 0xDFFF for c in text):
+            fail(f"{rel}: {ascii(text)[:80]} contains a control character or half "
+                 "of a character")
     if e["entrant_id"] + ".json" != os.path.basename(path):
         fail(f"{rel}: entrant_id '{e['entrant_id']}' does not match file name")
     import base64

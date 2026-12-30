@@ -1,32 +1,26 @@
 name: registration-intake
-# A registration pull request (one new or changed entrants/<id>.json, owned by
-# its author) is checked, answered and merged with nobody online.
+# Every 15 minutes: read the open registration pull requests, answer each one,
+# and add the ones that pass to main. The rules are in tools/auto_merge.py.
 #
-# Why pull_request_target: GitHub holds `pull_request` runs from a first-time
-# contributor's fork at "approval required", so validate-submissions and
-# therefore auto-merge.yml never start for exactly the people registering.
-# `pull_request_target` runs in this repository's context without that hold.
-#
-# Why that is safe here:
-#   - the checkout is `main`, never the pull request. The rules that judge the
-#     pull request (tools/auto_merge.py, tools/validate_submission.py,
-#     schema/) are main's copies, so a pull request cannot change them;
-#   - tools/auto_merge.py first refuses any changed path that is not
-#     entrants/<id>.json, then copies only those JSON files from the pinned
-#     head commit into the tree and reads them as data. No contributor code,
-#     script, requirement or workflow is ever run;
-#   - the merge is pinned to the head commit that was validated
-#     (--match-head-commit), squashed, and made by github-actions[bot], which
-#     main-guard.yml allows;
-#   - the credentials are not persisted into the checkout.
-# The ownership rule in tools/validate_submission.py (a new file must carry
-# "github": "<the pull request's author>") is the security boundary, as
-# docs/registration.md says.
+# A clock starts this, never a pull request, so:
+#   - a first-time contributor's fork needs nobody to approve a run;
+#   - GitHub's default block on `pull_request_target` (2026-12-02) does not
+#     apply, and neither do the risks that event is blocked for;
+#   - the code that runs is always main's. A contributor's file is read as text
+#     and its pull request is never merged.
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, ready_for_review]
-    branches: [main]
-    paths: ['entrants/*.json']
+  # The clock that keeps time: Vercel, through api/registration_tick.py.
+  repository_dispatch:
+    types: [registration-tick]
+  # A spare. GitHub runs this repository's schedules hours late.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Judge and print only; change nothing
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -34,13 +28,14 @@ permissions:
   issues: write
 
 concurrency:
-  group: registration-intake-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: registration-intake
+  cancel-in-progress: false
 
 jobs:
   intake:
-    if: github.event.pull_request.draft == false
+    if: github.repository == 'Social-Atoms/social-sim-arena' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -51,11 +46,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: check, answer and merge if this is a valid registration by its owner
+      - name: read, answer and accept
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          python tools/auto_merge.py --pr "$PR_NUMBER" \
-            --received "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --run-url "$RUN_URL"
+          DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: python tools/auto_merge.py --sweep $DRY_RUN

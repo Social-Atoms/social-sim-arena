@@ -12,9 +12,10 @@ participants to install.
 
 A registration is a pull request against `main` adding
 `entrants/<entrant_id>.json`. `submit.html` builds the file after the endpoint
-passes the browser test and opens GitHub with it prefilled. CI validates it
-(`tools/validate_submission.py`) and, when it passes, merges it by itself
-(`.github/workflows/auto-merge.yml`); nobody has to be online. A `route` block
+passes the browser test and opens GitHub with it prefilled. A bot answers within
+about 15 minutes ([registration.md](registration.md)). A registration with a
+`route` block waits for a maintainer, because it asks the arena to call your
+server. The `route` block
 is what turns a rehearsed endpoint into one the season calls:
 
 ```json

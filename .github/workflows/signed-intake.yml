@@ -34,6 +34,6 @@ jobs:
           PYTHONPATH: .
         run: |
           set -euo pipefail
-          for suite in signed_forecasts signed_http signed_registration signed_reveal signed_refresh platform_seal_sync seal replies search landing_audit submission_intake workflows; do
+          for suite in signed_forecasts signed_http signed_registration signed_reveal signed_refresh platform_seal_sync seal replies search landing_audit submission_intake registration_intake registration_tick workflows; do
             python "tests/test_${suite}.py"
           done

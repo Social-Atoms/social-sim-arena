@@ -58,16 +58,17 @@ The arena holds no key of yours, so there is nothing of yours for it to leak.
 
 ## What a pull request can and cannot do
 
-- The bot merges a pull request by itself only when every changed file is a
-  registration under the author's own GitHub login, none removed or renamed,
-  and it validates again at the time GitHub received it
-  (`tools/auto_merge.py`, `.github/workflows/auto-merge.yml`). Anything else,
-  including a forecast file, waits for a maintainer with a comment saying why.
+- The bot accepts a pull request by itself only when it adds one new
+  registration under the author's own GitHub login, with a signing key and no
+  endpoint (`tools/auto_merge.py`, `.github/workflows/registration-intake.yml`).
+  Any other change to a registration waits for a maintainer with a comment
+  saying why. Pull requests that touch no registration are left to maintainers. [registration.md](registration.md) lists every rule.
 - A registration can be changed only by the account recorded as its owner on
   the base branch, or a maintainer; the owner field cannot be rewritten by
   its own pull request (`tools/validate_submission.py --author --base`).
 - The bot never checks out or runs the pull request's code. It runs `main`'s
-  own tools and reads only the JSON files it merges.
+  own tools and reads one JSON file as text, checks it, and writes that text to `main`
+  itself. It never merges the pull request, so nothing else in it can land.
 - A registration can be revoked (`"status": "revoked"`) by its owner or a
   maintainer; the cron stops calling it at the next refresh.
 

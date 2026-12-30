@@ -16,11 +16,13 @@
     },
     "name": {
       "type": "string",
+      "pattern": "^[^<>\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u2069\\ufeff]*$",
       "maxLength": 80,
       "description": "Display name for the leaderboard."
     },
     "organization": {
       "type": "string",
+      "pattern": "^[^<>\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u2069\\ufeff]*$",
       "maxLength": 120,
       "description": "Company or research group behind the entry. Public, shown next to the display name."
     },
@@ -37,6 +39,7 @@
     },
     "method": {
       "type": "string",
+      "pattern": "^[^<>\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u2069\\ufeff]*$",
       "maxLength": 300,
       "description": "One or two sentences: what generates the forecasts. Written for the arena's own entries; a participant may leave it out."
     },
@@ -63,10 +66,12 @@
     },
     "homepage": {
       "type": "string",
-      "maxLength": 200
+      "maxLength": 200,
+      "pattern": "^https://[^\\s\"'<>]+$"
     },
     "contact": {
       "type": "string",
+      "pattern": "^[^<>\\u0000-\\u001f\\u007f\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u2069\\ufeff]*$",
       "maxLength": 120,
       "description": "Contact email, optional. Public in this file; leave it out to be reached through the `github` account instead."
     },
