@@ -11,11 +11,14 @@ Why this is safe to run with write access:
 
   - A clock on main starts it, never the pull request, and it runs main's code.
   - It never merges a pull request. It reads one file's text, checks that text,
-    writes exactly that text to main as a new plain file, and closes the pull
+    commits exactly that text to main as a new plain file, and closes the pull
     request. The branch's history, file modes, other files, description and
     push timing therefore cannot reach main: a crafted history can make a
     three-way merge change files that no diff of the pull request shows.
-  - Creating the file fails if the path exists, so it cannot replace anything.
+  - The commit's parent is the very main commit the file was judged against, and
+    main only moves forward. If anything else landed meanwhile, GitHub refuses
+    and the file is judged again, so it cannot replace anything or slip a
+    duplicate past a check. When a write's outcome is unknown the run stops.
   - The commit message is ours, and replies quote contributor text inertly.
 """
 import argparse
@@ -56,16 +59,20 @@ LABELS = {
 }
 
 
-def run(*args):
+class Stop(Exception):
+    """What is on main is uncertain; accept nothing more in this run."""
+
+
+def run(*args, stdin=None):
     proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True,
-                          timeout=COMMAND_SECONDS)
+                          input=stdin, timeout=COMMAND_SECONDS)
     if proc.returncode != 0:
         raise RuntimeError(f"{' '.join(args[:3])}: {proc.stderr.strip()[:300]}")
     return proc.stdout
 
 
-def gh(*args):
-    return run("gh", *args)
+def gh(*args, stdin=None):
+    return run("gh", *args, stdin=stdin)
 
 
 def git(*args):
@@ -79,17 +86,31 @@ def api(path, jq, *flags):
     return [json.loads(line) for line in out.split("\n") if line.strip()]
 
 
+def send(method, path, body):
+    """One write to the GitHub API, as a JSON body."""
+    out = gh("api", "-X", method, f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}",
+             "--input", "-", stdin=json.dumps(body))
+    return json.loads(out) if out.strip() else {}
+
+
 # --- reading GitHub ----------------------------------------------------------
 
+PULL = "{number, draft, state, base: .base.ref, head: .head.sha, author: .user.login}"
+
+
 def open_pull_requests():
-    return api("pulls?state=open&base=main&per_page=100",
-               ".[] | {number, draft, head: .head.sha, author: .user.login}",
-               "--paginate")
+    return api("pulls?state=open&base=main&per_page=100", ".[] | " + PULL, "--paginate")
+
+
+def unchanged(pr):
+    """Still open, not a draft, against main, and at the commit that was read."""
+    return api(f"pulls/{pr['number']}", PULL) == [pr]
 
 
 def changed_files(number):
     """The first page is enough: anything but one file is not accepted."""
-    return api(f"pulls/{number}/files?per_page=100", ".[] | {filename, status, sha}")
+    return api(f"pulls/{number}/files?per_page=100", 
+               ".[] | {filename, status, sha, previous: .previous_filename}")
 
 
 def blob(sha):
@@ -154,7 +175,7 @@ def family(entrant_id):
     return re.split(r"[-_.]", entrant_id)[0]
 
 
-def judge(files, author, read=blob, base=MAIN):
+def judge(files, author, read, base):
     """(state, detail, name, text) for one pull request's files.
 
     `text` is what to write to main; None with ACCEPTED means it is there."""
@@ -181,9 +202,10 @@ def judge(files, author, read=blob, base=MAIN):
         text = data.decode("utf-8")
     except UnicodeDecodeError:
         return no(FIX, "the file is not UTF-8 text")
-    if git("ls-tree", "--name-only", base, "--", name).strip():
-        if git("show", f"{base}:{name}") == text and \
-                str(json.loads(text).get("github")).lower() == author.lower():
+    there = git("ls-tree", "--object-only", base, "--", name).strip()
+    if there:
+        owner = json.loads(git("show", f"{base}:{name}")).get("github")
+        if there == files[0]["sha"] and str(owner).lower() == author.lower():
             return ACCEPTED, "", name, None     # an earlier run stopped half way
         return no(FIX, f"{name} already exists on main; pick another entrant_id")
 
@@ -249,8 +271,8 @@ def reply_body(state, author, sha, detail=""):
                 "request is closed rather than merged; nothing more is needed "
                 "here.\n\n"
                 "Next: send signed forecasts with the private key that matches the "
-                "public key in your file. The intake accepts your key after the "
-                "next site update, usually within a few hours. Guide: "
+                "public key in your file. The intake accepts your key "
+                "from now on. Guide: "
                 "https://social-simulation-arena.com/docs.html\n\n"
                 "Your entrant appears on the board after its first scored question.")
     elif state == WAITING:
@@ -275,12 +297,11 @@ def reply_body(state, author, sha, detail=""):
 
 
 def answer(number, state, author, sha, detail, old):
-    body = reply_body(state, author, sha, detail)
-    where = f"repos/{os.environ['GITHUB_REPOSITORY']}/issues"
+    body = {"body": reply_body(state, author, sha, detail)}
     if old:
-        gh("api", "-X", "PATCH", f"{where}/comments/{old['id']}", "-f", f"body={body}")
+        send("PATCH", f"issues/comments/{old['id']}", body)
     else:
-        gh("api", "-X", "POST", f"{where}/{number}/comments", "-f", f"body={body}")
+        send("POST", f"issues/{number}/comments", body)
     try:
         # Every label must exist: `gh pr edit` fails on removing an unknown one.
         for label, color, desc in LABELS.values():
@@ -291,26 +312,31 @@ def answer(number, state, author, sha, detail, old):
         print(f"#{number}: label not set ({quote(err)})")      # the reply is what counts
 
 
-def add_to_main(number, name, text, received):
-    """Create the file. No `sha` is sent, so GitHub refuses an existing path."""
-    who = ("name=ssa-bot", "email=actions@github.com")
-    gh("api", "-X", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{name}",
-       "-f", "branch=main",
-       # No contributor's words here, not even the id: commit messages are
-       # scanned (hygiene.yml) and act on issues.
-       "-f", f"message=Accept a registration (from #{number})\n\nReceived-At: {received}",
-       "-f", "content=" + base64.b64encode(text.encode("utf-8")).decode(),
-       *sum((["-f", f"{role}[{x.split('=')[0]}]={x.split('=')[1]}"]
-             for role in ("author", "committer") for x in who), []))
+def add_to_main(number, name, text, received, base):
+    """Commit the file on top of `base`, the commit it was judged against."""
+    tree = send("POST", "git/trees", {
+        "base_tree": git("rev-parse", f"{base}^{{tree}}").strip(),
+        "tree": [{"path": name, "mode": "100644", "type": "blob", "content": text}]})
+    who = {"name": "ssa-bot", "email": "actions@github.com"}
+    commit = send("POST", "git/commits", {
+        # No contributor's words here, not even the id: commit messages are
+        # scanned (hygiene.yml) and act on issues.
+        "message": f"Accept a registration (from #{number})\n\nReceived-At: {received}",
+        "tree": tree["sha"], "parents": [base], "author": who, "committer": who})
+    try:
+        send("PATCH", "git/refs/heads/main", {"sha": commit["sha"], "force": False})
+    except Exception as err:              # noqa: BLE001 - refused, or done and not heard
+        raise Stop(f"main was not confirmed updated: {err}") from err
 
 
 def close(number):
-    gh("api", "-X", "PATCH", f"repos/{os.environ['GITHUB_REPOSITORY']}/pulls/{number}",
-       "-f", "state=closed")
+    send("PATCH", f"pulls/{number}", {"state": "closed"})
 
 
 def fetch_main():
+    """Fetch main and return its commit."""
     git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    return git("rev-parse", MAIN).strip()
 
 
 def added_today(base=MAIN):
@@ -319,7 +345,7 @@ def added_today(base=MAIN):
     return len(set(out.split()))
 
 
-def process(pr, room, received, wrote, dry_run=False):
+def process(pr, room, received, base, wrote, dry_run=False):
     """Handle one pull request; returns its state, or None if left alone.
     `wrote` is called as soon as a file is on main, whatever happens next."""
     number, sha, author = pr["number"], pr["head"], pr["author"]
@@ -331,20 +357,24 @@ def process(pr, room, received, wrote, dry_run=False):
     if before in (FIX, MAINTAINER):
         return None                       # answered at this commit already
     files = changed_files(number)
-    if not any(f["filename"].startswith("entrants/") for f in files):
+    if not any((path or "").startswith("entrants/")
+               for f in files for path in (f["filename"], f.get("previous"))):
         return None
-    state, detail, name, text = judge(files, author)
+    state, detail, name, text = judge(files, author, blob, base)
     if text is not None and room <= 0:
         state = WAITING
     print(f"#{number} @{author}: {state} {quote(detail)}")
     if dry_run or state == before == WAITING:
         return state
+    if not unchanged(pr):
+        print(f"#{number}: changed while it was being read; left for the next run")
+        return None
     if state == ACCEPTED and text is not None:
         # First the file, then the reply: "is on main" must be true when said.
-        add_to_main(number, name, text, received)
+        add_to_main(number, name, text, received, base)
         wrote()
     answer(number, state, author, sha, detail, old)
-    if state == ACCEPTED:
+    if state == ACCEPTED and unchanged(pr):
         close(number)
     return state
 
@@ -353,26 +383,33 @@ def sweep(dry_run=False, only=None):
     import jsonschema  # noqa: F401  without it the validator checks far less
     received = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     stop = time.monotonic() + SWEEP_SECONDS
-    fetch_main()
+    base = fetch_main()
     room = min(MAX_PER_RUN, MAX_PER_DAY - added_today())
     prs = sorted((p for p in open_pull_requests() if only in (None, p["number"])),
                  key=lambda p: p["number"])
-    # Start somewhere else each run, so a pile of pull requests at the front
-    # cannot keep the rest from ever being read.
-    turn = int(os.environ.get("GITHUB_RUN_NUMBER", 0)) * 25 % max(1, len(prs))
-    failed = 0
+    # Start one further along each run, so that with n pull requests open each
+    # is read first within n runs, whatever the ones around it do.
+    turn = int(os.environ.get("GITHUB_RUN_NUMBER", 0)) % max(1, len(prs))
+    failed, stale = 0, False
 
     def wrote():
-        nonlocal room
-        room -= 1
-        fetch_main()                      # the next one is judged against it
+        nonlocal room, stale
+        room, stale = room - 1, True
 
     for pr in prs[turn:] + prs[:turn]:
         if time.monotonic() > stop:
             print("time is up; the rest wait for the next run")
             break
         try:
-            process(pr, room, received, wrote, dry_run)
+            if stale:                     # judge against what was just written
+                try:
+                    base, stale = fetch_main(), False
+                except Exception as err:  # noqa: BLE001
+                    raise Stop(f"main could not be read again: {err}") from err
+            process(pr, room, received, base, wrote, dry_run)
+        except Stop as err:
+            print(f"#{pr['number']}: STOPPED {quote(err)}")
+            return 1
         except Exception as err:          # noqa: BLE001 - one bad PR must not stop the rest
             failed += 1
             print(f"#{pr['number']}: ERROR {quote(err)}")
