@@ -155,7 +155,9 @@ def family(entrant_id):
 
 
 def judge(files, author, read=blob, base=MAIN):
-    """(state, detail, name, text) for one pull request's files."""
+    """(state, detail, name, text) for one pull request's files.
+
+    `text` is what to write to main; None with ACCEPTED means it is there."""
     def no(state, detail):
         return state, detail, None, None
 
@@ -167,7 +169,12 @@ def judge(files, author, read=blob, base=MAIN):
         return no(MAINTAINER, "the changed file is not entrants/<id>.json")
     if files[0]["status"] != "added":
         return no(MAINTAINER, "it changes an existing registration")
-    data = read(files[0]["sha"])
+    try:
+        data = read(files[0]["sha"])
+    except RuntimeError as err:
+        if "404" not in str(err):
+            raise
+        return no(MAINTAINER, "the entry is not a file")       # a submodule
     if data is None:
         return no(FIX, f"the file is larger than {MAX_BYTES} bytes")
     try:
@@ -175,8 +182,9 @@ def judge(files, author, read=blob, base=MAIN):
     except UnicodeDecodeError:
         return no(FIX, "the file is not UTF-8 text")
     if git("ls-tree", "--name-only", base, "--", name).strip():
-        if git("show", f"{base}:{name}") == text:     # an earlier run stopped half way
-            return no(MAINTAINER, "this exact file is already on main")
+        if git("show", f"{base}:{name}") == text and \
+                str(json.loads(text).get("github")).lower() == author.lower():
+            return ACCEPTED, "", name, None     # an earlier run stopped half way
         return no(FIX, f"{name} already exists on main; pick another entrant_id")
 
     valid, report = validate(name, text, author, base)
@@ -209,9 +217,18 @@ def judge(files, author, read=blob, base=MAIN):
                               "Latin letters, because look-alikes are easy to miss")
     if shown in {fold(x) for d in everyone for x in (d["name"], d["entrant_id"])}:
         return no(MAINTAINER, "its display name matches an existing entrant")
-    taken = {f for f in (family(d["entrant_id"]) for d in others) if len(f) >= 3}
-    if any(x.startswith(f) for f in taken for x in (match.group(1), shown)):
-        return no(MAINTAINER, "its id or name starts like an existing entrant's")
+    entrant = match.group(1)
+    words = re.split(r"[^a-z0-9]+", f"{entrant} {doc['name']}".lower())
+    ours = {family(d["entrant_id"]) for d in others if d["type"] != "participant"}
+    if any(w.startswith(f) for f in ours if len(f) >= 3 for w in (*words, shown)):
+        return no(MAINTAINER, "its id or name uses the name of a model or "
+                              "baseline the arena runs")
+    # A short first segment is matched whole, so that nobody can register
+    # `the-x` and send everyone whose name starts with "the" to a person.
+    teams = {family(d["entrant_id"]) for d in others if d["type"] == "participant"}
+    if family(entrant) in teams or any(
+            x.startswith(f) for f in teams if len(f) >= 5 for x in (entrant, shown)):
+        return no(MAINTAINER, "its id or name starts like another team's")
     if len(mine) >= MAX_PER_LOGIN:
         return no(MAINTAINER, f"this account already has {len(mine)} entrants")
     return ACCEPTED, "", name, text
@@ -264,19 +281,24 @@ def answer(number, state, author, sha, detail, old):
         gh("api", "-X", "PATCH", f"{where}/comments/{old['id']}", "-f", f"body={body}")
     else:
         gh("api", "-X", "POST", f"{where}/{number}/comments", "-f", f"body={body}")
-    label, color, desc = LABELS[state]
-    gh("label", "create", label, "--color", color, "--description", desc, "--force")
-    gh("pr", "edit", str(number), "--add-label", label,
-       *sum((["--remove-label", LABELS[k][0]] for k in LABELS if k != state), []))
+    try:
+        # Every label must exist: `gh pr edit` fails on removing an unknown one.
+        for label, color, desc in LABELS.values():
+            gh("label", "create", label, "--color", color, "--description", desc, "--force")
+        gh("pr", "edit", str(number), "--add-label", LABELS[state][0],
+           *sum((["--remove-label", LABELS[k][0]] for k in LABELS if k != state), []))
+    except (RuntimeError, subprocess.TimeoutExpired) as err:
+        print(f"#{number}: label not set ({quote(err)})")      # the reply is what counts
 
 
-def add_to_main(number, name, text, author, received):
+def add_to_main(number, name, text, received):
     """Create the file. No `sha` is sent, so GitHub refuses an existing path."""
     who = ("name=ssa-bot", "email=actions@github.com")
     gh("api", "-X", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{name}",
        "-f", "branch=main",
-       "-f", f"message=Register entrant {REGISTRATION.fullmatch(name).group(1)} "
-             f"(from #{number})\n\nOpened by {author}\nReceived-At: {received}",
+       # No contributor's words here, not even the id: commit messages are
+       # scanned (hygiene.yml) and act on issues.
+       "-f", f"message=Accept a registration (from #{number})\n\nReceived-At: {received}",
        "-f", "content=" + base64.b64encode(text.encode("utf-8")).decode(),
        *sum((["-f", f"{role}[{x.split('=')[0]}]={x.split('=')[1]}"]
              for role in ("author", "committer") for x in who), []))
@@ -297,8 +319,9 @@ def added_today(base=MAIN):
     return len(set(out.split()))
 
 
-def process(pr, room, received, dry_run=False):
-    """Handle one pull request; returns its state, or None if left alone."""
+def process(pr, room, received, wrote, dry_run=False):
+    """Handle one pull request; returns its state, or None if left alone.
+    `wrote` is called as soon as a file is on main, whatever happens next."""
     number, sha, author = pr["number"], pr["head"], pr["author"]
     if pr["draft"] or author.lower() in validate_submission.MAINTAINERS:
         return None
@@ -311,18 +334,18 @@ def process(pr, room, received, dry_run=False):
     if not any(f["filename"].startswith("entrants/") for f in files):
         return None
     state, detail, name, text = judge(files, author)
-    if state == ACCEPTED and room <= 0:
+    if text is not None and room <= 0:
         state = WAITING
     print(f"#{number} @{author}: {state} {quote(detail)}")
     if dry_run or state == before == WAITING:
         return state
-    if state == ACCEPTED:
+    if state == ACCEPTED and text is not None:
         # First the file, then the reply: "is on main" must be true when said.
-        add_to_main(number, name, text, author, received)
+        add_to_main(number, name, text, received)
+        wrote()
     answer(number, state, author, sha, detail, old)
     if state == ACCEPTED:
         close(number)
-        fetch_main()                      # the next one is judged against it
     return state
 
 
@@ -338,13 +361,18 @@ def sweep(dry_run=False, only=None):
     # cannot keep the rest from ever being read.
     turn = int(os.environ.get("GITHUB_RUN_NUMBER", 0)) * 25 % max(1, len(prs))
     failed = 0
+
+    def wrote():
+        nonlocal room
+        room -= 1
+        fetch_main()                      # the next one is judged against it
+
     for pr in prs[turn:] + prs[:turn]:
         if time.monotonic() > stop:
             print("time is up; the rest wait for the next run")
             break
         try:
-            if process(pr, room, received, dry_run) == ACCEPTED:
-                room -= 1
+            process(pr, room, received, wrote, dry_run)
         except Exception as err:          # noqa: BLE001 - one bad PR must not stop the rest
             failed += 1
             print(f"#{pr['number']}: ERROR {quote(err)}")
