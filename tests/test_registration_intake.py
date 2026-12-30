@@ -1,202 +1,279 @@
-"""Registration pull requests are checked, answered and merged with nobody online.
+"""The scheduled registration intake (tools/auto_merge.py).
 
-tools/auto_merge.py --pr is driven by .github/workflows/registration-intake.yml
-(pull_request_target). These tests run its decision path against stubbed
-GitHub calls and real validation of real files, and check the workflow never
-runs contributor code.
+Each case is a real commit built on HEAD with git plumbing, judged by the real
+validator. Only GitHub itself is stubbed. No branch, index or file is changed.
+
+Run: PYTHONPATH=. python tests/test_registration_intake.py
 """
+import base64
+import glob
+import hashlib
 import json
 import os
+import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-import auto_merge  # noqa: E402
+import auto_merge as am  # noqa: E402
 
-GOOD_KEY = "hAruP3GrxDbLZGFhwde0cZ0ZcIgr28B+PvSIdYs+mWE="
+ID = "zz-intake-test"
+PATH = f"entrants/{ID}.json"
+IDENT = {f"GIT_{who}_{what}": value for who in ("AUTHOR", "COMMITTER")
+         for what, value in (("NAME", "t"), ("EMAIL", "t@example.org"))}
+os.environ.setdefault("GITHUB_REPOSITORY", "arena/test")
 
 
-class Stub:
-    """Records every GitHub call; answers the reads from a fixture."""
+def git(*args, env=None, data=None):
+    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True,
+                          input=data, env={**os.environ, **IDENT, **(env or {})}
+                          ).stdout.decode().strip()
 
-    def __init__(self, pr, files, comments=()):
-        self.pr, self.files, self.comments = pr, files, list(comments)
-        self.calls, self.merged = [], None
 
-    def gh(self, *args, input_text=None):
-        self.calls.append(args)
-        if args[:1] == ("api",) and args[-2:-1] == ("--jq",) and "/comments" in args[-3]:
+BASE = git("rev-parse", "HEAD")
+
+
+def commit(files, parent=BASE):
+    """A commit on `parent` with {path: bytes | (mode, bytes) | None}."""
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
+        git("read-tree", parent, env=env)
+        for path, value in files.items():
+            if value is None:
+                git("update-index", "--force-remove", path, env=env)
+                continue
+            mode, data = value if isinstance(value, tuple) else ("100644", value)
+            blob = git("hash-object", "-w", "--stdin", data=data)
+            git("update-index", "--add", "--cacheinfo", f"{mode},{blob},{path}", env=env)
+        return git("commit-tree", git("write-tree", env=env), "-p", parent, "-m", "x")
+
+
+def public(seed="intake test key"):
+    return base64.b64encode(hashlib.sha256(seed.encode()).digest()).decode()
+
+
+def doc(**changes):
+    d = {"entrant_id": ID, "name": "Zz Intake Test", "type": "participant",
+         "github": "newcomer",
+         "keys": [{"id": "k1", "alg": "ed25519", "public": public()}]}
+    d.update(changes)
+    return json.dumps({k: v for k, v in d.items() if v is not None}).encode()
+
+
+def judge(files, author="newcomer"):
+    sha = commit(files)
+    return am.judge(am.changes(sha, BASE), sha, author, BASE)
+
+
+def existing():
+    """A registration on HEAD with an owner and a key."""
+    for path in sorted(glob.glob(os.path.join(ROOT, "entrants", "*.json"))):
+        with open(path) as f:
+            d = json.load(f)
+        if d.get("github") and d.get("keys"):
+            return os.path.relpath(path, ROOT), d
+    raise AssertionError("no keyed registration to test against")
+
+
+def test_a_valid_registration_is_accepted_and_leaves_no_file_behind():
+    assert judge({PATH: doc()}) == (am.ACCEPTED, "", ID)
+    assert not os.path.exists(os.path.join(ROOT, PATH))
+
+
+def test_what_the_author_can_fix_is_explained():
+    for bad, says in ((doc(github="someone-else"), "github"),
+                      (doc(github=""), "github"),
+                      (doc(entrant_id="zz-other"), "does not match file name"),
+                      (doc(keys=None), "signing key"),
+                      (doc(type="llm"), "participant"),
+                      (doc(extra=1), "schema"),
+                      (doc(homepage="javascript:alert(1)"), "schema"),
+                      (doc(homepage='https://x.org/" onmouseover="alert(1)'), "schema"),
+                      (doc(name="<img src=x onerror=alert(1)>"), "schema"),
+                      (doc(organization="a\u202eb"), "schema"),
+                      (b"not json", "JSON"),
+                      (b"\xff\xfe", "UTF-8"),
+                      (doc(method="x" * 9000), "larger")):
+        state, detail, _ = judge({PATH: bad})
+        assert state == am.FIX and says in detail, (bad[:60], state, detail)
+
+
+def test_what_needs_a_person_waits_for_one():
+    path, taken = existing()
+    cases = {
+        "a second file": {PATH: doc(), "site/index.html": b"x"},
+        "two registrations": {PATH: doc(), "entrants/zz-two.json": doc(entrant_id="zz-two")},
+        "code": {"tools/auto_merge.py": b"x"},
+        "a workflow": {".github/workflows/x.yml": b"x"},
+        "a nested path": {"entrants/a/b.json": doc()},
+        "an edit": {path: json.dumps(taken).encode()},
+        "a removal": {path: None},
+        "a symlink": {PATH: ("120000", b"../.git/config")},
+        "an executable": {PATH: ("100755", doc())},
+        "an endpoint": {PATH: doc(route={"kind": "agent_api", "url": "https://x.org/a"})},
+        "another entrant's key": {PATH: doc(keys=taken["keys"])},
+        "another entrant's name": {PATH: doc(name=f" {taken['name'].upper()}. ")},
+        "one of our names": {PATH: doc(name="Kimi News")},
+        "a name with no letters": {PATH: doc(name="...")},
+    }
+    for label, files in cases.items():
+        state, detail, _ = judge(files)
+        assert state == am.MAINTAINER, (label, state, detail)
+
+
+def test_an_account_at_its_limit_waits_for_a_person():
+    saved = am.existing_entrants
+    am.existing_entrants = lambda base: [
+        {"entrant_id": f"a{i}", "name": f"a{i}", "github": "NewComer"}
+        for i in range(am.MAX_PER_LOGIN)]
+    try:
+        assert judge({PATH: doc()})[0] == am.MAINTAINER
+    finally:
+        am.existing_entrants = saved
+
+
+def test_an_id_already_on_main_is_not_overwritten_from_an_old_fork():
+    path, _taken = existing()
+    old = commit({path: None})
+    sha = commit({path: doc()}, parent=old)
+    state, detail, _ = am.judge([("A", "100644", path)], sha, "newcomer", BASE)
+    assert state == am.FIX and "already taken" in detail
+
+
+class Hub:
+    """GitHub, stubbed at `gh`; git reads are real."""
+
+    def __init__(self, prs, comments=(), refuse_merge=False):
+        self.prs, self.comments, self.calls = prs, list(comments), []
+        self.refuse = refuse_merge
+
+    def gh(self, *a):
+        self.calls.append(a)
+        if a[0] == "api" and "/pulls?" in " ".join(a):
+            return "\n".join(json.dumps(p) for p in self.prs)
+        if a[0] == "api" and a[-2] == "--jq":
             return "\n".join(json.dumps(c) for c in self.comments)
-        if args[:2] == ("pr", "merge"):
-            self.merged = args
+        if a[:2] == ("pr", "merge") and self.refuse:
+            raise RuntimeError("head moved")
         return ""
 
+    def did(self, *start):
+        return [c for c in self.calls if c[:len(start)] == start]
 
-def run(stub, entrant_doc, filename, validate_real=True):
-    """Drive main() with GitHub stubbed and the file written where validation reads it."""
-    saved = (auto_merge.gh, auto_merge.pull_request, auto_merge.changed_files,
-             auto_merge.fetch_head_files)
-    path = os.path.join(ROOT, filename)
-    existed = os.path.exists(path)
+
+def pull(sha, number=9, **kw):
+    return {"number": number, "draft": False, "base": "main", "head": sha,
+            "author": "newcomer", **kw}
+
+
+def sweep(hub, today=0, **kw):
+    names = ("gh", "fetch", "changes", "judge", "added_today")
+    saved = {n: getattr(am, n) for n in names}
+    am.gh, am.fetch, am.added_today = hub.gh, lambda n, s: None, lambda: today
+    am.changes = lambda sha: saved["changes"](sha, BASE)
+    am.judge = lambda c, sha, author: saved["judge"](c, sha, author, BASE)
     try:
-        auto_merge.gh = stub.gh
-        auto_merge.pull_request = lambda n: stub.pr
-        auto_merge.changed_files = lambda n: stub.files
-        auto_merge.fetch_head_files = lambda n, files, sha=None: [f["filename"] for f in files]
-        if entrant_doc is not None and not existed:
-            with open(path, "w") as fh:
-                json.dump(entrant_doc, fh)
-        os.environ.setdefault("GITHUB_REPOSITORY", "arena/test")
-        return auto_merge.main(["--pr", str(stub.pr["number"]),
-                                "--received", "2026-11-20T00:00:00Z"])
+        return am.sweep(**kw)
     finally:
-        (auto_merge.gh, auto_merge.pull_request, auto_merge.changed_files,
-         auto_merge.fetch_head_files) = saved
-        if entrant_doc is not None and not existed and os.path.exists(path):
-            os.remove(path)
+        for n, v in saved.items():
+            setattr(am, n, v)
 
 
-def pr(author="newcomer", **kw):
-    base = {"number": 9, "draft": False, "state": "open", "base": "main",
-            "head": "abc123def4567890", "author": author, "title": "Register"}
-    base.update(kw)
-    return base
+def test_a_sweep_merges_the_exact_commit_then_says_so():
+    sha = commit({PATH: doc()})
+    hub = Hub([pull(sha)])
+    assert sweep(hub) == 0
+    merged, = hub.did("pr", "merge")
+    assert merged[merged.index("--match-head-commit") + 1] == sha
+    assert merged[merged.index("--subject") + 1] == f"Register entrant {ID} (#9)"
+    assert "Received-At: " in merged[merged.index("--body") + 1]
+    reply, = hub.did("pr", "comment")
+    assert "merged into `main`" in reply[-1]
+    assert hub.calls.index(merged) < hub.calls.index(reply)
 
 
-def doc(eid, github):
-    return {"entrant_id": eid, "name": "Test", "type": "participant",
-            "github": github, "keys": [{"id": "k1", "alg": "ed25519",
-                                        "public": GOOD_KEY, "revoked": False}]}
+def test_a_refused_merge_claims_nothing_and_does_not_stop_the_sweep():
+    good, bad = commit({PATH: doc()}), commit({PATH: doc(github="x")})
+    hub = Hub([pull(good), pull(bad, number=10)], refuse_merge=True)
+    assert sweep(hub) == 1
+    reply, = hub.did("pr", "comment")
+    assert reply[2] == "10" and "did not pass" in reply[-1]
 
 
-def replies(stub):
-    return [a for a in stub.calls if a[:2] == ("pr", "comment")]
+def test_each_commit_is_answered_once_and_a_new_one_edits_the_reply():
+    sha = commit({PATH: doc(github="")})
+    old = {"id": 77, "login": "github-actions[bot]",
+           "body": am.reply_body(am.FIX, "newcomer", sha, "x")}
+    hub = Hub([pull(sha)], [old])
+    assert sweep(hub) == 0 and not hub.did("pr") and not hub.did("api", "-X")
+    # a copy of the marker by anyone else silences nothing
+    hub = Hub([pull(sha)], [dict(old, login="newcomer")])
+    assert sweep(hub) == 0 and hub.did("pr", "comment")
+    hub = Hub([pull(commit({PATH: doc()}))], [old])
+    assert sweep(hub) == 0 and hub.did("pr", "merge")
+    assert hub.did("api", "-X", "PATCH") and not hub.did("pr", "comment")
 
 
-def labels(stub):
-    return [a for a in stub.calls if a[:2] == ("pr", "edit")]
+def test_limits_drafts_dry_runs_maintainers_and_code_are_left_alone():
+    sha = commit({PATH: doc()})
+    for hub, kw in ((Hub([pull(sha)]), {"today": am.MAX_PER_DAY}),
+                    (Hub([pull(sha)]), {"dry_run": True}),
+                    (Hub([pull(sha, draft=True)]), {}),
+                    (Hub([pull(sha, base="dev")]), {}),
+                    (Hub([pull(sha, author="assassin808")]), {}),
+                    (Hub([pull(commit({"README.md": b"x"}))]), {})):
+        assert sweep(hub, **kw) == 0
+        assert not hub.did("pr") and not hub.did("api", "-X"), hub.calls
 
 
-def test_a_valid_registration_by_its_author_is_answered_labelled_and_merged():
-    s = Stub(pr(), [{"filename": "entrants/zz-intake-ok.json", "status": "added"}])
-    assert run(s, doc("zz-intake-ok", "newcomer"), "entrants/zz-intake-ok.json") == 0
-    assert s.merged, "a valid registration must merge"
-    assert "--match-head-commit" in s.merged and "abc123def4567890" in s.merged
-    assert "--squash" in s.merged
-    body = replies(s)[0][-1]
-    assert auto_merge.MARKER in body and "merged into `main` automatically" in body
-    assert "registration-accepted" in labels(s)[0]
+def test_one_run_merges_a_limited_number():
+    prs = [pull(commit({f"entrants/zz-n{i}.json": doc(entrant_id=f"zz-n{i}")}), number=i + 1)
+           for i in range(am.MAX_PER_RUN + 1)]
+    hub = Hub(prs)
+    assert sweep(hub) == 0 and len(hub.did("pr", "merge")) == am.MAX_PER_RUN
 
 
-def test_an_id_need_not_match_the_account_only_github_must():
-    # #282: id "briar", account "Bramble-Zhang". The rule binds `github`, not the id.
-    s = Stub(pr("Bramble-Zhang"), [{"filename": "entrants/zz-briar.json", "status": "added"}])
-    assert run(s, doc("zz-briar", "Bramble-Zhang"), "entrants/zz-briar.json") == 0
-    assert s.merged
-
-
-def test_a_registration_naming_someone_else_is_answered_with_the_fix_and_not_merged():
-    s = Stub(pr(), [{"filename": "entrants/zz-intake-bad.json", "status": "added"}])
+def test_a_head_that_moved_is_not_judged():
+    saved = am.git
+    am.git = lambda *a: "" if a[0] == "fetch" else "f" * 40
     try:
-        rc = run(s, doc("zz-intake-bad", "someone-else"), "entrants/zz-intake-bad.json")
-    except SystemExit as e:          # validate() shells out, so main returns 1
-        rc = e.code
-    assert rc == 1 and s.merged is None
-    body = replies(s)[0][-1]
-    assert "did not pass" in body and '"newcomer"' in body
-    assert "registration-needs-fix" in labels(s)[0]
-
-
-def test_the_empty_github_field_from_the_form_fails_until_the_suggestion_is_committed():
-    s = Stub(pr(), [{"filename": "entrants/zz-intake-empty.json", "status": "added"}])
-    rc = run(s, doc("zz-intake-empty", ""), "entrants/zz-intake-empty.json")
-    assert rc == 1 and s.merged is None
-
-
-def test_anything_but_a_registration_waits_for_a_maintainer():
-    for files in ([{"filename": "site/index.html", "status": "modified"}],
-                  [{"filename": "entrants/a.json", "status": "added"},
-                   {"filename": ".github/workflows/registration-intake.yml", "status": "modified"}],
-                  [{"filename": "entrants/a.json", "status": "removed"}],
-                  [{"filename": "forecasts/r/a.json", "status": "added"}]):
-        s = Stub(pr(), files)
-        assert run(s, None, "entrants/a.json") == 0
-        assert s.merged is None, files
-        assert "needs-maintainer" in labels(s)[0]
-        assert "not one the bot merges" in replies(s)[0][-1]
-
-
-def test_closed_draft_and_non_main_pull_requests_are_left_alone():
-    for p in (pr(state="closed"), pr(draft=True), pr(base="dev")):
-        s = Stub(p, [{"filename": "entrants/zz-x.json", "status": "added"}])
-        assert run(s, None, "entrants/zz-x.json") == 0
-        assert s.calls == [], p
-
-
-def test_the_reply_is_edited_in_place_not_repeated():
-    old = {"id": 77, "login": "github-actions[bot]", "body": auto_merge.MARKER + "\nold"}
-    s = Stub(pr(), [{"filename": "site/x.html", "status": "added"}], comments=[old])
-    run(s, None, "entrants/a.json")
-    assert not replies(s), "an existing reply must be edited, not duplicated"
-    assert any(a[:3] == ("api", "-X", "PATCH") and "issues/comments/77" in a[3]
-               for a in s.calls)
-
-
-def test_the_workflow_never_checks_out_or_runs_the_pull_request():
-    with open(os.path.join(ROOT, ".github", "workflows", "registration-intake.yml")) as fh:
-        wf = fh.read()
-    assert "pull_request_target:" in wf and "branches: [main]" in wf
-    assert "ref: main" in wf and "persist-credentials: false" in wf
-    for bad in ("head.sha", "head.ref", "head_ref", "pull_request.head",
-                "${{ github.event.pull_request.title", "${{ github.event.pull_request.body"):
-        assert bad not in wf, bad
-    assert "tools/auto_merge.py --pr" in wf
-
-
-
-def test_a_homepage_that_is_not_https_is_answered_with_the_fix():
-    for bad in ("javascript:alert(1)", 'https://x.org/" onmouseover="alert(1)'):
-        s = Stub(pr(), [{"filename": "entrants/zz-intake-home.json", "status": "added"}])
-        d = dict(doc("zz-intake-home", "newcomer"), homepage=bad)
-        try:
-            rc = run(s, d, "entrants/zz-intake-home.json")
-        except SystemExit as e:
-            rc = e.code
-        assert rc == 1 and s.merged is None, bad
-
-
-def test_a_symlinked_registration_is_refused():
-    path = os.path.join(ROOT, "entrants", "zz-intake-link.json")
-    os.symlink(os.path.join(ROOT, "entrants", os.listdir(os.path.join(ROOT, "entrants"))[0]), path)
-    try:
-        s = Stub(pr(), [{"filename": "entrants/zz-intake-link.json", "status": "added"}])
-        try:
-            rc = run(s, None, "entrants/zz-intake-link.json")
-        except SystemExit as e:
-            rc = e.code
-        assert rc == 1 and s.merged is None
+        am.fetch(9, "a" * 40)
+    except am.Skip:
+        pass
+    else:
+        raise AssertionError("a moved head was accepted")
     finally:
-        os.remove(path)
+        am.git = saved
 
 
-def test_a_file_that_is_not_plain_in_the_head_commit_waits_for_a_maintainer():
-    s = Stub(pr(), [{"filename": "entrants/zz-intake-mode.json", "status": "added"}])
-    saved = (auto_merge.gh, auto_merge.pull_request, auto_merge.changed_files,
-             auto_merge.fetch_head_files)
-    try:
-        def refuse(n, files, sha=None):
-            raise auto_merge.NotPlainFile("entrants/zz-intake-mode.json (mode 120000)")
-        auto_merge.gh, auto_merge.pull_request = s.gh, (lambda n: s.pr)
-        auto_merge.changed_files = lambda n: s.files
-        auto_merge.fetch_head_files = refuse
-        os.environ.setdefault("GITHUB_REPOSITORY", "arena/test")
-        rc = auto_merge.main(["--pr", "9", "--received", "2026-11-20T00:00:00Z"])
-    finally:
-        (auto_merge.gh, auto_merge.pull_request, auto_merge.changed_files,
-         auto_merge.fetch_head_files) = saved
-    assert rc == 0 and s.merged is None
-    assert "needs-maintainer" in labels(s)[0]
+def test_a_reply_cannot_carry_mentions_or_escape_its_block():
+    body = am.reply_body(am.FIX, "newcomer", "a" * 40, "```\n@everyone")
+    assert body.count("```") == 2 and "@everyone" not in body
+
+
+def test_every_current_entrant_still_passes_the_schema():
+    import jsonschema
+    with open(os.path.join(ROOT, "schema", "entrant.schema.json")) as f:
+        schema = json.load(f)
+    for path in glob.glob(os.path.join(ROOT, "entrants", "*.json")):
+        with open(path) as f:
+            jsonschema.validate(json.load(f), schema)
+
+
+def test_only_the_clock_starts_it_and_no_other_workflow_merges():
+    folder = os.path.join(ROOT, ".github", "workflows")
+    with open(os.path.join(folder, "registration-intake.yml")) as f:
+        wf = f.read()
+    assert "schedule:" in wf and "ref: main" in wf and "persist-credentials: false" in wf
+    assert "github.event" not in wf
+    for name in os.listdir(folder):
+        with open(os.path.join(folder, name)) as f:
+            text = "\n".join(x for x in f.read().splitlines() if not x.strip().startswith("#"))
+        assert "pull_request_target:" not in text, name
+        assert name == "registration-intake.yml" or "auto_merge.py" not in text, name
+
 
 if __name__ == "__main__":
     tests = [fn for k, fn in dict(globals()).items() if k.startswith("test_")]
