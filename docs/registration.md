@@ -1,10 +1,9 @@
 # Registering an entrant
 
-No OAuth, no account database and no typed-in username. The only bot with write
-access merges a pull request that changes nothing but its author's own
-`entrants/<id>.json` and passes `tools/validate_submission.py`; see
-"Automatic merge" below. A participant generates an Ed25519 key pair locally with
-`ssh-keygen` and only ever publishes the public half --
+No OAuth, no account database. The only bot with write access merges a pull
+request that adds its author's own `entrants/<id>.json` and passes the checks
+under "Automatic merge" below. A participant generates an Ed25519 key pair
+locally with `ssh-keygen` and only ever publishes the public half --
 see [generating-a-key.md](generating-a-key.md).
 
 1. Fork this repository, once per account. The page's **1 · Fork this
@@ -17,19 +16,14 @@ see [generating-a-key.md](generating-a-key.md).
    start a pull request" -- in your own fork it would preselect a direct commit,
    which opens nothing and reports nothing. Open the pull request against
    **`main`**.
-3. The file arrives with `"github": ""`. Validation fails on purpose until the
-   identity is bound. A `pull_request_target` workflow reads the pull request
-   author from GitHub's own metadata and posts an inline suggestion filling that
-   line in.
-4. Check the account and the public key shown, then click **Commit suggestion**.
-   That records the binding in Git history, by your own hand. No username is ever
-   typed. A pull request opened from the wrong account should be closed and
-   resubmitted from the right one.
-5. The existing ownership and schema checks then pass, and
-   `registration-intake.yml` merges the pull request by itself and replies with
-   what to do next. If a check fails, the same reply says exactly what to fix;
-   push the fix to the same pull request and it runs again. A pull request that
-   changes anything besides `entrants/<id>.json` is left for a maintainer.
+3. The file arrives with `"github": ""`. Put your own GitHub login there: the
+   account that opens the pull request. That line records who owns the entrant,
+   in Git history, by your own hand. If you leave it empty, the bot's reply
+   tells you what to write.
+4. Within about 15 minutes the bot replies. If every check passes, the pull
+   request is merged and the reply says what to do next. If one fails, the reply
+   says what to fix; push the fix to the same pull request and it is checked
+   again. Anything that needs judgement waits for a maintainer.
 
 ## Why the base branch is `main`
 
@@ -50,36 +44,39 @@ report that `site/signed-lifecycle.html` reads.
 not the pull request's author, and refuses a change to an existing file by anyone
 but its recorded owner. **That check is the security boundary, not the workflow.**
 
-The binding workflow only removes the typing step and turns a confusing
-validation failure into one click. If it never runs, nothing unsafe happens: the
-`github` field stays empty, validation stays red, and the pull request cannot
-merge.
-
-That is why it can safely use `pull_request_target`. It never checks out
-contributor code, never runs a contributor script, and never touches repository
-contents. Its only write permission is `pull-requests: write`, which is to say
-comments. It must live on the default branch to be discoverable.
-
-Existing entrants are never rebound automatically.
+The intake never checks out contributor code and never runs a contributor
+script. Existing entrants are never rebound automatically.
 
 ## Automatic merge
 
-`registration-intake.yml` runs on `pull_request_target`, because GitHub holds an
-ordinary `pull_request` run from a first-time contributor's fork until a
-maintainer approves it, and registrants are first-time contributors by
-definition. It checks out `main`, not the pull request, and runs
-`tools/auto_merge.py --pr <n>`:
+`registration-intake.yml` runs `tools/auto_merge.py --sweep` from `main` every
+15 minutes. A clock starts it, not the pull request. That matters twice: GitHub
+holds a first-time contributor's `pull_request` run until someone approves it,
+and since 2026-12-02 it blocks `pull_request_target` in public repositories by
+default.
 
-1. Every changed path must be `entrants/<id>.json` (added or modified, never
-   removed or renamed). Anything else gets a reply and the `needs-maintainer`
-   label.
-2. Only those JSON files are copied from the pull request's head commit into
-   main's tree, as data. Nothing from the pull request is executed.
-3. `tools/validate_submission.py --author <PR author> --base origin/main` runs
-   on them: schema, file name, keys, reserved ids, and the ownership rule.
-4. Pass: one reply with next steps, the `registration-accepted` label, and a
-   squash merge pinned to the validated head commit, made by
-   `github-actions[bot]` (allowed by `main-guard.yml`). Fail: the same reply,
-   edited in place, quotes the check and the usual fixes, with the
-   `registration-needs-fix` label.
+A pull request is merged only if all of this holds:
 
+1. Its whole change, read from git at one commit, is one new plain file
+   `entrants/<id>.json` of at most 8 KB.
+2. `tools/validate_submission.py --author <PR author> --base origin/main`
+   passes: schema, file name, keys, reserved ids, and the ownership rule. Text
+   shown on the site cannot contain `<`, `>` or invisible characters, and a
+   homepage must be an `https://` address.
+3. It is a `participant` with a signing key and no `route`.
+4. Its public key and display name are not another entrant's, and the name is
+   not one the arena uses.
+5. The account has fewer than 3 entrants, and the bot has merged fewer than 5
+   registrations in this run and 15 in the last 24 hours.
+
+The merge is a squash pinned to the commit that was checked, made by
+`github-actions[bot]`. Its message is written by the bot, never taken from the
+pull request.
+
+These wait for a maintainer, with the `needs-maintainer` label: an endpoint
+(`route`), an edit to an existing registration such as a new key, more than one
+file, and a duplicate key or name.
+
+To stop the intake: `gh workflow disable registration-intake.yml`. To see what
+it would do without doing it: `python tools/auto_merge.py --sweep --dry-run`,
+or run the workflow by hand, where a dry run is the default.
