@@ -1,8 +1,8 @@
 # Registering an entrant
 
-No OAuth, no account database. The only bot with write access merges a pull
+No OAuth, no account database. The only bot with write access accepts a pull
 request that adds its author's own `entrants/<id>.json` and passes the checks
-under "Automatic merge" below. A participant generates an Ed25519 key pair
+under "Automatic acceptance" below. A participant generates an Ed25519 key pair
 locally with `ssh-keygen` and only ever publishes the public half --
 see [generating-a-key.md](generating-a-key.md).
 
@@ -20,8 +20,8 @@ see [generating-a-key.md](generating-a-key.md).
    account that opens the pull request. That line records who owns the entrant,
    in Git history, by your own hand. If you leave it empty, the bot's reply
    tells you what to write.
-4. Within about 15 minutes the bot replies. If every check passes, the pull
-   request is merged and the reply says what to do next. If one fails, the reply
+4. Within about 15 minutes the bot replies. If every check passes, your file
+   is on `main`, the pull request is closed, and the reply says what to do next. If one fails, the reply
    says what to fix; push the fix to the same pull request and it is checked
    again. Anything that needs judgement waits for a maintainer.
 
@@ -47,7 +47,7 @@ but its recorded owner. **That check is the security boundary, not the workflow.
 The intake never checks out contributor code and never runs a contributor
 script. Existing entrants are never rebound automatically.
 
-## Automatic merge
+## Automatic acceptance
 
 `registration-intake.yml` runs `tools/auto_merge.py --sweep` from `main` every
 15 minutes. A clock starts it, not the pull request. That matters twice: GitHub
@@ -55,28 +55,29 @@ holds a first-time contributor's `pull_request` run until someone approves it,
 and since 2026-12-02 it blocks `pull_request_target` in public repositories by
 default.
 
-A pull request is merged only if all of this holds:
+A registration is accepted only if all of this holds:
 
-1. Its whole change, read from git at one commit, is one new plain file
-   `entrants/<id>.json` of at most 8 KB.
+1. The pull request changes one file, a new `entrants/<id>.json` of at most 8 KB.
 2. `tools/validate_submission.py --author <PR author> --base origin/main`
    passes: schema, file name, keys, reserved ids, and the ownership rule. Text
    shown on the site cannot contain `<`, `>` or invisible characters, and a
    homepage must be an `https://` address.
 3. It is a `participant` with a signing key and no `route`.
-4. Its public key and display name are not another entrant's, and the name is
-   not one the arena uses.
-5. The account has fewer than 3 entrants, and the bot has merged fewer than 5
-   registrations in this run and 15 in the last 24 hours.
+4. Its public key is new. Its display name is in plain Latin letters and is not
+   another entrant's, and neither its name nor its id starts like the id of an
+   entrant someone else owns.
+5. The account has fewer than 3 entrants, and the bot has added fewer than 5
+   registrations in this run and 15 in the last 24 hours. Past those last two
+   limits, the reply says the registration is waiting for a later run.
 
-The merge is a squash pinned to the commit that was checked, made by
-`github-actions[bot]`. Its message is written by the bot, never taken from the
-pull request.
+The bot does not merge the pull request. It writes the text it checked to `main`
+as a new file, with its own commit message, and closes the pull request. So
+nothing else in the branch, its history or its description can take effect.
 
 These wait for a maintainer, with the `needs-maintainer` label: an endpoint
 (`route`), an edit to an existing registration such as a new key, more than one
-file, and a duplicate key or name.
+file, and anything rule 4 or the per-account limit stops.
 
 To stop the intake: `gh workflow disable registration-intake.yml`. To see what
-it would do without doing it: `python tools/auto_merge.py --sweep --dry-run`,
-or run the workflow by hand, where a dry run is the default.
+it would do without doing it, run the workflow by hand (a dry run is the
+default), or `python tools/auto_merge.py --sweep --dry-run`.
