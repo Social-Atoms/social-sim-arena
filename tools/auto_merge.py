@@ -42,6 +42,7 @@ MAX_BYTES = 8192
 MAX_PER_LOGIN = 3     # entrants one account may add without a person looking
 MAX_PER_RUN = 5
 MAX_PER_DAY = 15
+MAX_READ_PER_RUN = 60  # pull requests; each costs 2 of the 1,000 API requests an hour
 COMMAND_SECONDS = 60
 SWEEP_SECONDS = 600   # the job itself stops at 15 minutes
 
@@ -404,16 +405,17 @@ def sweep(dry_run=False, only=None):
     room = min(MAX_PER_RUN, MAX_PER_DAY - added_today())
     prs = sorted((p for p in open_pull_requests() if only in (None, p["number"])),
                  key=lambda p: p["number"])
-    # Start one further along each run, so that with n pull requests open each
-    # is read first within n runs, whatever the ones around it do.
-    turn = int(os.environ.get("GITHUB_RUN_NUMBER", 0)) % max(1, len(prs))
+    # Few enough to read them all: start one further along each run, so each is
+    # read first in its turn. Too many: take the next block each run.
+    n, number = len(prs), int(os.environ.get("GITHUB_RUN_NUMBER", 0))
+    turn = number * (MAX_READ_PER_RUN if n > MAX_READ_PER_RUN else 1) % max(1, n)
     failed, mine = 0, None                # `mine`: our commit, not yet read back
 
     def wrote(commit):
         nonlocal room, mine
         room, mine = room - 1, commit
 
-    for pr in prs[turn:] + prs[:turn]:
+    for pr in (prs[turn:] + prs[:turn])[:MAX_READ_PER_RUN]:
         if time.monotonic() > stop:
             print("time is up; the rest wait for the next run")
             break
