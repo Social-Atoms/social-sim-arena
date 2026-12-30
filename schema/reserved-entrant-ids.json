@@ -1,5 +1,5 @@
 {
-  "note": "Entrant ids nobody may register. The arena runs its own models and baselines under these names, and `tools/validate_submission.py` refuses a new registration that takes one -- otherwise an outside account could claim a name the harness already files under, and the arena would call their endpoint for our model's rounds and publish the answers under our model's name. Prefixes match the id itself and anything after a following '-', so every condition suffix (-news, -web, -superfc, -zeroshot, -persona, ...) is covered without listing them. Maintainers are exempt: adding entrants/<our model>.json is how an arena entry gets a public record. tests/test_signing.py fails if the harness roster or the baseline set grows past this file.",
+  "note": "Entrant ids nobody may register. The arena runs its own models and baselines under these names, and `tools/validate_submission.py` refuses a new registration that takes one -- otherwise an outside account could claim a name the harness already files under, and the arena would call their endpoint for our model's rounds and publish the answers under our model's name. Prefixes match the id itself and anything after a following '-', so every condition suffix (-news, -web, -superfc, -zeroshot, -persona, ...) is covered without listing them. `constructor` is reserved because every JavaScript object already has a property of that name, so the site would mistake the entrant for a retired one. Maintainers are exempt: adding entrants/<our model>.json is how an arena entry gets a public record. tests/test_signing.py fails if the harness roster or the baseline set grows past this file.",
   "prefixes": [
     "claude-fable",
     "claude-opus",
@@ -30,6 +30,7 @@
     "crowd-llm-closed",
     "crowd-llm-retrieval",
     "vac-combined",
-    "anonymous-combined"
+    "anonymous-combined",
+    "constructor"
   ]
 }
