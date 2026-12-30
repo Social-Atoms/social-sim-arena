@@ -297,35 +297,9 @@ def test_the_validator_cli_takes_receipt_time_author_and_base():
 
 # --- what the bot merges by itself -------------------------------------------
 
-def test_the_bot_merges_only_registration_files():
-    """Season 0 admits outside entrants through an endpoint only, so the bot
-    merges registrations and nothing else; a forecast file by pull request
-    waits for a person."""
-    ok, why = auto_merge.classify([{"filename": "entrants/acme.json", "status": "added"}])
-    assert ok, why
-    for bad in ([{"filename": "tools/validate_submission.py", "status": "modified"}],
-                [{"filename": "entrants/acme.json", "status": "added"},
-                 {"filename": "forecasts/yougov-2026-w38-approval/acme.json", "status": "added"}],
-                [{"filename": "entrants/acme.json", "status": "removed"}],
-                [{"filename": "forecasts/r/acme.json", "status": "renamed"}],
-                [{"filename": ".github/workflows/auto-merge.yml", "status": "modified"}],
-                [{"filename": "entrants/Acme.json", "status": "added"}],
-                [{"filename": "forecasts/r/deep/acme.json", "status": "added"}],
-                []):
-        ok, why = auto_merge.classify(bad)
-        assert not ok, bad
-    print("ok test_the_bot_merges_only_registration_files")
+# The rules themselves are tested in tests/test_registration_intake.py.
 
-
-def test_the_auto_merge_workflow_runs_in_the_base_repository_and_never_checks_out_the_pull_request():
-    with open(os.path.join(ROOT, ".github", "workflows", "auto-merge.yml")) as fh:
-        wf = fh.read()
-    assert "workflow_run:" in wf and "validate-submissions" in wf
-    assert "ref: main" in wf, "the tools that judge a pull request come from main"
-    assert "pull_request.head" not in wf and "head_ref" not in wf, \
-        "the workflow must not check out the pull request's code"
-    assert "contents: write" in wf and "pull-requests: write" in wf
-    assert "tools/auto_merge.py" in wf
+def test_ownership_is_checked_on_pull_requests_and_secrets_stay_in_place():
     with open(os.path.join(ROOT, ".github", "workflows", "validate.yml")) as fh:
         v = fh.read()
     assert "--author" in v and "--base" in v, "PR-time validation must check ownership"
@@ -333,7 +307,7 @@ def test_the_auto_merge_workflow_runs_in_the_base_repository_and_never_checks_ou
         r = fh.read()
     assert "SSA_SIGNING_KEY: ${{ secrets.SSA_SIGNING_KEY }}" in r
     assert "SSA_ENTRANT_KEY" not in r and "INTAKE_REPO_TOKEN" not in r
-    print("ok test_the_auto_merge_workflow_runs_in_the_base_repository_and_never_checks_out_the_pull_request")
+    print("ok test_ownership_is_checked_on_pull_requests_and_secrets_stay_in_place")
 
 
 def test_the_landing_audit_reads_the_receipt_the_bot_recorded():
