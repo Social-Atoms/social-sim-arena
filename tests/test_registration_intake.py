@@ -78,6 +78,8 @@ def test_what_the_author_can_fix_is_explained():
                       (doc(name="Zz Intake\n"), "control character"),
                       (doc(keys=[{"id": "k1\n", "alg": "ed25519",
                                   "public": public()}]), "control character"),
+                      (doc()[:-1] + b', "name": "Zz Again"}', "twice"),
+                      (doc()[:-1] + b', "method": NaN}', "NaN"),
                       (b"../.git/config", "JSON"),        # what a symlink reads as
                       (b"\xff\xfe", "UTF-8"),
                       (None, "larger")):
@@ -122,7 +124,7 @@ def test_what_needs_a_person_waits_for_one():
 def test_nobody_can_wear_an_existing_entrants_name():
     names = [d["name"] for _p, d in entrants()]
     for name in ["Persistence (x)", "Crowd (x)", "Claude Next", "gemini", "GPT-9 Turbo",
-                 "The Claude Opus 5", "OpenAI GPT-5.6 Sol", "Qwen3.9"] + [
+                 "The Claude Opus 5", "Vac", "Anonymous", "OpenAI GPT-5.6 Sol", "Qwen3.9"] + [
             f"{n.split(' (')[0]} (x)" for n in names if n.isascii()][::6]:
         assert judge(doc(name=name))[0] == am.MAINTAINER, name
     for entrant in ("claude-haiku", "gemini-3", "h2oai-x", "h2oaix", "vac-new", "crowd-x"):
@@ -174,15 +176,20 @@ def test_an_account_adds_variants_of_its_own_up_to_the_limit():
 class Hub:
     """GitHub, stubbed at `gh`. `prs` is [(pull request, files)]."""
 
-    def __init__(self, *prs, comments=(), break_on=None, now=None, unread=False):
+    def __init__(self, *prs, comments=(), break_on=None, now=None, unread=False,
+                 after=0, moved=None):
         self.prs, self.comments, self.break_on = prs, list(comments), break_on
-        self.now, self.unread = now or {}, unread
+        # the pull request reads as `now` once it has been read `after` times;
+        # main reads as `moved` once the bot has written to it
+        self.now, self.unread, self.after, self.moved = now or {}, unread, after, moved
         self.calls, self.fetches = [], 0
 
     def fetch_main(self):
         self.fetches += 1
         if self.unread and self.fetches > 1:
             raise RuntimeError("no network")
+        if self.moved_main():
+            return self.moved or "c" * 40
         return am.git("rev-parse", "HEAD").strip()
 
     def gh(self, *a, stdin=None):
@@ -197,10 +204,11 @@ class Hub:
         path = next(x for x in a if x.startswith("repos/"))
         if "/pulls?" in path:
             rows = [p for p, _f in self.prs]
-        elif path.endswith("/files?per_page=100"):
-            rows = next(f for p, f in self.prs if f"/pulls/{p['number']}/" in path)
+        elif "/compare/" in path:
+            rows = next(f for p, f in self.prs if f"...{p['head']}?" in path)
         elif "/pulls/" in path:
-            rows = [{**p, **self.now} for p, _f in self.prs
+            self.after -= 1
+            rows = [{**p, **(self.now if self.after < 0 else {})} for p, _f in self.prs
                     if path.endswith(f"/pulls/{p['number']}")]
         elif "/comments" in path:
             assert 'select(.user.login == "github-actions[bot]")' in line
@@ -225,15 +233,20 @@ class Hub:
 
 def pull(number=9, name=PATH, **kw):
     return ({"number": number, "draft": False, "state": "open", "base": "main",
-             "head": SHA, "author": "newcomer", **kw}, [added(name)])
+             "head": f"{number:040x}", "author": "newcomer", **kw}, [added(name)])
 
 
 def sweep(hub, today=0, **kw):
-    saved = {n: getattr(am, n) for n in ("gh", "fetch_main", "added_today")}
+    names = ("gh", "fetch_main", "added_today", "existing_entrants", "git")
+    saved = {n: getattr(am, n) for n in names}
+    real = saved["git"]                   # the stub's new commits hold HEAD's tree
+    am.git = lambda *a: real(*(x.replace("c" * 40, "HEAD") for x in a))
+    am.validate, validate = (lambda n, t, a, b: validate(n, t, a, "HEAD")), am.validate
     am.gh, am.fetch_main, am.added_today = hub.gh, hub.fetch_main, lambda: today
     try:
         return am.sweep(**kw)
     finally:
+        am.validate = validate
         for n, v in saved.items():
             setattr(am, n, v)
 
@@ -288,14 +301,27 @@ def test_an_unconfirmed_write_or_unread_main_stops_the_run():
 
 
 def test_an_error_on_one_pull_request_does_not_stop_the_sweep():
-    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), break_on="pulls/9/files")
+    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), break_on=f"...{9:040x}?")
     assert sweep(hub) == 1 and hub.did(CLOSE + "10 ") and len(hub.moved_main()) == 1
 
 
 def test_a_pull_request_that_changed_while_it_was_read_is_left_alone():
     for now in ({"head": "b" * 40}, {"draft": True}, {"state": "closed"}, {"base": "dev"}):
         hub = Hub(pull(), now=now)
-        assert sweep(hub) == 0 and not hub.wrote(), now
+        assert sweep(hub) == 0, now
+        assert not hub.moved_main() and not hub.did(REPLY) and not hub.did(CLOSE), now
+    # pushed to after the write: answered for the commit that was read, left open
+    hub = Hub(pull(), now={"head": "b" * 40}, after=1)
+    assert sweep(hub) == 0 and hub.moved_main() and not hub.did(CLOSE)
+    assert f"{9:040x}"[:12] in hub.did(REPLY)[0]
+
+
+def test_a_main_that_someone_else_changed_ends_the_run():
+    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), moved="d" * 40)
+    assert sweep(hub) == 0 and len(hub.moved_main()) == 1 and not hub.did(CLOSE + "10 ")
+    hub = Hub(pull())
+    hub.fetch_main = lambda: "d" * 40     # moved between checkout and the first read
+    assert sweep(hub) == 0 and not hub.calls
 
 
 def test_a_failure_after_the_write_keeps_the_limit_and_is_finished_later():
@@ -321,7 +347,7 @@ def test_a_failure_after_the_write_keeps_the_limit_and_is_finished_later():
 
 
 def test_each_commit_is_answered_once_and_a_new_one_edits_the_reply():
-    old = {"id": 77, "body": am.reply_body(am.FIX, "newcomer", SHA, "odd \u0085 \u2028 text")}
+    old = {"id": 77, "body": am.reply_body(am.FIX, "newcomer", f"{9:040x}", "odd \u0085 \u2028 text")}
     hub = Hub(pull(), comments=[old])
     assert sweep(hub) == 0 and not hub.wrote()
     hub = Hub(pull(head="b" * 40), comments=[old])
@@ -334,7 +360,7 @@ def test_a_full_day_says_so_once_and_finishes_later():
     assert sweep(hub, today=am.MAX_PER_DAY) == 0
     reply, = hub.did(REPLY + "9/comments")
     assert "later run" in reply and not hub.moved_main()
-    old = {"id": 7, "body": am.reply_body(am.WAITING, "newcomer", SHA)}
+    old = {"id": 7, "body": am.reply_body(am.WAITING, "newcomer", f"{9:040x}")}
     hub = Hub(pull(), comments=[old])
     assert sweep(hub, today=am.MAX_PER_DAY) == 0 and not hub.wrote()
     hub = Hub(pull(), comments=[old])
@@ -411,7 +437,7 @@ def test_the_site_gives_a_team_logo_only_to_a_whole_first_segment():
 
 def test_a_registrations_words_cannot_fail_the_hygiene_check():
     with open(os.path.join(ROOT, ".github", "workflows", "hygiene.yml")) as f:
-        assert "--exclude-dir=entrants --exclude=data.json" in f.read()
+        assert "--exclude-dir=entrants --exclude-dir=seasons --exclude=data.json" in f.read()
 
 
 if __name__ == "__main__":

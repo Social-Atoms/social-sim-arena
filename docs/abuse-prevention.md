@@ -61,8 +61,8 @@ The arena holds no key of yours, so there is nothing of yours for it to leak.
 - The bot accepts a pull request by itself only when it adds one new
   registration under the author's own GitHub login, with a signing key and no
   endpoint (`tools/auto_merge.py`, `.github/workflows/registration-intake.yml`).
-  Anything else, including a forecast file or an edit, waits for a maintainer
-  with a comment saying why. [registration.md](registration.md) lists every rule.
+  Any other change to a registration waits for a maintainer with a comment
+  saying why. Pull requests that touch no registration are left to maintainers. [registration.md](registration.md) lists every rule.
 - A registration can be changed only by the account recorded as its owner on
   the base branch, or a maintainer; the owner field cannot be rewritten by
   its own pull request (`tools/validate_submission.py --author --base`).
