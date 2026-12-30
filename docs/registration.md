@@ -64,8 +64,8 @@ A registration is accepted only if all of this holds:
    homepage must be an `https://` address.
 3. It is a `participant` with a signing key and no `route`.
 4. Its public key is new. Its display name is in plain Latin letters and is not
-   another entrant's, and neither its name nor its id starts like the id of an
-   entrant someone else owns.
+   another entrant's. Neither its name nor its id uses the name of a model or
+   baseline the arena runs, or starts like another team's id.
 5. The account has fewer than 3 entrants, and the bot has added fewer than 5
    registrations in this run and 15 in the last 24 hours. Past those last two
    limits, the reply says the registration is waiting for a later run.
