@@ -1,7 +1,7 @@
 """The scheduled registration intake (tools/auto_merge.py).
 
-Each case is a real commit built on HEAD with git plumbing, judged by the real
-validator. Only GitHub itself is stubbed. No branch, index or file is changed.
+GitHub is stubbed; the rules run against the real validator and the real
+registrations at HEAD. No branch or tracked file is changed.
 
 Run: PYTHONPATH=. python tests/test_registration_intake.py
 """
@@ -12,7 +12,6 @@ import json
 import os
 import subprocess
 import sys
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
@@ -21,33 +20,9 @@ import auto_merge as am  # noqa: E402
 
 ID = "zz-intake-test"
 PATH = f"entrants/{ID}.json"
-IDENT = {f"GIT_{who}_{what}": value for who in ("AUTHOR", "COMMITTER")
-         for what, value in (("NAME", "t"), ("EMAIL", "t@example.org"))}
-os.environ.setdefault("GITHUB_REPOSITORY", "arena/test")
-
-
-def git(*args, env=None, data=None):
-    return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True,
-                          input=data, env={**os.environ, **IDENT, **(env or {})}
-                          ).stdout.decode().strip()
-
-
-BASE = git("rev-parse", "HEAD")
-
-
-def commit(files, parent=BASE):
-    """A commit on `parent` with {path: bytes | (mode, bytes) | None}."""
-    with tempfile.TemporaryDirectory() as tmp:
-        env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
-        git("read-tree", parent, env=env)
-        for path, value in files.items():
-            if value is None:
-                git("update-index", "--force-remove", path, env=env)
-                continue
-            mode, data = value if isinstance(value, tuple) else ("100644", value)
-            blob = git("hash-object", "-w", "--stdin", data=data)
-            git("update-index", "--add", "--cacheinfo", f"{mode},{blob},{path}", env=env)
-        return git("commit-tree", git("write-tree", env=env), "-p", parent, "-m", "x")
+SHA = "a" * 40
+os.environ["GITHUB_REPOSITORY"] = "arena/test"
+os.environ.pop("GITHUB_RUN_NUMBER", None)
 
 
 def public(seed="intake test key"):
@@ -62,118 +37,161 @@ def doc(**changes):
     return json.dumps({k: v for k, v in d.items() if v is not None}).encode()
 
 
-def judge(files, author="newcomer"):
-    sha = commit(files)
-    return am.judge(am.changes(sha, BASE), sha, author, BASE)
+def added(name=PATH, status="added"):
+    return {"filename": name, "status": status, "sha": name}
 
 
-def existing():
-    """A registration on HEAD with an owner and a key."""
+def judge(data=None, files=None, author="newcomer"):
+    return am.judge(files or [added()], author, read=lambda sha: data, base="HEAD")
+
+
+def entrants():
+    out = []
     for path in sorted(glob.glob(os.path.join(ROOT, "entrants", "*.json"))):
         with open(path) as f:
-            d = json.load(f)
-        if d.get("github") and d.get("keys"):
-            return os.path.relpath(path, ROOT), d
-    raise AssertionError("no keyed registration to test against")
+            out.append((os.path.relpath(path, ROOT), json.load(f)))
+    return out
 
 
 def test_a_valid_registration_is_accepted_and_leaves_no_file_behind():
-    assert judge({PATH: doc()}) == (am.ACCEPTED, "", ID)
+    state, detail, name, text = judge(doc())
+    assert (state, detail, name) == (am.ACCEPTED, "", PATH) and text.encode() == doc()
     assert not os.path.exists(os.path.join(ROOT, PATH))
 
 
 def test_what_the_author_can_fix_is_explained():
     for bad, says in ((doc(github="someone-else"), "github"),
                       (doc(github=""), "github"),
+                      (doc(github="newcomer\n"), "github"),
                       (doc(entrant_id="zz-other"), "does not match file name"),
                       (doc(keys=None), "signing key"),
+                      (doc(keys=[{"id": "k1", "alg": "ed25519", "public": public(),
+                                  "revoked": True}]), "signing key"),
                       (doc(type="llm"), "participant"),
                       (doc(extra=1), "schema"),
                       (doc(homepage="javascript:alert(1)"), "schema"),
+                      (doc(homepage="NOT checked"), "schema"),
                       (doc(homepage='https://x.org/" onmouseover="alert(1)'), "schema"),
                       (doc(name="<img src=x onerror=alert(1)>"), "schema"),
                       (doc(organization="a\u202eb"), "schema"),
-                      (b"not json", "JSON"),
+                      (b"../.git/config", "JSON"),        # what a symlink reads as
                       (b"\xff\xfe", "UTF-8"),
-                      (doc(method="x" * 9000), "larger")):
-        state, detail, _ = judge({PATH: bad})
-        assert state == am.FIX and says in detail, (bad[:60], state, detail)
+                      (None, "larger")):
+        state, detail, *_ = judge(bad)
+        assert state == am.FIX and says in detail, (bad, state, detail)
+    path, _d = entrants()[0]
+    state, detail, *_ = judge(doc(), [added(path)])
+    assert state == am.FIX and "already exists" in detail
+    with open(os.path.join(ROOT, path), "rb") as f:
+        assert judge(f.read(), [added(path)])[0] == am.MAINTAINER
 
 
 def test_what_needs_a_person_waits_for_one():
-    path, taken = existing()
-    cases = {
-        "a second file": {PATH: doc(), "site/index.html": b"x"},
-        "two registrations": {PATH: doc(), "entrants/zz-two.json": doc(entrant_id="zz-two")},
-        "code": {"tools/auto_merge.py": b"x"},
-        "a workflow": {".github/workflows/x.yml": b"x"},
-        "a nested path": {"entrants/a/b.json": doc()},
-        "an edit": {path: json.dumps(taken).encode()},
-        "a removal": {path: None},
-        "a symlink": {PATH: ("120000", b"../.git/config")},
-        "an executable": {PATH: ("100755", doc())},
-        "an endpoint": {PATH: doc(route={"kind": "agent_api", "url": "https://x.org/a"})},
-        "another entrant's key": {PATH: doc(keys=taken["keys"])},
-        "another entrant's name": {PATH: doc(name=f" {taken['name'].upper()}. ")},
-        "one of our names": {PATH: doc(name="Kimi News")},
-        "a name with no letters": {PATH: doc(name="...")},
-    }
-    for label, files in cases.items():
-        state, detail, _ = judge(files)
+    keyed = next(d for _p, d in entrants() if d.get("github") and d.get("keys"))
+    # The same 32 bytes under another base64 spelling: the last symbol carries
+    # two bits that decoding drops.
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+    key = dict(keyed["keys"][0])
+    key["public"] = key["public"][:42] + alphabet[alphabet.index(key["public"][42]) ^ 1] + "="
+    route = {"kind": "agent_api", "url": "https://x.org/a"}
+    for files in ([added(), added("site/index.html")],
+                  [added(), added("entrants/zz-two.json")],
+                  [added("tools/auto_merge.py")],
+                  [added(".github/workflows/x.yml")],
+                  [added("entrants/a/b.json")],
+                  [added(PATH + "\n")],
+                  [added(status="modified")], [added(status="removed")],
+                  [added(status="renamed")]):
+        assert judge(doc(), files)[0] == am.MAINTAINER, files
+    for label, data in {
+            "an endpoint": doc(route=route),
+            "a retired newcomer": doc(status="retired"),
+            "another entrant's key": doc(keys=keyed["keys"]),
+            "that key spelled differently": doc(keys=[key]),
+            "a name with no letters": doc(name="..."),
+            "a look-alike letter": doc(name="\u0405pinoza"),
+            "an invisible letter": doc(name="Zz\u3164")}.items():
+        state, detail, *_ = judge(data)
         assert state == am.MAINTAINER, (label, state, detail)
 
 
-def test_an_account_at_its_limit_waits_for_a_person():
-    saved = am.existing_entrants
-    am.existing_entrants = lambda base: [
-        {"entrant_id": f"a{i}", "name": f"a{i}", "github": "NewComer"}
-        for i in range(am.MAX_PER_LOGIN)]
+def test_nobody_can_wear_an_existing_entrants_name():
+    names = [d["name"] for _p, d in entrants()]
+    for name in ["Persistence (x)", "Crowd (x)", "Claude Next", "gemini", "GPT-9 Turbo"] + [
+            f"{n.split(' (')[0]} (x)" for n in names if n.isascii()][::6]:
+        assert judge(doc(name=name))[0] == am.MAINTAINER, name
+    for entrant in ("claude-haiku", "gemini-3", "h2oai-x", "vac-new", "crowd-x"):
+        state, *_ = judge(doc(entrant_id=entrant), [added(f"entrants/{entrant}.json")])
+        assert state == am.MAINTAINER, entrant
+    # ids the site uses inside, for combined rows
+    for entrant in ("vac-combined", "anonymous-combined", "crowd-participants",
+                    "crowd-llm-closed", "crowd-llm-retrieval"):
+        state, detail, *_ = judge(doc(entrant_id=entrant), [added(f"entrants/{entrant}.json")])
+        assert state == am.FIX and "pick another id" in detail, (entrant, detail)
+
+
+def test_an_account_adds_variants_of_its_own_up_to_the_limit():
+    real = am.existing_entrants
+    def with_mine(n):
+        return lambda base: real(base) + [
+            {"entrant_id": f"zz-mine{i}", "name": f"Zz {i}", "github": "NewComer"}
+            for i in range(n)]
     try:
-        assert judge({PATH: doc()})[0] == am.MAINTAINER
+        am.existing_entrants = with_mine(am.MAX_PER_LOGIN - 1)
+        assert judge(doc())[0] == am.ACCEPTED
+        am.existing_entrants = with_mine(am.MAX_PER_LOGIN)
+        assert judge(doc())[0] == am.MAINTAINER
     finally:
-        am.existing_entrants = saved
-
-
-def test_an_id_already_on_main_is_not_overwritten_from_an_old_fork():
-    path, _taken = existing()
-    old = commit({path: None})
-    sha = commit({path: doc()}, parent=old)
-    state, detail, _ = am.judge([("A", "100644", path)], sha, "newcomer", BASE)
-    assert state == am.FIX and "already taken" in detail
+        am.existing_entrants = real
 
 
 class Hub:
-    """GitHub, stubbed at `gh`; git reads are real."""
+    """GitHub, stubbed at `gh`. `prs` is [(pull request, files)]."""
 
-    def __init__(self, prs, comments=(), refuse_merge=False):
-        self.prs, self.comments, self.calls = prs, list(comments), []
-        self.refuse = refuse_merge
+    def __init__(self, *prs, comments=(), refuse=(), data=None):
+        self.prs, self.comments, self.refuse = prs, list(comments), refuse
+        self.data, self.calls = data or doc(), []
 
     def gh(self, *a):
         self.calls.append(a)
-        if a[0] == "api" and "/pulls?" in " ".join(a):
-            return "\n".join(json.dumps(p) for p in self.prs)
-        if a[0] == "api" and a[-2] == "--jq":
-            return "\n".join(json.dumps(c) for c in self.comments)
-        if a[:2] == ("pr", "merge") and self.refuse:
-            raise RuntimeError("head moved")
-        return ""
+        line = " ".join(a)
+        if "PUT" in a and any(f"(from #{n})" in line for n in self.refuse):
+            raise RuntimeError("sha wasn't supplied")
+        if a[0] != "api" or "-X" in a:
+            return ""
+        path = next(x for x in a if x.startswith("repos/"))
+        if "/pulls?" in path:
+            rows = [p for p, _f in self.prs]
+        elif path.endswith("/files?per_page=100"):
+            rows = next(f for p, f in self.prs if f"/pulls/{p['number']}/" in path)
+        elif "/comments" in path:
+            assert 'select(.user.login == "github-actions[bot]")' in line
+            rows = self.comments
+        else:
+            eid = path.split("/entrants/")[1][:-5]
+            body = json.dumps(dict(json.loads(self.data), entrant_id=eid,
+                                   name=eid, keys=[{"id": "k", "alg": "ed25519",
+                                                    "public": public(eid)}]))
+            rows = [{"size": 9, "content": base64.b64encode(body.encode()).decode()}]
+        # raw, as gh prints it: U+0085 inside a string must not split a line
+        return "\n".join(json.dumps(r, ensure_ascii=False) for r in rows)
 
-    def did(self, *start):
-        return [c for c in self.calls if c[:len(start)] == start]
+    def did(self, method, part):
+        return [c for c in self.calls if method in c and part in " ".join(c)]
+
+    def wrote(self):
+        return [c for c in self.calls if c[0] != "api" or "-X" in c]
 
 
-def pull(sha, number=9, **kw):
-    return {"number": number, "draft": False, "base": "main", "head": sha,
-            "author": "newcomer", **kw}
+def pull(number=9, name=PATH, **kw):
+    return ({"number": number, "draft": False, "head": SHA, "author": "newcomer", **kw},
+            [added(name)])
 
 
 def sweep(hub, today=0, **kw):
-    names = ("gh", "fetch", "changes", "judge", "added_today")
-    saved = {n: getattr(am, n) for n in names}
-    am.gh, am.fetch, am.added_today = hub.gh, lambda n, s: None, lambda: today
-    am.changes = lambda sha: saved["changes"](sha, BASE)
-    am.judge = lambda c, sha, author: saved["judge"](c, sha, author, BASE)
+    saved = {n: getattr(am, n) for n in ("gh", "fetch_main", "added_today", "judge")}
+    am.gh, am.fetch_main, am.added_today = hub.gh, lambda: None, lambda: today
+    am.judge = lambda files, author: saved["judge"](files, author, base="HEAD")
     try:
         return am.sweep(**kw)
     finally:
@@ -181,75 +199,84 @@ def sweep(hub, today=0, **kw):
             setattr(am, n, v)
 
 
-def test_a_sweep_merges_the_exact_commit_then_says_so():
-    sha = commit({PATH: doc()})
-    hub = Hub([pull(sha)])
+def test_a_sweep_writes_the_checked_text_then_replies_then_closes():
+    hub = Hub(pull())
     assert sweep(hub) == 0
-    merged, = hub.did("pr", "merge")
-    assert merged[merged.index("--match-head-commit") + 1] == sha
-    assert merged[merged.index("--subject") + 1] == f"Register entrant {ID} (#9)"
-    assert "Received-At: " in merged[merged.index("--body") + 1]
-    reply, = hub.did("pr", "comment")
-    assert "merged into `main`" in reply[-1]
-    assert hub.calls.index(merged) < hub.calls.index(reply)
+    put, = hub.did("PUT", f"/contents/{PATH}")
+    sent = next(x for x in put if x.startswith("content="))[8:]
+    assert json.loads(base64.b64decode(sent))["entrant_id"] == ID
+    assert "branch=main" in put and not any(x.startswith("sha=") for x in put)
+    assert "author[name]=ssa-bot" in put and "committer[email]=actions@github.com" in put
+    message = next(x for x in put if x.startswith("message="))
+    assert message.startswith(f"message=Register entrant {ID} (from #9)\n\n")
+    assert "\nReceived-At: " in message
+    reply, = hub.did("POST", "/issues/9/comments")
+    shut, = hub.did("PATCH", "/pulls/9")
+    order = [hub.calls.index(c) for c in (put, reply, shut)]
+    assert order == sorted(order) and "state=closed" in shut
 
 
-def test_a_refused_merge_claims_nothing_and_does_not_stop_the_sweep():
-    good, bad = commit({PATH: doc()}), commit({PATH: doc(github="x")})
-    hub = Hub([pull(good), pull(bad, number=10)], refuse_merge=True)
+def test_the_bot_never_merges_a_pull_request():
+    with open(os.path.join(ROOT, "tools", "auto_merge.py")) as f:
+        src = f.read()
+    assert '"merge"' not in src and "/merge" not in src and "refs/pull" not in src
+
+
+def test_a_refused_write_claims_nothing_and_does_not_stop_the_sweep():
+    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), refuse=(9,))
     assert sweep(hub) == 1
-    reply, = hub.did("pr", "comment")
-    assert reply[2] == "10" and "did not pass" in reply[-1]
+    assert not hub.did("POST", "/issues/9/") and not hub.did("PATCH", "/pulls/9")
+    assert hub.did("PATCH", "/pulls/10")
 
 
 def test_each_commit_is_answered_once_and_a_new_one_edits_the_reply():
-    sha = commit({PATH: doc(github="")})
-    old = {"id": 77, "login": "github-actions[bot]",
-           "body": am.reply_body(am.FIX, "newcomer", sha, "x")}
-    hub = Hub([pull(sha)], [old])
-    assert sweep(hub) == 0 and not hub.did("pr") and not hub.did("api", "-X")
-    # a copy of the marker by anyone else silences nothing
-    hub = Hub([pull(sha)], [dict(old, login="newcomer")])
-    assert sweep(hub) == 0 and hub.did("pr", "comment")
-    hub = Hub([pull(commit({PATH: doc()}))], [old])
-    assert sweep(hub) == 0 and hub.did("pr", "merge")
-    assert hub.did("api", "-X", "PATCH") and not hub.did("pr", "comment")
+    old = {"id": 77, "body": am.reply_body(am.FIX, "newcomer", SHA, "odd \u0085 \u2028 text")}
+    hub = Hub(pull(), comments=[old])
+    assert sweep(hub) == 0 and not hub.wrote()
+    hub = Hub(pull(head="b" * 40), comments=[old])
+    assert sweep(hub) == 0 and hub.did("PUT", PATH)
+    assert hub.did("PATCH", "/issues/comments/77") and not hub.did("POST", "/comments")
 
 
-def test_limits_drafts_dry_runs_maintainers_and_code_are_left_alone():
-    sha = commit({PATH: doc()})
-    for hub, kw in ((Hub([pull(sha)]), {"today": am.MAX_PER_DAY}),
-                    (Hub([pull(sha)]), {"dry_run": True}),
-                    (Hub([pull(sha, draft=True)]), {}),
-                    (Hub([pull(sha, base="dev")]), {}),
-                    (Hub([pull(sha, author="assassin808")]), {}),
-                    (Hub([pull(commit({"README.md": b"x"}))]), {})):
-        assert sweep(hub, **kw) == 0
-        assert not hub.did("pr") and not hub.did("api", "-X"), hub.calls
+def test_a_full_day_says_so_once_and_finishes_later():
+    hub = Hub(pull())
+    assert sweep(hub, today=am.MAX_PER_DAY) == 0
+    reply, = hub.did("POST", "/issues/9/comments")
+    assert "later run" in reply[-1] and not hub.did("PUT", "")
+    old = {"id": 7, "body": am.reply_body(am.WAITING, "newcomer", SHA)}
+    hub = Hub(pull(), comments=[old])
+    assert sweep(hub, today=am.MAX_PER_DAY) == 0 and not hub.wrote()
+    hub = Hub(pull(), comments=[old])
+    assert sweep(hub) == 0 and hub.did("PUT", PATH)
 
 
-def test_one_run_merges_a_limited_number():
-    prs = [pull(commit({f"entrants/zz-n{i}.json": doc(entrant_id=f"zz-n{i}")}), number=i + 1)
-           for i in range(am.MAX_PER_RUN + 1)]
-    hub = Hub(prs)
-    assert sweep(hub) == 0 and len(hub.did("pr", "merge")) == am.MAX_PER_RUN
+def test_drafts_dry_runs_maintainers_and_other_changes_are_left_alone():
+    for hub, kw in ((Hub(pull()), {"dry_run": True}),
+                    (Hub(pull(draft=True)), {}),
+                    (Hub(pull(author="assassin808")), {}),
+                    (Hub(pull(name="README.md")), {})):
+        assert sweep(hub, **kw) == 0 and not hub.wrote(), hub.calls
 
 
-def test_a_head_that_moved_is_not_judged():
-    saved = am.git
-    am.git = lambda *a: "" if a[0] == "fetch" else "f" * 40
+def test_one_run_accepts_a_limited_number():
+    hub = Hub(*(pull(i + 1, f"entrants/zz-n{i}.json") for i in range(am.MAX_PER_RUN + 1)))
+    assert sweep(hub) == 0 and len(hub.did("PUT", "/contents/")) == am.MAX_PER_RUN
+
+
+def test_a_later_run_starts_further_along():
+    seen, saved = [], am.process
+    am.process = lambda pr, *a: seen.append(pr["number"])
+    os.environ["GITHUB_RUN_NUMBER"] = "1"
     try:
-        am.fetch(9, "a" * 40)
-    except am.Skip:
-        pass
-    else:
-        raise AssertionError("a moved head was accepted")
+        sweep(Hub(*(pull(i) for i in range(40))))
     finally:
-        am.git = saved
+        am.process = saved
+        del os.environ["GITHUB_RUN_NUMBER"]
+    assert seen[0] == 25 and sorted(seen) == list(range(40))
 
 
 def test_a_reply_cannot_carry_mentions_or_escape_its_block():
-    body = am.reply_body(am.FIX, "newcomer", "a" * 40, "```\n@everyone")
+    body = am.reply_body(am.FIX, "newcomer", SHA, "```\n@everyone")
     assert body.count("```") == 2 and "@everyone" not in body
 
 
@@ -257,12 +284,12 @@ def test_every_current_entrant_still_passes_the_schema():
     import jsonschema
     with open(os.path.join(ROOT, "schema", "entrant.schema.json")) as f:
         schema = json.load(f)
-    for path in glob.glob(os.path.join(ROOT, "entrants", "*.json")):
-        with open(path) as f:
-            jsonschema.validate(json.load(f), schema)
+    for _path, d in entrants():
+        jsonschema.validate(d, schema)
+    assert am.existing_entrants("HEAD")
 
 
-def test_only_the_clock_starts_it_and_no_other_workflow_merges():
+def test_only_the_clock_starts_it_and_no_other_workflow_uses_it():
     folder = os.path.join(ROOT, ".github", "workflows")
     with open(os.path.join(folder, "registration-intake.yml")) as f:
         wf = f.read()
@@ -275,9 +302,18 @@ def test_only_the_clock_starts_it_and_no_other_workflow_merges():
         assert name == "registration-intake.yml" or "auto_merge.py" not in text, name
 
 
+def test_a_registrations_words_cannot_fail_the_hygiene_check():
+    with open(os.path.join(ROOT, ".github", "workflows", "hygiene.yml")) as f:
+        assert "--exclude-dir=entrants --exclude=data.json" in f.read()
+
+
 if __name__ == "__main__":
+    before = subprocess.run(["git", "status", "-s", "entrants"], cwd=ROOT,
+                            capture_output=True, text=True).stdout
     tests = [fn for k, fn in dict(globals()).items() if k.startswith("test_")]
     for t in tests:
         t()
         print("ok", t.__name__)
+    assert subprocess.run(["git", "status", "-s", "entrants"], cwd=ROOT,
+                          capture_output=True, text=True).stdout == before
     print(f"{len(tests)} passed")

@@ -145,8 +145,9 @@ Your production endpoint must use HTTPS and follow
 
 [`submit.html`](https://social-simulation-arena.com/submit.html) tests your
 endpoint, then builds `entrants/<entrant_id>.json` and opens GitHub with it
-prefilled; open it as a pull request against `main`. CI validates it and
-merges it by itself. The file looks like this:
+prefilled; open it as a pull request against `main`. A
+maintainer reviews it, because it asks the arena to call your server. The file
+looks like this:
 
 ```json
 {
