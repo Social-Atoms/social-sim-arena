@@ -18,19 +18,22 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import auto_merge as am  # noqa: E402
 
-ID = "zz-intake-test"
+# New on every run, so that nobody can register the names these tests use.
+SALT = os.urandom(4).hex()
+Z = f"zz{SALT}"
+ID = f"{Z}-intake-test"
 PATH = f"entrants/{ID}.json"
 SHA = "a" * 40
 os.environ["GITHUB_REPOSITORY"] = "arena/test"
 os.environ.pop("GITHUB_RUN_NUMBER", None)
 
 
-def public(seed="intake test key"):
+def public(seed=SALT):
     return base64.b64encode(hashlib.sha256(seed.encode()).digest()).decode()
 
 
 def doc(**changes):
-    d = {"entrant_id": ID, "name": "Zz Intake Test", "type": "participant",
+    d = {"entrant_id": ID, "name": f"{Z} Intake Test", "type": "participant",
          "github": "newcomer",
          "keys": [{"id": "k1", "alg": "ed25519", "public": public()}]}
     d.update(changes)
@@ -63,7 +66,7 @@ def test_what_the_author_can_fix_is_explained():
     for bad, says in ((doc(github="someone-else"), "github"),
                       (doc(github=""), "github"),
                       (doc(github="newcomer\n"), "control character"),
-                      (doc(entrant_id="zz-other"), "does not match file name"),
+                      (doc(entrant_id=f"{Z}-other"), "does not match file name"),
                       (doc(keys=None), "signing key"),
                       (doc(keys=[{"id": "k1", "alg": "ed25519", "public": public(),
                                   "revoked": True}]), "signing key"),
@@ -101,7 +104,7 @@ def test_what_needs_a_person_waits_for_one():
     key["public"] = key["public"][:42] + alphabet[alphabet.index(key["public"][42]) ^ 1] + "="
     route = {"kind": "agent_api", "url": "https://x.org/a"}
     for files in ([added(), added("site/index.html")],
-                  [added(), added("entrants/zz-two.json")],
+                  [added(), added(f"entrants/{Z}-two.json")],
                   [added("tools/auto_merge.py")],
                   [added(".github/workflows/x.yml")],
                   [added("entrants/a/b.json")],
@@ -132,7 +135,7 @@ def test_nobody_can_wear_an_existing_entrants_name():
         assert state == am.MAINTAINER, entrant
     # ids the site uses inside, for combined rows
     for entrant in ("vac-combined", "anonymous-combined", "crowd-participants",
-                    "crowd-llm-closed", "crowd-llm-retrieval"):
+                    "crowd-llm-closed", "crowd-llm-retrieval", "constructor"):
         state, detail, *_ = judge(doc(entrant_id=entrant), [added(f"entrants/{entrant}.json")])
         assert state == am.FIX and "pick another id" in detail, (entrant, detail)
 
@@ -143,7 +146,7 @@ def test_a_common_short_word_cannot_be_squatted():
         {"entrant_id": f"{w}-x", "name": f"{w} x", "github": "squatter",
          "type": "participant"} for w in ("the", "sim")]
     try:
-        for entrant, name in (("simulacra", "Simulacra"), ("thetis-lab", "The Thetis Lab")):
+        for entrant, name in ((f"sim{SALT}", f"Sim{SALT}"), (f"the{SALT}-lab", f"The {SALT} Lab")):
             state, detail, *_ = judge(doc(entrant_id=entrant, name=name),
                                       [added(f"entrants/{entrant}.json")])
             assert state == am.ACCEPTED, (entrant, detail)
@@ -161,7 +164,7 @@ def test_an_account_adds_variants_of_its_own_up_to_the_limit():
     real = am.existing_entrants
     def with_mine(n):
         return lambda base: real(base) + [
-            {"entrant_id": f"zz-mine{i}", "name": f"Zz {i}", "github": "NewComer",
+            {"entrant_id": f"{Z}-mine{i}", "name": f"Zz {i}", "github": "NewComer",
              "type": "participant"}
             for i in range(n)]
     try:
@@ -291,7 +294,7 @@ def test_the_bot_never_merges_a_pull_request():
 
 
 def test_an_unconfirmed_write_or_unread_main_stops_the_run():
-    two = (pull(), pull(10, "entrants/zz-ten.json"))
+    two = (pull(), pull(10, f"entrants/{Z}-ten.json"))
     hub = Hub(*two, break_on="git/refs/heads/main")
     assert sweep(hub) == 1 and len(hub.moved_main()) == 1
     assert not hub.did(REPLY) and not hub.did(CLOSE)
@@ -301,7 +304,7 @@ def test_an_unconfirmed_write_or_unread_main_stops_the_run():
 
 
 def test_an_error_on_one_pull_request_does_not_stop_the_sweep():
-    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), break_on=f"...{9:040x}?")
+    hub = Hub(pull(), pull(10, f"entrants/{Z}-ten.json"), break_on=f"...{9:040x}?")
     assert sweep(hub) == 1 and hub.did(CLOSE + "10 ") and len(hub.moved_main()) == 1
 
 
@@ -317,7 +320,7 @@ def test_a_pull_request_that_changed_while_it_was_read_is_left_alone():
 
 
 def test_a_main_that_someone_else_changed_ends_the_run():
-    hub = Hub(pull(), pull(10, "entrants/zz-ten.json"), moved="d" * 40)
+    hub = Hub(pull(), pull(10, f"entrants/{Z}-ten.json"), moved="d" * 40)
     assert sweep(hub) == 0 and len(hub.moved_main()) == 1 and not hub.did(CLOSE + "10 ")
     hub = Hub(pull())
     hub.fetch_main = lambda: "d" * 40     # moved between checkout and the first read
@@ -325,7 +328,7 @@ def test_a_main_that_someone_else_changed_ends_the_run():
 
 
 def test_a_failure_after_the_write_keeps_the_limit_and_is_finished_later():
-    many = [pull(i + 1, f"entrants/zz-n{i}.json") for i in range(am.MAX_PER_RUN + 2)]
+    many = [pull(i + 1, f"entrants/{Z}-n{i}.json") for i in range(am.MAX_PER_RUN + 2)]
     # labels are decoration: the registration is still answered and closed
     hub = Hub(*many, break_on="pr edit")
     assert sweep(hub) == 0
@@ -382,20 +385,28 @@ def test_drafts_dry_runs_maintainers_and_other_changes_are_left_alone():
 
 
 def test_one_run_accepts_a_limited_number():
-    hub = Hub(*(pull(i + 1, f"entrants/zz-n{i}.json") for i in range(am.MAX_PER_RUN + 1)))
+    hub = Hub(*(pull(i + 1, f"entrants/{Z}-n{i}.json") for i in range(am.MAX_PER_RUN + 1)))
     assert sweep(hub) == 0 and len(hub.moved_main()) == am.MAX_PER_RUN
 
 
-def test_a_later_run_starts_further_along():
-    seen, saved = [], am.process
+def test_every_pull_request_gets_its_turn_within_the_request_budget():
+    saved, seen = am.process, []
     am.process = lambda pr, *a: seen.append(pr["number"])
-    os.environ["GITHUB_RUN_NUMBER"] = "1"
     try:
-        sweep(Hub(*(pull(i) for i in range(25))))
+        for n in (1, 25, 60, 61, 120, 250):
+            firsts, read = set(), set()
+            for turn in range(n if n <= am.MAX_READ_PER_RUN else -(-n // am.MAX_READ_PER_RUN)):
+                os.environ["GITHUB_RUN_NUMBER"] = str(turn)
+                seen.clear()
+                sweep(Hub(*(pull(i) for i in range(n))))
+                assert len(seen) == min(n, am.MAX_READ_PER_RUN)
+                firsts.add(seen[0])
+                read.update(seen)
+            assert read == set(range(n)), n
+            assert n > am.MAX_READ_PER_RUN or firsts == read, n
     finally:
         am.process = saved
-        del os.environ["GITHUB_RUN_NUMBER"]
-    assert seen[0] == 1 and sorted(seen) == list(range(25))
+        os.environ.pop("GITHUB_RUN_NUMBER", None)
 
 
 def test_a_reply_cannot_carry_mentions_or_escape_its_block():
