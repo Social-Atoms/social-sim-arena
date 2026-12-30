@@ -7,6 +7,12 @@
       "sealed": false
     }
   },
+  "crons": [
+    {
+      "path": "/api/registration-tick",
+      "schedule": "*/15 * * * *"
+    }
+  ],
   "builds": [
     {
       "src": "api/*.py",
@@ -79,6 +85,10 @@
     {
       "src": "/api/v1/bundle-submissions",
       "dest": "/api/bundle_submissions.py"
+    },
+    {
+      "src": "/api/registration-tick",
+      "dest": "/api/registration_tick.py"
     },
     {
       "src": "/api/example-agent",
