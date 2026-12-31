@@ -1,6 +1,13 @@
 {
   "alerts": [
     {
+      "id": "civiqs",
+      "kind": "source",
+      "last_error": "economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us",
+      "required_action": "restore live access now or hold affected rounds before the deadline; the same-source archive is not a new release",
+      "state": "deadline_risk"
+    },
+    {
       "id": "lta-pv/bus",
       "kind": "source",
       "last_error": "last successful fetch exceeded its freshness budget",
@@ -21,12 +28,12 @@
       "queued": 0,
       "retryable_failure": 0,
       "running": 0,
-      "succeeded": 33,
+      "succeeded": 44,
       "terminal_failure": 0
     },
     "sources": {
-      "deadline_risk": 2,
-      "healthy": 31,
+      "deadline_risk": 3,
+      "healthy": 30,
       "retryable_failure": 0,
       "stale": 0,
       "unresolvable": 0
@@ -35,317 +42,130 @@
   "entrant_round_states": [
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "claude-sonnet-web",
-      "estimated_spend": 0.07065,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/claude-sonnet-web.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/claude-sonnet-web.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "claude-sonnet-web-superfc",
-      "estimated_spend": 0.07065,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/claude-sonnet-web-superfc.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/claude-sonnet-web-superfc.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "deepseek-pro-web",
-      "estimated_spend": 0.010348,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/deepseek-pro-web.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/deepseek-pro-web.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "deepseek-pro-web-superfc",
-      "estimated_spend": 0.010348,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/deepseek-pro-web-superfc.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/deepseek-pro-web-superfc.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gemini-pro-web",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/gemini-pro-web.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/gemini-pro-web.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gemini-pro-web-superfc",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/gemini-pro-web-superfc.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/gemini-pro-web-superfc.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gpt-5.6-luna-web",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/gpt-5.6-luna-web.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/gpt-5.6-luna-web.json"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
+      "round_id": "sg-pv-bus-bl-2027-01",
       "route": "ppapi:app.ppapi.ai",
       "state": "succeeded"
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gpt-5.6-luna-web-superfc",
-      "estimated_spend": 0.046875,
-      "evidence": [
-        "forecast=sealed/sg-hdb-clementi-2027-01-02/gpt-5.6-luna-web-superfc.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 0,
-      "entrant": "test-jay",
       "estimated_spend": 0.0,
       "evidence": [
-        "forecast=forecasts/sg-hdb-clementi-2027-01-02/test-jay.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
-      "route": "participant:social-simulation-arena.com",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 0,
-      "entrant": "worldvac-base",
-      "estimated_spend": 0.0,
-      "evidence": [
-        "forecast=forecasts/sg-hdb-clementi-2027-01-02/worldvac-base.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
-      "route": "participant:worldvac-ssa-agent.com",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 0,
-      "entrant": "zhengzheng-agent",
-      "estimated_spend": 0.0,
-      "evidence": [
-        "forecast=forecasts/sg-hdb-clementi-2027-01-02/zhengzheng-agent.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-hdb-clementi-2027-01-02",
-      "route": "participant:zhengzhengqimen.top",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "claude-sonnet-web",
-      "estimated_spend": 0.07065,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/claude-sonnet-web.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "claude-sonnet-web-superfc",
-      "estimated_spend": 0.07065,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/claude-sonnet-web-superfc.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "deepseek-pro-web",
-      "estimated_spend": 0.010348,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/deepseek-pro-web.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "deepseek-pro-web-superfc",
-      "estimated_spend": 0.010348,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/deepseek-pro-web-superfc.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "gemini-pro-web",
-      "estimated_spend": 0.046875,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/gemini-pro-web.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "gemini-pro-web-superfc",
-      "estimated_spend": 0.046875,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/gemini-pro-web-superfc.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "gpt-5.6-luna-web",
-      "estimated_spend": 0.046875,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/gpt-5.6-luna-web.json"
-      ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T15:59:00Z",
-      "next_lock": "2026-12-31T15:59:00Z",
-      "next_retry": null,
-      "required_action": "none",
-      "round_id": "sg-pv-bus-bl-2027-01",
-      "route": "ppapi:app.ppapi.ai",
-      "state": "succeeded"
-    },
-    {
-      "alert": false,
-      "attempts": 1,
-      "entrant": "gpt-5.6-luna-web-superfc",
-      "estimated_spend": 0.046875,
-      "evidence": [
-        "forecast=sealed/sg-pv-bus-bl-2027-01/gpt-5.6-luna-web-superfc.json"
+        "forecast=forecasts/sg-pv-bus-bl-2027-01/gpt-5.6-luna-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -409,11 +229,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "claude-sonnet-web",
-      "estimated_spend": 0.07065,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/claude-sonnet-web.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/claude-sonnet-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -426,11 +246,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "claude-sonnet-web-superfc",
-      "estimated_spend": 0.07065,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/claude-sonnet-web-superfc.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/claude-sonnet-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -443,11 +263,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "deepseek-pro-web",
-      "estimated_spend": 0.010348,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/deepseek-pro-web.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/deepseek-pro-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -460,11 +280,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "deepseek-pro-web-superfc",
-      "estimated_spend": 0.010348,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/deepseek-pro-web-superfc.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/deepseek-pro-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -477,11 +297,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gemini-pro-web",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/gemini-pro-web.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/gemini-pro-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -494,11 +314,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gemini-pro-web-superfc",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/gemini-pro-web-superfc.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/gemini-pro-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -511,11 +331,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gpt-5.6-luna-web",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/gpt-5.6-luna-web.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/gpt-5.6-luna-web.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -528,11 +348,11 @@
     },
     {
       "alert": false,
-      "attempts": 1,
+      "attempts": 0,
       "entrant": "gpt-5.6-luna-web-superfc",
-      "estimated_spend": 0.046875,
+      "estimated_spend": 0.0,
       "evidence": [
-        "forecast=sealed/sg-pv-train-je-2027-01/gpt-5.6-luna-web-superfc.json"
+        "forecast=forecasts/sg-pv-train-je-2027-01/gpt-5.6-luna-web-superfc.json"
       ],
       "last_error": null,
       "next_deadline": "2026-12-31T15:59:00Z",
@@ -593,9 +413,383 @@
       "round_id": "sg-pv-train-je-2027-01",
       "route": "participant:zhengzhengqimen.top",
       "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "claude-sonnet-web",
+      "estimated_spend": 0.07065,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/claude-sonnet-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "claude-sonnet-web-superfc",
+      "estimated_spend": 0.07065,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/claude-sonnet-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "deepseek-pro-web",
+      "estimated_spend": 0.010348,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/deepseek-pro-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "deepseek-pro-web-superfc",
+      "estimated_spend": 0.010348,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/deepseek-pro-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gemini-pro-web",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/gemini-pro-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gemini-pro-web-superfc",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/gemini-pro-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gpt-5.6-luna-web",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/gpt-5.6-luna-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gpt-5.6-luna-web-superfc",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/gpt-5.6-luna-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "test-jay",
+      "estimated_spend": 0.0,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/test-jay.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "participant:social-simulation-arena.com",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "worldvac-base",
+      "estimated_spend": 0.0,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/worldvac-base.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "participant:worldvac-ssa-agent.com",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "zhengzheng-agent",
+      "estimated_spend": 0.0,
+      "evidence": [
+        "forecast=sealed/trends-basket-2027-01-09/zhengzheng-agent.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "trends-basket-2027-01-09",
+      "route": "participant:zhengzhengqimen.top",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "claude-sonnet-web",
+      "estimated_spend": 0.07065,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/claude-sonnet-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "claude-sonnet-web-superfc",
+      "estimated_spend": 0.07065,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/claude-sonnet-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "deepseek-pro-web",
+      "estimated_spend": 0.010348,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/deepseek-pro-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "deepseek-pro-web-superfc",
+      "estimated_spend": 0.010348,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/deepseek-pro-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gemini-pro-web",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/gemini-pro-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gemini-pro-web-superfc",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/gemini-pro-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gpt-5.6-luna-web",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/gpt-5.6-luna-web.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "gpt-5.6-luna-web-superfc",
+      "estimated_spend": 0.046875,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/gpt-5.6-luna-web-superfc.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "ppapi:app.ppapi.ai",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "test-jay",
+      "estimated_spend": 0.0,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/test-jay.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "participant:social-simulation-arena.com",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "worldvac-base",
+      "estimated_spend": 0.0,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/worldvac-base.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "participant:worldvac-ssa-agent.com",
+      "state": "succeeded"
+    },
+    {
+      "alert": false,
+      "attempts": 1,
+      "entrant": "zhengzheng-agent",
+      "estimated_spend": 0.0,
+      "evidence": [
+        "forecast=sealed/wiki-top10-2027-01-10/zhengzheng-agent.json"
+      ],
+      "last_error": null,
+      "next_deadline": "2027-01-01T14:00:00Z",
+      "next_lock": "2027-01-01T14:00:00Z",
+      "next_retry": null,
+      "required_action": "none",
+      "round_id": "wiki-top10-2027-01-10",
+      "route": "participant:zhengzhengqimen.top",
+      "state": "succeeded"
     }
   ],
-  "generated_at": "2026-12-31T07:20:13Z",
+  "generated_at": "2026-12-31T14:44:31Z",
   "source_states": [
     {
       "alert": false,
@@ -603,11 +797,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-        "sources/aaii/2026-12-31.html sha256=8e1530cd952016937f74ea2a509798f2be703c378435395bd191240357738f44"
+        "sources/aaii/2026-12-31.html sha256=9aec2102a008d24090b2c1556e9b586011d903332258315515212cef5724e3ff"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "https://www.aaii.com/sentimentsurvey/sent_results",
@@ -620,11 +814,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:bls_cpi",
@@ -632,32 +826,33 @@
       "state": "healthy"
     },
     {
-      "alert": false,
+      "alert": true,
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "22 validated non-empty series",
-        "fetched_days=0.3; changed_days=3.3; fetch_budget=2; change_budget=4"
+        "civiqs/describe_feeling_us (111 snapshots; newest 2026-12-31); civiqs/economy_us_direction (111 snapshots; newest 2026-12-31); civiqs/inflation_impact (110 snapshots; newest 2026-12-31)",
+        "fetched_days=0.6; changed_days=3.6; fetch_budget=2; change_budget=4",
+        "live attempt failed; same-source archive used"
       ],
-      "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": null,
-      "required_action": "none",
+      "last_error": "economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
+      "next_retry": "2026-12-31T20:44:31Z",
+      "required_action": "restore live access now or hold affected rounds before the deadline; the same-source archive is not a new release",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
-      "state": "healthy"
+      "state": "deadline_risk"
     },
     {
       "alert": false,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=7.7; changed_days=7.7; fetch_budget=22; change_budget=22"
+        "fetched_days=8.0; changed_days=8.0; fetch_budget=22; change_budget=22"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -670,11 +865,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=1.0; changed_days=1.0; fetch_budget=3; change_budget=30"
+        "fetched_days=1.3; changed_days=1.3; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:cta_daily",
@@ -689,8 +884,8 @@
         "12 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:ecbcs",
@@ -705,8 +900,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:hhpoll",
@@ -718,12 +913,12 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=15.6; changed_days=15.6; fetch_budget=3; change_budget=30"
+        "fetched_days=15.9; changed_days=15.9; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": "2026-12-31T13:20:13Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
+      "next_retry": "2026-12-31T20:44:31Z",
       "required_action": "retry now or hold affected rounds before the filing deadline",
       "route": null,
       "source": "lta-pv/bus",
@@ -734,12 +929,12 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=15.6; changed_days=15.6; fetch_budget=3; change_budget=30"
+        "fetched_days=15.9; changed_days=15.9; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
-      "next_retry": "2026-12-31T13:20:13Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
+      "next_retry": "2026-12-31T20:44:31Z",
       "required_action": "retry now or hold affected rounds before the filing deadline",
       "route": null,
       "source": "lta-pv/train",
@@ -750,11 +945,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=4.6; changed_days=4.6; fetch_budget=8; change_budget=8"
+        "fetched_days=4.9; changed_days=4.9; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -766,11 +961,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=5.4; changed_days=5.4; fetch_budget=8; change_budget=8"
+        "fetched_days=5.7; changed_days=5.7; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -783,11 +978,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=1.0; changed_days=1.0; fetch_budget=3; change_budget=30"
+        "fetched_days=1.3; changed_days=1.3; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:mta_daily",
@@ -800,11 +995,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:nyc311",
@@ -819,8 +1014,8 @@
         "119 complete weekly observations across 20 round(s)"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.ranking:ranking_wikitop",
@@ -833,11 +1028,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-31.csv sha256=98f7671839526b37067bebdee9762d2b7289d99cfd924f0bc4edee3394130cbd"
+        "sources/sb_approval/2026-12-31.csv sha256=89753d6a675bf4965e1253e003f9bd22e8a88b8e32210aef49ec02263360cbac"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-FKWVTTFtJT6u56e0bqdfoMcXvDO1DUChsJ3jQAMB2lZk2SMqVfmg7dGjclTYkYWz-Pm5lfcLPjp4/pub?output=csv",
@@ -852,8 +1047,8 @@
         "same-source sources/sb_generic/2026-11-23.csv sha256=5a0ff534563f708376cf8ad6f79d6ef199cf5d965427d25b30c9e2d8387dca9d fetched_at=2026-11-23T23:56:56Z"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRsvXNCZ0ubJr8D_yNcU5q6C0_HBa35K7oDK03KpO7Ca43UwdXaIdvVLWoXEmHHph0EREz5430Hm5yZ/pub?output=csv",
@@ -868,8 +1063,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sce",
@@ -884,8 +1079,8 @@
         "11 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sce_moving",
@@ -898,11 +1093,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:seattle_cad",
@@ -914,11 +1109,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=52.3; changed_days=52.3; fetch_budget=400; change_budget=400"
+        "fetched_days=52.6; changed_days=52.6; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -930,11 +1125,11 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=52.3; changed_days=52.3; fetch_budget=400; change_budget=400"
+        "fetched_days=52.6; changed_days=52.6; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": null,
@@ -949,8 +1144,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_carpark_hdb",
@@ -965,8 +1160,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_coe",
@@ -981,8 +1176,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_lta_pv",
@@ -997,8 +1192,8 @@
         "1 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:sg_taxi",
@@ -1013,8 +1208,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:trends",
@@ -1029,8 +1224,8 @@
         "5 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:trends_basket",
@@ -1043,11 +1238,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=1.0; changed_days=1.0; fetch_budget=3; change_budget=30"
+        "fetched_days=1.3; changed_days=1.3; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:tsa_volumes",
@@ -1060,11 +1255,11 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=1.0; changed_days=6.0; fetch_budget=3; change_budget=30"
+        "fetched_days=1.3; changed_days=6.3; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:tx_mixbev",
@@ -1076,12 +1271,12 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=12.4; fetch_budget=3; change_budget=40",
+        "fetched_days=-0.0; changed_days=12.7; fetch_budget=3; change_budget=40",
         "sources/umich/2026-12-31.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "http://www.sca.isr.umich.edu/files/tbmics.csv",
@@ -1096,8 +1291,8 @@
         "3 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:umichparty",
@@ -1112,8 +1307,8 @@
         "2 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:wikipedia",
@@ -1128,8 +1323,8 @@
         "16 validated non-empty series"
       ],
       "last_error": null,
-      "next_deadline": "2026-12-31T12:00:00Z",
-      "next_lock": "2026-12-31T12:00:00Z",
+      "next_deadline": "2026-12-31T15:59:00Z",
+      "next_lock": "2026-12-31T15:59:00Z",
       "next_retry": null,
       "required_action": "none",
       "route": "ssa.series:yougov_xtab",
