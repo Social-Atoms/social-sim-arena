@@ -3256,8 +3256,14 @@ def forecast(entrant, r, history=None, previous=None, context=None,
                                  context, elicitation, news, search)
     # The round's zero point: persistence unless the round names another, so a
     # labelled MOCK placeholder sits on the reference the round is ranked on.
+    # Read only when a placeholder is filed: an urban round's reference is
+    # computed at its lock, and reading it here made every model job on an open
+    # urban round fail before the model was asked (found 2026-12-31).
     from . import baselines as _baselines
-    per = _baselines.zero_point(r)
+
+    def mock():
+        per = _baselines.zero_point(r)
+        return mock_forecast(entrant, r["round_id"], per["mean"], per["sd"])
     if elicitation == "persona":
         return forecast_persona(entrant, r, history, previous)
     if context == "web" and search is None:
@@ -3276,7 +3282,7 @@ def forecast(entrant, r, history=None, previous=None, context=None,
                 f"{entrant}: no {route(entrant)['env']} in the "
                 "environment. Set the key, or set SSA_ALLOW_MOCK=1 to file a "
                 "labelled placeholder instead.")
-        top = mock_forecast(entrant, r["round_id"], per["mean"], per["sd"])
+        top = mock()
         note = ("MOCK: no API key configured; deterministic placeholder, "
                 f"replaced by real output once keys are added; in={ih}")
     else:
@@ -3300,7 +3306,7 @@ def forecast(entrant, r, history=None, previous=None, context=None,
                 raise RuntimeError(
                     f"{entrant} ({model_id(entrant)}) failed on "
                     f"{r['round_id']}: {type(e).__name__}: {e}") from e
-            top = mock_forecast(entrant, r["round_id"], per["mean"], per["sd"])
+            top = mock()
             note = f"MOCK: {model_id(entrant)} call failed ({type(e).__name__}); in={ih}"
     return {
         "round_id": r["round_id"],
