@@ -39,5 +39,39 @@
   "lock_at": "2026-12-31T15:59:00Z",
   "observed_at": "2026-12-31T14:44:31Z",
   "round_id": "sg-pv-train-je-2027-01",
-  "series": "sg_pv_train_ew24ns1_weekday_tapin"
+  "series": "sg_pv_train_ew24ns1_weekday_tapin",
+  "zero_point_frozen_at": "2026-12-31T20:11:14Z",
+  "zero_point_reference": {
+    "card": "sg-lta-pv-train-jurong-east@v3 / sg-lta-pv-bus-boon-lay-int@v3",
+    "reference": {
+      "card": "sg-lta-pv-train-jurong-east@v3",
+      "lock_at": "2026-12-31T15:59:00Z",
+      "ranked": {
+        "family": "mean_k",
+        "mean": 70697.0,
+        "method": "mean1_lag1_interim",
+        "sd": 3839.0,
+        "spread": "relative_fixed_0.0543",
+        "step_back": 0,
+        "window": [
+          "2026-11"
+        ]
+      },
+      "zero_point": "mean1_lag1_interim",
+      "zero_point_spec": {
+        "digits": 0,
+        "family": "mean_k",
+        "k": 1,
+        "lag": 1,
+        "name": "mean1_lag1_interim",
+        "period": "month",
+        "search": 1,
+        "spread": {
+          "cv": 0.0543,
+          "rule": "relative_fixed"
+        }
+      }
+    },
+    "status": "posted"
+  }
 }
