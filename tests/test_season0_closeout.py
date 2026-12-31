@@ -25,12 +25,25 @@ def test_inclusive_boundary_and_late_resolution():
     assert season0.metadata(rows,end)['phase']=='preliminary'
     assert b['entries'][0]['mean_skill']==.5
     rows[2]['scores']=rows[0]['scores']
-    b=refresh.build_main_board(rows,now='2026-12-20T00:00:00Z')
+    # Everything settled but no organizer sign-off: still preliminary.
+    unsigned=dict(season0.load(),final_approval=None)
+    original_load=season0.load
+    season0.load=lambda:unsigned
+    try:
+        b=refresh.build_main_board(rows,now='2026-12-20T00:00:00Z')
+    finally:
+        season0.load=original_load
     assert b['round_ids']==['at','pending'] and b['phase']=='preliminary'
 
 
+def test_registry_carries_a_valid_final_sign_off():
+    c=season0.load(); a=c['final_approval']
+    assert a['approved_by'] and c['until']<a['approved_at']
+    assert season0.metadata([],a['approved_at'],c)['phase']=='final'
+
+
 def test_unscoreable_pending_and_missing_approval_block_final():
-    c=season0.load(); rows=[row('yougov-xtab-2026-w45',c['until'],False)]
+    c=dict(season0.load(),final_approval=None); rows=[row('yougov-xtab-2026-w45',c['until'],False)]
     rows[0]['scoreable']=False
     assert season0.metadata(rows,'2026-12-20T00:00:00Z',c)['pending_count']==1
     rows[0]['scores']={'a':{'crps':1,'skill':0}}
