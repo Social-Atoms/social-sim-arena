@@ -132,6 +132,12 @@ def public_entrant_error(error):
     status = http_status(error)
     if status is not None:
         return f"provider HTTP {status}"
+    # Provider failures reach here wrapped in RuntimeError. A bare one of these
+    # is this repository's own bug, and calling it a provider failure hid one
+    # for two weeks. The class name carries no private text.
+    if isinstance(error, (KeyError, IndexError, TypeError, AttributeError,
+                          NameError)):
+        return f"internal error, not the provider ({type(error).__name__})"
     lower = (error_text(error) or "").lower()
     if re.search(r"\bno [a-z0-9_]+ in the environment\b", lower):
         return "provider credential not configured"
