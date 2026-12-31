@@ -1,0 +1,104 @@
+{
+  "note": "Proposed rounds for card nyfed-sce-household-spending@v1 (draft, not approved): not in any question file. Release dates and hour from the NY Fed cmdCalendar.csv fetched 2026-12-15T03:01Z; locks at release minus 48 hours, 11:00 America/New_York. Zero point is the card's recommended option A (open question 2); 'per_cell' and 'lock_reference_must_end' are proposed keys (profile rounds today accept only persistence sd 1.5). 'search' 24 on the spread: on a month axis with waves every 4 months, 6 waves span 24 months. Three rounds a year: a long-run specialty item (card open question 1).",
+  "rounds": [
+    {
+      "round_id": "sce-spending-2026-12-purchases",
+      "tracker": "ny_fed_sce_spending",
+      "profile_noun": "purchase category",
+      "series": "sce_purchase_appliances",
+      "cells": [
+        "sce_purchase_appliances",
+        "sce_purchase_vehicles",
+        "sce_purchase_vacations"
+      ],
+      "question": "NY Fed SCE Household Spending Survey, a rotating module of the Survey of Consumer Expectations fielded every four months: in the December 2026 wave, what percentage of all households will report that a household member bought (a) home appliances, (b) cars or other vehicles, (c) trips and vacations in the past four months? Shares need not sum to 100. Forecast all three; the profile is scored as one with the energy score. Vacations peak in August waves (mean since 2021: April 21.1, August 29.6, December 23.1). Reference from the current file (same wave last year, December 2025): appliances 13.81, vehicles 9.97, vacations 25.59. The release date 2027-01-19 11:00 ET is on the bank's calendar.",
+      "unit": "percent of households reporting a purchase in the past four months",
+      "release_at": "2027-01-19T16:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-01-17T16:00:00Z",
+      "resolve": "for each cell, the December 2026 row (column A = 202612) of sheet 'Data', column at header path EXPERIENCES / Large purchases / Specific items / Overview / item ('Home appliances', 'Vehicles', 'Vacations'), at full stored precision, in the first sce-household-spending-chart-data.xlsx archived under sources/sce_spending/ at or after release_at whose newest wave is December 2026. A file already carrying December 2026 at the lock capture voids the round. A cell missing, non-numeric or outside 0-100 holds the round for a maintainer; no archived file carrying December 2026 by 2027-02-02 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "same_wave_ly_rms6",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 0,
+        "digits": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 6,
+          "search": 24
+        },
+        "target": "2026-12",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "August 2026"
+    },
+    {
+      "round_id": "sce-spending-2027-04-purchases",
+      "tracker": "ny_fed_sce_spending",
+      "profile_noun": "purchase category",
+      "series": "sce_purchase_appliances",
+      "cells": [
+        "sce_purchase_appliances",
+        "sce_purchase_vehicles",
+        "sce_purchase_vacations"
+      ],
+      "question": "NY Fed SCE Household Spending Survey, a rotating module of the Survey of Consumer Expectations fielded every four months: in the April 2027 wave, what percentage of all households will report that a household member bought (a) home appliances, (b) cars or other vehicles, (c) trips and vacations in the past four months? Shares need not sum to 100. Forecast all three; the profile is scored as one with the energy score. Vacations peak in August waves (mean since 2021: April 21.1, August 29.6, December 23.1). The release date 2027-05-17 11:00 ET is on the bank's calendar.",
+      "unit": "percent of households reporting a purchase in the past four months",
+      "release_at": "2027-05-17T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-05-15T15:00:00Z",
+      "resolve": "for each cell, the April 2027 row (column A = 202704) of sheet 'Data', column at header path EXPERIENCES / Large purchases / Specific items / Overview / item ('Home appliances', 'Vehicles', 'Vacations'), at full stored precision, in the first sce-household-spending-chart-data.xlsx archived under sources/sce_spending/ at or after release_at whose newest wave is April 2027. A file already carrying April 2027 at the lock capture voids the round. A cell missing, non-numeric or outside 0-100 holds the round for a maintainer; no archived file carrying April 2027 by 2027-05-31 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "same_wave_ly_rms6",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 0,
+        "digits": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 6,
+          "search": 24
+        },
+        "target": "2027-04",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "December 2026"
+    },
+    {
+      "round_id": "sce-spending-2027-08-purchases",
+      "tracker": "ny_fed_sce_spending",
+      "profile_noun": "purchase category",
+      "series": "sce_purchase_appliances",
+      "cells": [
+        "sce_purchase_appliances",
+        "sce_purchase_vehicles",
+        "sce_purchase_vacations"
+      ],
+      "question": "NY Fed SCE Household Spending Survey, a rotating module of the Survey of Consumer Expectations fielded every four months: in the August 2027 wave, what percentage of all households will report that a household member bought (a) home appliances, (b) cars or other vehicles, (c) trips and vacations in the past four months? Shares need not sum to 100. Forecast all three; the profile is scored as one with the energy score. Vacations peak in August waves (mean since 2021: April 21.1, August 29.6, December 23.1). The release date 2027-09-20 11:00 ET is on the bank's calendar.",
+      "unit": "percent of households reporting a purchase in the past four months",
+      "release_at": "2027-09-20T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-09-18T15:00:00Z",
+      "resolve": "for each cell, the August 2027 row (column A = 202708) of sheet 'Data', column at header path EXPERIENCES / Large purchases / Specific items / Overview / item ('Home appliances', 'Vehicles', 'Vacations'), at full stored precision, in the first sce-household-spending-chart-data.xlsx archived under sources/sce_spending/ at or after release_at whose newest wave is August 2027. A file already carrying August 2027 at the lock capture voids the round. A cell missing, non-numeric or outside 0-100 holds the round for a maintainer; no archived file carrying August 2027 by 2027-10-04 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "same_wave_ly_rms6",
+        "family": "yoy_k",
+        "period": "month",
+        "k": 0,
+        "digits": 2,
+        "spread": {
+          "rule": "rms",
+          "n": 6,
+          "search": 24
+        },
+        "target": "2027-08",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "April 2027"
+    }
+  ]
+}

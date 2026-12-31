@@ -1,0 +1,137 @@
+{
+  "note": "Proposed rounds for card nyfed-sce-inflation-income@v1 (draft, not approved): not in any question file. Locks are release minus 48 hours at 11:00 America/New_York (16:00Z standard time, 15:00Z daylight time from 2027-03-14); release dates and hour from the NY Fed cmdCalendar.csv fetched 2026-12-15T03:01Z. The December 2026 survey (release 2027-01-08T16:00Z, lock 2027-01-06T16:00Z) is left out because a main merge around 2027-01-05 leaves participants one day. 'zero_point.per_cell' is a proposed key: profile rounds today accept only the default persistence sd 1.5 (card open question 1); the fallback is three scalar rounds with the same spec.",
+  "rounds": [
+    {
+      "round_id": "sce-2027-01-infl1y-income",
+      "tracker": "ny_fed_sce",
+      "profile_noun": "income group",
+      "series": "sce_infl1y_income_under_50k",
+      "cells": [
+        "sce_infl1y_income_under_50k",
+        "sce_infl1y_income_50_100k",
+        "sce_infl1y_income_over_100k"
+      ],
+      "question": "NY Fed Survey of Consumer Expectations, produced by the Federal Reserve Bank of New York from its rotating panel of about 1,300 US household heads: for the January 2027 survey month, the median one-year-ahead expected inflation rate (median across respondents of each respondent's density-based expectation) in each of three household-income groups: under $50k, $50-100k, over $100k. Forecast all three; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-11 to 2026-11): under $50k 0.27/0.21, $50-100k 0.07/0.23, over $100k 0.00/0.22. The national median is a separate Market Track round and is not scored here. The release date 2027-02-08 11:00 ET is on the bank's calendar.",
+      "unit": "percent, median expected inflation over the next 12 months",
+      "release_at": "2027-02-08T16:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-02-06T16:00:00Z",
+      "resolve": "for each of the three cells, the January 2027 row of the 'Inflation expectations Demo' sheet, one-year block (columns before the 'Median three-year ahead expected inflation rate' marker), at full stored precision, in the first frbny-sce-data.xlsx vintage archived under sources/sce/ at or after release_at that carries January 2027. A cell missing, non-numeric or outside -5 to 25, or a header not found exactly once in the one-year block, holds the whole round for a maintainer; no vintage carrying January 2027 by 2027-02-15 cancels it, and it never resolves from a later month. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "2027-01",
+        "per_cell": true
+      }
+    },
+    {
+      "round_id": "sce-2027-02-infl1y-income",
+      "tracker": "ny_fed_sce",
+      "profile_noun": "income group",
+      "series": "sce_infl1y_income_under_50k",
+      "cells": [
+        "sce_infl1y_income_under_50k",
+        "sce_infl1y_income_50_100k",
+        "sce_infl1y_income_over_100k"
+      ],
+      "question": "NY Fed Survey of Consumer Expectations, produced by the Federal Reserve Bank of New York from its rotating panel of about 1,300 US household heads: for the February 2027 survey month, the median one-year-ahead expected inflation rate (median across respondents of each respondent's density-based expectation) in each of three household-income groups: under $50k, $50-100k, over $100k. Forecast all three; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-11 to 2026-11): under $50k 0.27/0.21, $50-100k 0.07/0.23, over $100k 0.00/0.22. The national median is a separate Market Track round and is not scored here. The release date 2027-03-08 11:00 ET is on the bank's calendar.",
+      "unit": "percent, median expected inflation over the next 12 months",
+      "release_at": "2027-03-08T16:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-03-06T16:00:00Z",
+      "resolve": "for each of the three cells, the February 2027 row of the 'Inflation expectations Demo' sheet, one-year block (columns before the 'Median three-year ahead expected inflation rate' marker), at full stored precision, in the first frbny-sce-data.xlsx vintage archived under sources/sce/ at or after release_at that carries February 2027. A cell missing, non-numeric or outside -5 to 25, or a header not found exactly once in the one-year block, holds the whole round for a maintainer; no vintage carrying February 2027 by 2027-03-15 cancels it, and it never resolves from a later month. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "2027-02",
+        "per_cell": true
+      }
+    },
+    {
+      "round_id": "sce-2027-03-infl1y-income",
+      "tracker": "ny_fed_sce",
+      "profile_noun": "income group",
+      "series": "sce_infl1y_income_under_50k",
+      "cells": [
+        "sce_infl1y_income_under_50k",
+        "sce_infl1y_income_50_100k",
+        "sce_infl1y_income_over_100k"
+      ],
+      "question": "NY Fed Survey of Consumer Expectations, produced by the Federal Reserve Bank of New York from its rotating panel of about 1,300 US household heads: for the March 2027 survey month, the median one-year-ahead expected inflation rate (median across respondents of each respondent's density-based expectation) in each of three household-income groups: under $50k, $50-100k, over $100k. Forecast all three; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-11 to 2026-11): under $50k 0.27/0.21, $50-100k 0.07/0.23, over $100k 0.00/0.22. The national median is a separate Market Track round and is not scored here. The release date 2027-04-07 11:00 ET is on the bank's calendar.",
+      "unit": "percent, median expected inflation over the next 12 months",
+      "release_at": "2027-04-07T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-04-05T15:00:00Z",
+      "resolve": "for each of the three cells, the March 2027 row of the 'Inflation expectations Demo' sheet, one-year block (columns before the 'Median three-year ahead expected inflation rate' marker), at full stored precision, in the first frbny-sce-data.xlsx vintage archived under sources/sce/ at or after release_at that carries March 2027. A cell missing, non-numeric or outside -5 to 25, or a header not found exactly once in the one-year block, holds the whole round for a maintainer; no vintage carrying March 2027 by 2027-04-14 cancels it, and it never resolves from a later month. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "2027-03",
+        "per_cell": true
+      }
+    },
+    {
+      "round_id": "sce-2027-04-infl1y-income",
+      "tracker": "ny_fed_sce",
+      "profile_noun": "income group",
+      "series": "sce_infl1y_income_under_50k",
+      "cells": [
+        "sce_infl1y_income_under_50k",
+        "sce_infl1y_income_50_100k",
+        "sce_infl1y_income_over_100k"
+      ],
+      "question": "NY Fed Survey of Consumer Expectations, produced by the Federal Reserve Bank of New York from its rotating panel of about 1,300 US household heads: for the April 2027 survey month, the median one-year-ahead expected inflation rate (median across respondents of each respondent's density-based expectation) in each of three household-income groups: under $50k, $50-100k, over $100k. Forecast all three; the profile is scored as one with the energy score. Noise floor per cell (sampling noise m / real movement s, points, 2023-11 to 2026-11): under $50k 0.27/0.21, $50-100k 0.07/0.23, over $100k 0.00/0.22. The national median is a separate Market Track round and is not scored here. The release date 2027-05-07 11:00 ET is on the bank's calendar.",
+      "unit": "percent, median expected inflation over the next 12 months",
+      "release_at": "2027-05-07T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-05-05T15:00:00Z",
+      "resolve": "for each of the three cells, the April 2027 row of the 'Inflation expectations Demo' sheet, one-year block (columns before the 'Median three-year ahead expected inflation rate' marker), at full stored precision, in the first frbny-sce-data.xlsx vintage archived under sources/sce/ at or after release_at that carries April 2027. A cell missing, non-numeric or outside -5 to 25, or a header not found exactly once in the one-year block, holds the whole round for a maintainer; no vintage carrying April 2027 by 2027-05-14 cancels it, and it never resolves from a later month. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "month",
+        "k": 1,
+        "search": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "2027-04",
+        "per_cell": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "note": "Proposed rounds for card nyfed-hhdc-cc-delinquency-age@v1 (in review, not approved): not in any question file. Release dates and hour from the NY Fed cmdCalendar.csv fetched 2026-12-15T03:01Z; locks at release minus 48 hours, 11:00 America/New_York (US daylight time 2027-03-14 to 2027-11-07). Zero point is the card's option A (open question 1). 'per_cell' and 'lock_reference_must_end' are proposed keys; profile rounds today accept only persistence sd 1.5, which this card measures as the lesson-12 trap (+46%).",
+  "rounds": [
+    {
+      "round_id": "hhdc-2026q4-cc90-age",
+      "tracker": "ny_fed_hhdc",
+      "profile_noun": "age group",
+      "series": "hhdc_cc90_age_18_29",
+      "cells": [
+        "hhdc_cc90_age_18_29",
+        "hhdc_cc90_age_30_39",
+        "hhdc_cc90_age_40_49",
+        "hhdc_cc90_age_50_59",
+        "hhdc_cc90_age_60_69",
+        "hhdc_cc90_age_70_plus"
+      ],
+      "question": "NY Fed Quarterly Report on Household Debt and Credit (New York Fed Consumer Credit Panel / Equifax): for 2026 Q4, what percentage of credit-card balances transitioned into serious delinquency (90+ days late), as the four-quarter moving sum, for borrowers aged 18-29, 30-39, 40-49, 50-59, 60-69 and 70+? Forecast all six; the profile is scored as one with the energy score. The zero point is each group's previous-quarter value; the series is smooth and trends, and extrapolating the last change has beaten that by about 9% since 2017. Reference (2026 Q3, the last report before the lock): 18-29 9.80, 30-39 8.11, 40-49 7.29, 50-59 6.47, 60-69 5.25, 70+ 6.09. The report is scheduled for 2027-02-09 11:00 ET on the bank's calendar.",
+      "unit": "percent of credit-card balance, four-quarter moving sum",
+      "release_at": "2027-02-09T16:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-02-07T16:00:00Z",
+      "resolve": "for each age cell, the '26:Q4' row of the sheet titled 'Transition into Serious Delinquency (90+) for Credit Cards by Age' in the first HHD_C_Report_2026Q4.xlsx archived under sources/nyfed_hhdc/ at or after release_at, at full stored precision (first release). A missing sheet, header or row, or a value outside 0-50, holds the round for a maintainer; no report archived by 2027-02-23 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "index",
+        "k": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "26:Q4",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "26:Q3"
+    },
+    {
+      "round_id": "hhdc-2027q1-cc90-age",
+      "tracker": "ny_fed_hhdc",
+      "profile_noun": "age group",
+      "series": "hhdc_cc90_age_18_29",
+      "cells": [
+        "hhdc_cc90_age_18_29",
+        "hhdc_cc90_age_30_39",
+        "hhdc_cc90_age_40_49",
+        "hhdc_cc90_age_50_59",
+        "hhdc_cc90_age_60_69",
+        "hhdc_cc90_age_70_plus"
+      ],
+      "question": "NY Fed Quarterly Report on Household Debt and Credit (New York Fed Consumer Credit Panel / Equifax): for 2027 Q1, what percentage of credit-card balances transitioned into serious delinquency (90+ days late), as the four-quarter moving sum, for borrowers aged 18-29, 30-39, 40-49, 50-59, 60-69 and 70+? Forecast all six; the profile is scored as one with the energy score. The zero point is each group's previous-quarter value; the series is smooth and trends, and extrapolating the last change has beaten that by about 9% since 2017. The report is scheduled for 2027-05-11 11:00 ET on the bank's calendar.",
+      "unit": "percent of credit-card balance, four-quarter moving sum",
+      "release_at": "2027-05-11T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-05-09T15:00:00Z",
+      "resolve": "for each age cell, the '27:Q1' row of the sheet titled 'Transition into Serious Delinquency (90+) for Credit Cards by Age' in the first HHD_C_Report_2027Q1.xlsx archived under sources/nyfed_hhdc/ at or after release_at, at full stored precision (first release). A missing sheet, header or row, or a value outside 0-50, holds the round for a maintainer; no report archived by 2027-05-25 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "index",
+        "k": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "27:Q1",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "26:Q4"
+    },
+    {
+      "round_id": "hhdc-2027q2-cc90-age",
+      "tracker": "ny_fed_hhdc",
+      "profile_noun": "age group",
+      "series": "hhdc_cc90_age_18_29",
+      "cells": [
+        "hhdc_cc90_age_18_29",
+        "hhdc_cc90_age_30_39",
+        "hhdc_cc90_age_40_49",
+        "hhdc_cc90_age_50_59",
+        "hhdc_cc90_age_60_69",
+        "hhdc_cc90_age_70_plus"
+      ],
+      "question": "NY Fed Quarterly Report on Household Debt and Credit (New York Fed Consumer Credit Panel / Equifax): for 2027 Q2, what percentage of credit-card balances transitioned into serious delinquency (90+ days late), as the four-quarter moving sum, for borrowers aged 18-29, 30-39, 40-49, 50-59, 60-69 and 70+? Forecast all six; the profile is scored as one with the energy score. The zero point is each group's previous-quarter value; the series is smooth and trends, and extrapolating the last change has beaten that by about 9% since 2017. The report is scheduled for 2027-08-03 11:00 ET on the bank's calendar.",
+      "unit": "percent of credit-card balance, four-quarter moving sum",
+      "release_at": "2027-08-03T15:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-08-01T15:00:00Z",
+      "resolve": "for each age cell, the '27:Q2' row of the sheet titled 'Transition into Serious Delinquency (90+) for Credit Cards by Age' in the first HHD_C_Report_2027Q2.xlsx archived under sources/nyfed_hhdc/ at or after release_at, at full stored precision (first release). A missing sheet, header or row, or a value outside 0-50, holds the round for a maintainer; no report archived by 2027-08-17 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "index",
+        "k": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "27:Q2",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "27:Q1"
+    },
+    {
+      "round_id": "hhdc-2027q3-cc90-age",
+      "tracker": "ny_fed_hhdc",
+      "profile_noun": "age group",
+      "series": "hhdc_cc90_age_18_29",
+      "cells": [
+        "hhdc_cc90_age_18_29",
+        "hhdc_cc90_age_30_39",
+        "hhdc_cc90_age_40_49",
+        "hhdc_cc90_age_50_59",
+        "hhdc_cc90_age_60_69",
+        "hhdc_cc90_age_70_plus"
+      ],
+      "question": "NY Fed Quarterly Report on Household Debt and Credit (New York Fed Consumer Credit Panel / Equifax): for 2027 Q3, what percentage of credit-card balances transitioned into serious delinquency (90+ days late), as the four-quarter moving sum, for borrowers aged 18-29, 30-39, 40-49, 50-59, 60-69 and 70+? Forecast all six; the profile is scored as one with the energy score. The zero point is each group's previous-quarter value; the series is smooth and trends, and extrapolating the last change has beaten that by about 9% since 2017. The report is scheduled for 2027-11-09 11:00 ET on the bank's calendar.",
+      "unit": "percent of credit-card balance, four-quarter moving sum",
+      "release_at": "2027-11-09T16:00:00Z",
+      "release_estimated": false,
+      "lock_at": "2027-11-07T16:00:00Z",
+      "resolve": "for each age cell, the '27:Q3' row of the sheet titled 'Transition into Serious Delinquency (90+) for Credit Cards by Age' in the first HHD_C_Report_2027Q3.xlsx archived under sources/nyfed_hhdc/ at or after release_at, at full stored precision (first release). A missing sheet, header or row, or a value outside 0-50, holds the round for a maintainer; no report archived by 2027-11-23 cancels it. Later revisions never change it.",
+      "target_type": "profile_energy",
+      "zero_point": {
+        "name": "persistence_rms12",
+        "family": "mean_k",
+        "period": "index",
+        "k": 1,
+        "digits": 3,
+        "spread": {
+          "rule": "rms",
+          "n": 12,
+          "search": 12
+        },
+        "target": "27:Q3",
+        "per_cell": true
+      },
+      "lock_reference_must_end": "27:Q2"
+    }
+  ]
+}
