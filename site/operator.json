@@ -1,9 +1,9 @@
 {
   "alerts": [
     {
-      "id": "civiqs",
+      "id": "aaii",
       "kind": "source",
-      "last_error": "economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us",
+      "last_error": "403 Client Error: Forbidden for url: https://www.aaii.com/sentimentsurvey/sent_results",
       "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
       "state": "stale"
     },
@@ -415,24 +415,25 @@
       "state": "succeeded"
     }
   ],
-  "generated_at": "2026-12-31T23:38:10Z",
+  "generated_at": "2027-01-01T06:53:38Z",
   "source_states": [
     {
-      "alert": false,
+      "alert": true,
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=-0.0; fetch_budget=3; change_budget=12",
-        "sources/aaii/2026-12-31.html sha256=8e1530cd952016937f74ea2a509798f2be703c378435395bd191240357738f44"
+        "fetched_days=0.3; changed_days=0.3; fetch_budget=3; change_budget=12",
+        "live attempt failed; same-source archive used",
+        "same-source sources/aaii/2026-12-31.html sha256=8e1530cd952016937f74ea2a509798f2be703c378435395bd191240357738f44 parsed_asof=2026-12-31"
       ],
-      "last_error": null,
+      "last_error": "403 Client Error: Forbidden for url: https://www.aaii.com/sentimentsurvey/sent_results",
       "next_deadline": "2027-01-01T14:00:00Z",
       "next_lock": "2027-01-01T14:00:00Z",
-      "next_retry": null,
-      "required_action": "none",
+      "next_retry": "2027-01-01T12:53:38Z",
+      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
       "route": "https://www.aaii.com/sentimentsurvey/sent_results",
       "source": "aaii",
-      "state": "healthy"
+      "state": "stale"
     },
     {
       "alert": false,
@@ -440,7 +441,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
+        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -452,29 +453,28 @@
       "state": "healthy"
     },
     {
-      "alert": true,
+      "alert": false,
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "civiqs/describe_feeling_us (111 snapshots; newest 2026-12-31); civiqs/economy_us_direction (111 snapshots; newest 2026-12-31); civiqs/inflation_impact (110 snapshots; newest 2026-12-31)",
-        "fetched_days=1.0; changed_days=4.0; fetch_budget=2; change_budget=4",
-        "live attempt failed; same-source archive used"
+        "22 validated non-empty series",
+        "fetched_days=0.3; changed_days=2.3; fetch_budget=2; change_budget=4"
       ],
-      "last_error": "economy_us_direction: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/economy_us_direction; inflation_impact: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/inflation_impact; describe_feeling_us: HTTPError: 403 Client Error: Forbidden for url: https://civiqs.com/results/describe_feeling_us",
+      "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
       "next_lock": "2027-01-01T14:00:00Z",
-      "next_retry": "2027-01-01T05:38:10Z",
-      "required_action": "restore live access; the validated same-source archive may support forecasts but is not evidence of a new release",
+      "next_retry": null,
+      "required_action": "none",
       "route": "ssa.series:civiqs",
       "source": "civiqs",
-      "state": "stale"
+      "state": "healthy"
     },
     {
       "alert": false,
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=8.4; changed_days=8.4; fetch_budget=22; change_budget=22"
+        "fetched_days=8.7; changed_days=8.7; fetch_budget=22; change_budget=22"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -491,7 +491,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.1; changed_days=0.1; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -539,12 +539,12 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=16.3; changed_days=16.3; fetch_budget=3; change_budget=30"
+        "fetched_days=16.6; changed_days=16.6; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
       "next_deadline": "2027-01-01T14:00:00Z",
       "next_lock": "2027-01-01T14:00:00Z",
-      "next_retry": "2027-01-01T05:38:10Z",
+      "next_retry": "2027-01-01T12:53:38Z",
       "required_action": "retry on the next refresh; preserve the last valid vintage",
       "route": null,
       "source": "lta-pv/bus",
@@ -555,12 +555,12 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=16.3; changed_days=16.3; fetch_budget=3; change_budget=30"
+        "fetched_days=16.6; changed_days=16.6; fetch_budget=3; change_budget=30"
       ],
       "last_error": "last successful fetch exceeded its freshness budget",
       "next_deadline": "2027-01-01T14:00:00Z",
       "next_lock": "2027-01-01T14:00:00Z",
-      "next_retry": "2027-01-01T05:38:10Z",
+      "next_retry": "2027-01-01T12:53:38Z",
       "required_action": "retry on the next refresh; preserve the last valid vintage",
       "route": null,
       "source": "lta-pv/train",
@@ -571,7 +571,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=5.2; changed_days=5.2; fetch_budget=8; change_budget=8"
+        "fetched_days=5.5; changed_days=5.5; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -587,7 +587,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=6.1; changed_days=6.1; fetch_budget=8; change_budget=8"
+        "fetched_days=6.4; changed_days=6.4; fetch_budget=8; change_budget=8"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -604,7 +604,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.1; changed_days=0.1; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -621,7 +621,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
+        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -653,8 +653,8 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
-        "sources/sb_approval/2026-12-31.csv sha256=5440bcda252c80e2a0c581ddffe74c2d4d4cf56a7db04e0c87e3b768d10bf346"
+        "fetched_days=0.0; changed_days=0.0; fetch_budget=2; change_budget=7",
+        "sources/sb_approval/2027-01-01.csv sha256=bf781fd1c242712e0e8a46cdad800546fd66d4a31b5d68a602d4c9baca427d30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -719,7 +719,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.7; changed_days=0.7; fetch_budget=3; change_budget=30"
+        "fetched_days=0.0; changed_days=0.0; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -735,7 +735,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=52.9; changed_days=52.9; fetch_budget=400; change_budget=400"
+        "fetched_days=53.2; changed_days=53.2; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -751,7 +751,7 @@
       "attempts": 0,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=52.9; changed_days=52.9; fetch_budget=400; change_budget=400"
+        "fetched_days=53.2; changed_days=53.2; fetch_budget=400; change_budget=400"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -864,7 +864,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.1; changed_days=0.1; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=0.4; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -881,7 +881,7 @@
       "estimated_spend": 0.0,
       "evidence": [
         "1 validated non-empty series",
-        "fetched_days=0.1; changed_days=6.7; fetch_budget=3; change_budget=30"
+        "fetched_days=0.4; changed_days=7.0; fetch_budget=3; change_budget=30"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
@@ -897,8 +897,8 @@
       "attempts": 1,
       "estimated_spend": 0.0,
       "evidence": [
-        "fetched_days=-0.0; changed_days=13.1; fetch_budget=3; change_budget=40",
-        "sources/umich/2026-12-31.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
+        "fetched_days=0.0; changed_days=13.4; fetch_budget=3; change_budget=40",
+        "sources/umich/2027-01-01.json sha256=fdae27be9b820614f6381b8c3aa535f8a8f30e70908946d1f8dd04a1e4e4cbf2"
       ],
       "last_error": null,
       "next_deadline": "2027-01-01T14:00:00Z",
