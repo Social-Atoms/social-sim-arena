@@ -45,6 +45,10 @@ def test_the_tool_runs_the_real_filing_path_and_writes_nothing():
         return R()
 
     before = set(os.listdir(os.path.join(ROOT, "entrants")))
+    saved_entrants = re_tool.participants.ENTRANTS
+    saved_key_id = os.environ.get(re_tool.signing.LIVE_KEY_ID_ENV)
+    saved_key = os.environ.get(re_tool.signing.LIVE_KEY_ENV)
+    saved_replies = os.environ.get("SSA_REPLIES_DIR")
     real_post = harness.requests.post
     harness.requests.post = answer
     try:
@@ -54,6 +58,10 @@ def test_the_tool_runs_the_real_filing_path_and_writes_nothing():
     assert code == 0
     assert set(os.listdir(os.path.join(ROOT, "entrants"))) == before
     assert not os.path.exists(os.path.join(ROOT, "forecasts", "x", "rehearsal.json"))
+    assert re_tool.participants.ENTRANTS == saved_entrants
+    assert os.environ.get(re_tool.signing.LIVE_KEY_ID_ENV) == saved_key_id
+    assert os.environ.get(re_tool.signing.LIVE_KEY_ENV) == saved_key
+    assert os.environ.get("SSA_REPLIES_DIR") == saved_replies
     print("ok test_the_tool_runs_the_real_filing_path_and_writes_nothing")
 
 

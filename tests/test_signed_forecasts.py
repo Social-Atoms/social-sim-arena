@@ -219,3 +219,76 @@ class ClientDefaults(unittest.TestCase):
         self.assertNotIn('YOUR-PLATFORM', doc)
         self.assertNotIn('YOUR-PUBLISHED-ENVIRONMENT-ID', doc)
         self.assertIn(wire.AUDIENCE, doc)
+
+
+class ClientDryRun(unittest.TestCase):
+    """Offline --dry-run validates JSON and Ed25519 signatures without posting."""
+
+    def _load_client(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('submit_signed_forecast_test', ROOT_TOOL)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_dry_run_validates_and_never_posts(self):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+
+        client = self._load_client()
+        with tempfile.TemporaryDirectory() as tmp:
+            key_path = pathlib.Path(tmp) / 'entrant.key'
+            ans_path = pathlib.Path(tmp) / 'answer.json'
+            with redirect_stdout(io.StringIO()):
+                client.main(['--generate-key', str(key_path)])
+            ans_path.write_text(json.dumps({
+                'round_id': 'round-one',
+                'entrant': 'zz-dryrun-unregistered',
+                'topline': {'mean': 50.0, 'sd': 2.5},
+            }))
+            buf = io.StringIO()
+            with patch.object(client.requests, 'post', side_effect=AssertionError('must not POST')):
+                with redirect_stdout(buf):
+                    client.main([
+                        '--dry-run',
+                        '--key', str(key_path),
+                        '--key-id', 'k1',
+                        '--entrant', 'zz-dryrun-unregistered',
+                        '--answer', str(ans_path),
+                    ])
+            result = json.loads(buf.getvalue())
+            self.assertEqual(result['status'], 'dry_run_ok')
+            self.assertEqual(result['entrant'], 'zz-dryrun-unregistered')
+            self.assertEqual(result['round_id'], 'round-one')
+            self.assertEqual(result['audience'], wire.AUDIENCE)
+            self.assertFalse(result['registry_checked'])
+
+    def test_dry_run_rejects_entrant_mismatch_and_invalid_json(self):
+        import io
+        import tempfile
+        from contextlib import redirect_stdout
+
+        client = self._load_client()
+        with tempfile.TemporaryDirectory() as tmp:
+            key_path = pathlib.Path(tmp) / 'entrant.key'
+            ans_path = pathlib.Path(tmp) / 'answer.json'
+            with redirect_stdout(io.StringIO()):
+                client.main(['--generate-key', str(key_path)])
+            ans_path.write_text(json.dumps({
+                'round_id': 'round-one',
+                'entrant': 'someone-else',
+                'topline': {'mean': 50.0, 'sd': 2.5},
+            }))
+            buf = io.StringIO()
+            with self.assertRaises(SystemExit) as ctx, redirect_stdout(buf):
+                client.main(['--dry-run', '--key', str(key_path), '--entrant', 'me', '--answer', str(ans_path)])
+            self.assertEqual(ctx.exception.code, 1)
+            self.assertEqual(json.loads(buf.getvalue())['error'], 'entrant_mismatch')
+
+            ans_path.write_text('{"round_id":"r","round_id":"dup","entrant":"me"}')
+            buf = io.StringIO()
+            with self.assertRaises(SystemExit) as ctx, redirect_stdout(buf):
+                client.main(['--dry-run', '--key', str(key_path), '--entrant', 'me', '--answer', str(ans_path)])
+            self.assertEqual(ctx.exception.code, 1)
+            self.assertEqual(json.loads(buf.getvalue())['error'], 'invalid_json')

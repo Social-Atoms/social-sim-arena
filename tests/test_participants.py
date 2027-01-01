@@ -41,11 +41,16 @@ class registry:
                       "w") as fh:
                 json.dump(reg, fh)
         self.saved = participants.ENTRANTS
+        self.saved_key = os.environ.get(signing.LIVE_KEY_ENV)
         participants.ENTRANTS = self.dir
         return self
 
     def __exit__(self, *exc):
         participants.ENTRANTS = self.saved
+        if self.saved_key is None:
+            os.environ.pop(signing.LIVE_KEY_ENV, None)
+        else:
+            os.environ[signing.LIVE_KEY_ENV] = self.saved_key
         shutil.rmtree(self.dir, ignore_errors=True)
 
 
@@ -726,6 +731,7 @@ def test_a_reply_over_the_size_cap_is_refused_unread():
         status_code = 200
         content = b"[" + b"1," * (harness.AGENT_MAX_REPLY_BYTES // 2) + b"1]"
 
+    saved_key = os.environ.get(signing.LIVE_KEY_ENV)
     with_key()
     real_post = harness.requests.post
     harness.requests.post = lambda url, **kw: Big()
@@ -736,6 +742,10 @@ def test_a_reply_over_the_size_cap_is_refused_unread():
         assert "exceeds" in str(err), err
     finally:
         harness.requests.post = real_post
+        if saved_key is None:
+            os.environ.pop(signing.LIVE_KEY_ENV, None)
+        else:
+            os.environ[signing.LIVE_KEY_ENV] = saved_key
     print("ok test_a_reply_over_the_size_cap_is_refused_unread")
 
 
@@ -829,6 +839,7 @@ def test_a_trickling_endpoint_is_cut_off_at_the_deadline():
     """
     import time
 
+    saved_key = os.environ.get(signing.LIVE_KEY_ENV)
     with_key()
     saved = harness.CALL_DEADLINE_SECONDS
     harness.CALL_DEADLINE_SECONDS = 1.0
@@ -845,6 +856,10 @@ def test_a_trickling_endpoint_is_cut_off_at_the_deadline():
                 assert b'{"mean"' in err.partial, err.partial[:40]
     finally:
         harness.CALL_DEADLINE_SECONDS = saved
+        if saved_key is None:
+            os.environ.pop(signing.LIVE_KEY_ENV, None)
+        else:
+            os.environ[signing.LIVE_KEY_ENV] = saved_key
     print("ok test_a_trickling_endpoint_is_cut_off_at_the_deadline")
 
 
@@ -861,6 +876,7 @@ def test_a_failed_call_is_written_down_and_can_never_be_replayed():
     from ssa import replies
 
     saved_dir = os.environ.get("SSA_REPLIES_DIR")
+    saved_key = os.environ.get(signing.LIVE_KEY_ENV)
     tmp = tempfile.mkdtemp(prefix="ssa-failures-")
     os.environ["SSA_REPLIES_DIR"] = tmp
     saved = (harness.CALL_DEADLINE_SECONDS, harness.call_provider,
@@ -907,6 +923,10 @@ def test_a_failed_call_is_written_down_and_can_never_be_replayed():
             os.environ.pop("SSA_REPLIES_DIR", None)
         else:
             os.environ["SSA_REPLIES_DIR"] = saved_dir
+        if saved_key is None:
+            os.environ.pop(signing.LIVE_KEY_ENV, None)
+        else:
+            os.environ[signing.LIVE_KEY_ENV] = saved_key
     print("ok test_a_failed_call_is_written_down_and_can_never_be_replayed")
 
 
